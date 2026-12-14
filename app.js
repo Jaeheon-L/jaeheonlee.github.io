@@ -31,15 +31,64 @@ function cards(){return '<div class="grid">'+topics.map(([title,desc,icon])=>'<a
 const section=(title,body)=>'<section class="detail"><h2>'+title+'</h2><div>'+body+'</div></section>'
 function entry(s){let [t,...r]=esc(s).split('\n');return '<article><strong>'+t+'</strong>'+r.join('\n')+'</article>'}
 function paper({text,url}){
+ if(/US20220193467A1|US12589267B2/.test(url)){
+  url='https://patents.google.com/patent/US12589267B2/en'
+  text=text.replace('US Patent 12589267','U.S. Patent No. 12,589,267 B2')
+ }
+
  let parts=esc(text).match(/^(.+?\(\d{4}\)\.)\s*(.+?)\. (.+)$/s)
- return '<article>'+(parts?'<strong>'+parts[2]+'</strong>'+parts[1].replace(/\bJ\. Lee\b/g,'<b>J. Lee</b>')+'<br><i>'+parts[3]+'</i>':esc(text))+(url?' &nbsp; '+link(url,data.publications.Patents.some(p=>p.url===url)?'View patent':'View publication'):'')+'</article>'
+ return '<article>'+(parts?'<strong>'+parts[2]+'</strong>'+parts[1].replace(/\bJ\. Lee\b/g,'<b>J. Lee</b>')+'<br><i>'+parts[3]+'</i>':esc(text))+(url?' &nbsp; '+link(url,(url.includes('US12589267B2')||data.publications.Patents.some(p=>p.url===url))?'View patent':'View publication'):'')+'</article>'
 }
 function home(){
 let [scholar,linkedin]=data.links
 const cv=siteSettings.cv
 return '<div class="hero" style="padding-block:44px 24px"><div><h1>Jaeheon Lee</h1><div class="role">Ph.D. Candidate in Chemical Engineering at UC Berkeley</div><p style="font-size:16px">Jaeheon is a Ph.D. Candidate in Chemical Engineering at <a class="external" href="https://www.berkeley.edu/">UC Berkeley</a>, and a Graduate Student Research Assistant at <a class="external" href="https://www.lbl.gov/">Lawrence Berkeley National Laboratory</a>. His research interests span sustainable energy and environmental solutions, bridging fundamental science with practical applications. He is currently focusing on the Fundamental Electrochemistry of Metal-Oxygen Cathodes and Nano-confined Electrolytes in Solid-State Batteries, with specific interests in:</p><ol style="padding-left:1.4em;color:#40546a"><li>Electrochemistry of Solid-state Metal-oxygen Batteries.</li><li>Solid-state Battery Electrochemistry &amp; Nano-confined Ion Transport.</li><li>Operando Battery Diagnostic System Development.</li></ol><div class="links"><a class="primary" target="_blank" rel="noopener" href="'+cv+'">View CV</a>'+link(scholar,'Google Scholar')+link(linkedin,'LinkedIn')+'</div></div><div class="photo"><img src="portrait.jpg" alt="Jaeheon Lee"></div></div><p style="margin:10px 0 38px">Jaeheon received his B.S. in Mechanical Engineering and B.S. in Chemical Engineering (Double Major) at <a class="external" href="https://postech.ac.kr/eng/index.do">POSTECH</a> in 2019. Following graduation, he served as a Research Officers for National Defense (<a class="external" href="http://new.rond.or.kr/">ROND</a>, Army First Lieutenant) and a researcher in the Chem-Bio technology center at the <a class="external" href="https://add.re.kr/eps">Agency for Defense Development</a> (ADD) for 3 years. His work at ADD focused on developing porous materials and membranes for the adsorption and decomposition of hazardous substances, and optimizing gas flow structures through numerical modeling &amp; computational analysis.</p><section><div class="row"><h2>Research interests</h2><a href="#research">Explore research</a></div>'+cards()+'</section><section><div class="row"><h2>Selected publications</h2><a href="#accomplishment">All publications</a></div>'+data.publications.Journals.filter(x=>/202504050|5c12089|145301/.test(x.url)).map(paper).join('')+'</section>'
 }
+// Verified DOI snapshot. Keep a readable graph even when the API is offline.
+const savedCitations = {"10.1039/d6ee04309g": [2, {"2026": 2}], "10.1038/s41560-026-01988-w": [29, {"2026": 29}], "10.1002/aenm.202504050": [5, {"2026": 5}], "10.1021/jacs.5c12089": [9, {"2026": 9}], "10.1021/jacs.5c07551": [10, {"2026": 8, "2025": 2}], "10.1016/j.jhazmat.2024.134311": [7, {"2026": 4, "2025": 1, "2024": 2}], "10.1038/s41467-023-43808-9": [26, {"2026": 13, "2025": 8, "2024": 5}], "10.1016/j.cej.2023.145301": [8, {"2026": 3, "2025": 2, "2024": 3}], "10.1016/j.cherd.2023.06.020": [5, {"2026": 4, "2023": 1}], "10.1021/acsami.2c06940": [14, {"2026": 5, "2025": 3, "2024": 3, "2023": 3}], "10.6112/kscfe.2022.27.2.046": [0, {}], "10.1002/aenm.202201001": [33, {"2026": 5, "2025": 6, "2024": 11, "2023": 8, "2022": 3}], "10.3390/molecules26133837": [20, {"2026": 3, "2025": 5, "2024": 4, "2023": 4, "2022": 4}], "10.1016/j.matlet.2020.129105": [18, {"2026": 5, "2025": 1, "2024": 2, "2023": 3, "2022": 5, "2021": 2}], "10.1080/00032719.2020.1768399": [8, {"2023": 4, "2022": 1, "2021": 2, "2020": 1}]}
+function citationPanel(){
+ const panel=document.createElement('aside')
+ panel.className='impact'
+ panel.setAttribute('aria-label','Journal citation metrics')
+ main.append(panel)
+ const doi=url=>String(url).toLowerCase().match(/10\.\d{4,9}\/[^?#\s]+/)?.[0]
+ const ids=[...new Set(data.publications.Journals.map(x=>doi(x.url)).filter(Boolean))]
+ function draw(stats,date){
+  const rows=ids.map(id=>stats[id]).filter(Boolean)
+  const counts=rows.map(r=>r[0]).sort((a,b)=>b-a)
+  const years={}
+  for(const [,y] of rows)for(const [year,n] of Object.entries(y))years[year]=(years[year]||0)+n
+  const max=Math.max(1,...Object.values(years))
+  const last=Number(date.slice(0,4))
+  const start=Math.max(last-9,Math.min(last,...Object.keys(years).map(Number)))
+  let bars=''
+  for(let year=start;year<=last;year++){
+   const n=years[year]||0
+   bars+='<div title="'+year+' · '+n+' citations"><b>'+n+'</b><span style="height:'+110*n/max+'px"></span>'+year+'</div>'
+  }
+  const metric=(name,n)=>'<div><span>'+name+'</span><b>'+n+'</b></div>'
+  panel.innerHTML=`<style>
+  .impact{display:grid;grid-template-columns:1fr 1.8fr;gap:24px 6%;background:#f3f7fa;padding:26px 30px;margin:0 0 32px;border-radius:8px}
+  .impact h2{font-size:20px;margin-bottom:14px}.impact .numbers>div,.impact footer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .impact .numbers>div{padding:5px 0;border-bottom:1px solid #d5e1e9;font-size:15px}.numbers b{font-size:21px;font-weight:620}
+  .impact .bars{display:flex;gap:4px;align-items:end;min-height:155px;text-align:center;font-size:12px;font-variant-numeric:tabular-nums}
+  .impact .bars div{flex:1;display:grid;justify-items:center;gap:4px}.impact .bars span{width:62%;max-width:44px;background:#216582;border-radius:3px 3px 0 0}.impact .bars div:last-child span{background:#d99d23}.impact .bars div:hover span{background:#103654}
+  .impact footer{grid-column:1/-1;background:transparent;padding-top:14px;font-size:13px;font-weight:450;color:#465e72}.impact footer a{font-weight:600}
+  @media(max-width:740px){.impact{grid-template-columns:1fr;padding:18px 12px;gap:18px}.impact .bars{font-size:clamp(9px,2.6vw,12px);gap:1px}}
+  </style><div class="numbers"><h2>Citation overview</h2>${metric('Citations',counts.reduce((a,b)=>a+b,0))}${metric('h-index',counts.filter((n,i)=>n>=i+1).length)}${metric('i10-index',counts.filter(n=>n>=10).length)}</div><div><h2>Citations by year</h2><div class="bars">${bars}</div></div><footer><span>OpenAlex · ${rows.length} of ${data.publications.Journals.length} listed journal articles · ${date}</span>${link(data.links[0],'Google Scholar ↗')}</footer>`
+ }
+ draw(savedCitations,'2026-12-13')
+ if(location.protocol==='file:')return
+ fetch(new URL('citations.json',document.baseURI),{cache:'no-cache'})
+  .then(response=>response.ok?response.json():Promise.reject())
+  .then(({stats,date})=>{
+   if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||!stats)return
+   const valid=Object.values(stats).every(([total,years])=>Number.isInteger(total)&&total>=0&&years&&Object.values(years).every(n=>Number.isInteger(n)&&n>=0))
+   if(valid&&ids.some(id=>stats[id]))draw(stats,date)
+  }).catch(()=>{})
+}
 function publications(){
+ citationPanel()
  let group='Journals',pub=data.publications
  main.insertAdjacentHTML('beforeend','<input type="search" placeholder="Search by title, author or year" aria-label="Search current category"><div class="tabs"></div><div id="list" aria-live="polite"></div>')
  let input=main.querySelector('input'),tabs=main.querySelector('.tabs')
@@ -87,19 +136,27 @@ function researchPage(a){
  return group(a[0],row('overview','Gas transport and interfacial reactions',
  text('When a battery charges, how much of the current reverses the discharge reaction, and how much goes into side reactions? I build instruments to measure gases during electrochemical cycling and use transport models to understand how molecules move and react in porous materials.')))+
  group(a[1],row('battery','What happens when a solid-state lithium–oxygen battery recharges?',
- text('We developed HiDEMS to control humidity and measure gas uptake and release during cycling. In cells with a solid electrolyte and a porous carbon cathode, the main discharge product shifted from Li₂O₂ to LiOH over successive cycles. Charging LiOH produced little O₂ and more CO₂ from carbon corrosion. This finding motivates our work on carbon-free cathodes.')+
- source(cite('10.1002/aenm.202504050','Advanced Energy Materials (2026)'))+
- source('Ongoing research · GRC 2026 · AIChE 2026')))+
+ text('We developed HiDEMS to control humidity and measure gas uptake and release during cycling. In cells with a solid electrolyte and a porous carbon cathode, the main discharge product shifted from Li₂O₂ to LiOH over successive cycles. Charging LiOH produced little O₂ and more CO₂ from carbon corrosion.')+
+ source(cite('10.1002/aenm.202504050','J. Lee et al., 2026, Advanced Energy Materials, 16(1), e04050'))+
+ heading('Carbon-free MnO₂ cathodes for solid-state lithium–oxygen batteries')+
+ text('To avoid carbon corrosion, I study how the crystal structure of MnO₂ affects oxygen evolution during LiOH oxidation in humidified solid-state lithium–oxygen batteries.')+
+ source('<b>Ongoing research</b> · GRC 2026 · AIChE 2026')+
+ source('J. Lee et al., 2026, in preparation')+
  heading('Zinc-ion transport in nanoconfined electrolytes')+
  text('I study how confining zinc salts inside zirconium-based metal–organic frameworks changes ion transport. A central question is whether the pores can restrict anion motion while allowing zinc ions to move through the electrolyte.')+
  source('Ongoing research · ESRA Science and Management Review · AIChE 2026')))+
  group('Agency for Defense Development',
  row('materials','Breathable membranes for gas and aerosol filtration',
  text('A protective membrane must capture particles and gases while allowing air and water vapor to pass. We combined electrospun fibers with adsorbent particles to address both tasks in a single thin membrane. The fiber network filtered aerosols, while the embedded particles provided sites for gas adsorption.')+
- source(cite('10.1021/acsami.2c06940','ACS Applied Materials & Interfaces (2022)')))+
- row('flow','How airflow shapes filter performance',
- text('I used a genetic algorithm to fit a transport model to breakthrough curves, which track how much gas passes through an adsorbent over time. In a related study, we modeled airflow inside flat filters. Peak flow speed correlated more closely with breakthrough time than the local mean age of the air.')+
- source(cite('10.1016/j.cej.2023.145301','Chemical Engineering Journal (2023)'))+
+ source(cite('10.8080/1020210039096','J. Lee et al., 2021, KR Patent, 10-2293323'))+
+ source(cite('10.3390/molecules26133837','J. Lee et al., 2021, Molecules, 26(13), 3837'))+
+ source(cite('10.1021/acsami.2c06940','J. Lee et al., 2022, ACS Applied Materials & Interfaces, 14(28), 32522–32532')))+
+ row('flow','Gas purification and adsorption modeling',
+ text('My work combined filter design with the study of gas adsorption on porous materials. I used a genetic algorithm to fit a transport model to breakthrough curves, which track how much gas passes through an adsorbent over time.')+
+ source(cite('10.8080/1020210039814','J. Lee et al., 2021, KR Patent, 10-2319167'))+
+ source(cite('10.8080/1020220122649','J. Lee et al., 2023, KR Patent, 10-2529422'))+
+ source(link('https://patents.google.com/patent/US12589267B2/en','H. Jung et al., 2026, U.S. Patent No. 12,589,267 B2'))+
+ source(cite('10.1016/j.cej.2023.145301','J. Lee et al., 2023, Chemical Engineering Journal, 473, 145301')))+
  row('ar','Mobile augmented reality for image classification',
  text('This project explored how a portable camera system could display classification results alongside the live image. We brought image capture, a Python classification model and the display together on a Raspberry Pi 3 Model B+.')+
  source('Poster · Korea Institute of Military Science and Technology Conference (2020)'))) +
