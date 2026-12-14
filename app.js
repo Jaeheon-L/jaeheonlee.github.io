@@ -87,8 +87,9 @@ function researchPage(a){
  return group(a[0],row('overview','Gas transport and interfacial reactions',
  text('When a battery charges, how much of the current reverses the discharge reaction, and how much goes into side reactions? I build instruments to measure gases during electrochemical cycling and use transport models to understand how molecules move and react in porous materials.')))+
  group(a[1],row('battery','What happens when a solid-state lithium–oxygen battery recharges?',
- text('We developed HiDEMS to control humidity and measure gas uptake and release during cycling. In cells with a solid electrolyte and a porous carbon cathode, the main discharge product shifted from Li₂O₂ to LiOH over successive cycles. Charging LiOH produced little O₂ and more CO₂ from carbon corrosion. This finding motivates my work on carbon-free cathodes.')+
+ text('We developed HiDEMS to control humidity and measure gas uptake and release during cycling. In cells with a solid electrolyte and a porous carbon cathode, the main discharge product shifted from Li₂O₂ to LiOH over successive cycles. Charging LiOH produced little O₂ and more CO₂ from carbon corrosion. This finding motivates our work on carbon-free cathodes.')+
  source(cite('10.1002/aenm.202504050','Advanced Energy Materials (2026)'))+
+ source('Ongoing research · GRC 2026 · AIChE 2026')))+
  heading('Zinc-ion transport in nanoconfined electrolytes')+
  text('I study how confining zinc salts inside zirconium-based metal–organic frameworks changes ion transport. A central question is whether the pores can restrict anion motion while allowing zinc ions to move through the electrolyte.')+
  source('Ongoing research · ESRA Science and Management Review · AIChE 2026')))+
@@ -99,7 +100,6 @@ function researchPage(a){
  row('flow','How airflow shapes filter performance',
  text('I used a genetic algorithm to fit a transport model to breakthrough curves, which track how much gas passes through an adsorbent over time. In a related study, we modeled airflow inside flat filters. Peak flow speed correlated more closely with breakthrough time than the local mean age of the air.')+
  source(cite('10.1016/j.cej.2023.145301','Chemical Engineering Journal (2023)'))+
- source(cite('10.1016/j.cherd.2023.06.020','Chemical Engineering Research and Design (2023)')))+
  row('ar','Mobile augmented reality for image classification',
  text('This project explored how a portable camera system could display classification results alongside the live image. We brought image capture, a Python classification model and the display together on a Raspberry Pi 3 Model B+.')+
  source('Poster · Korea Institute of Military Science and Technology Conference (2020)'))) +
