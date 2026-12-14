@@ -52,6 +52,48 @@ function publications(){
  input.oninput=show;show()
 }
 const fig=(src,alt)=>'<img class="figure" src="'+src+'.webp" alt="'+alt+'">'
+// Shared layouts for the four portfolio pages
+const lines = s => s.split('\n').filter(Boolean)
+const list = (items, cls='') => '<ul class="'+cls+'">'+items.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>'
+const group = (title,body) => '<section class="folio">'+(title?'<h2>'+title+'</h2>':'')+body+'</section>'
+const pair = (...items) => '<div class="pair">'+items.join('')+'</div>'
+const block = (title,body,tag='') => '<article class="stack">'+(tag?'<p class="tag">'+esc(tag)+'</p>':'')+'<h3>'+esc(title)+'</h3>'+body+'</article>'
+function visual(name,alt){
+ const path='media/'+name+'.webp'
+ return '<a class="visual" href="'+path+'" target="_blank" rel="noopener" title="Open full image"><img src="'+path+'" alt="'+esc(alt)+'"></a>'
+}
+function careerPage(a){
+ const [awards,certificates,activities]=a[7].split(/\n(?:Certificate|Activities)\n/)
+ const [undergrad,clubs]=a[11].split('\nActivities\n')
+ const lab=link('https://www.mccloskeylab.com/','The McCloskey Lab')
+ const roles=lines(a[1]), add=lines(a[2])
+ const links=['https://kgsa.net/','https://electrochemistry.berkeley.edu/ecs-student-chapter','https://www.cbe-gsac.com/home']
+ const service=list(lines(activities)).replace(/Korean Graduate Students Association|University of California-Berkeley ECS Student Chapter|CBE Graduate Student Advisory Committee/g,t=>link(links.shift(),t))
+ return group('','<div class="split"><div>'+block('Chemical engineering at UC Berkeley','<p>My work combines electrochemistry, transport and instrument design. Before Berkeley, I studied mechanical and chemical engineering at POSTECH and spent three years at the Agency for Defense Development.</p>'+link(siteSettings.cv,'View CV'),'Ph.D. candidate')+'</div>'+visual('career','Education and appointments at POSTECH, ADD, UC Berkeley and Berkeley Lab')+'</div>')+
+ group('Experience',pair(block('UC Berkeley & Berkeley Lab','<h4>'+esc(roles[2])+' · '+lab+'</h4>'+list(roles.slice(4,6))+'<h4>'+esc(roles[6])+'</h4>'+list(roles.slice(7))),block(add[0],list(add.slice(1)))))+
+ group('Education',[4,8,12].map(i=>block(a[i+1].replace('\n',' · '),list(lines(a[i+2])).replace('The McCloskey Lab',lab),(i===4?'Expected ':'')+a[i])).join(''))+
+ group('Scholarships & awards',pair(block('UC Berkeley',list(lines(awards).slice(1))),block('POSTECH',list(lines(undergrad).slice(1)))))+
+ group('Certificates',list(lines(certificates)))+
+ group('Leadership & activities',pair(block('UC Berkeley',service),block('POSTECH',list(lines(clubs).filter(x=>!x.includes('| Summer'))))))+
+ group('Summer study',list(lines(clubs).filter(x=>x.includes('| Summer'))))
+}
+function researchPage(a){
+ function project(i,img,url){
+  const parts=lines(a[i]),title=i===8?parts.splice(0,2).join(' '):i<8?parts.splice(0).join(' '):parts.shift()
+  return '<article>'+visual(img,title)+'<h3>'+esc(title)+'</h3>'+parts.map(t=>'<p>'+esc(t)+'</p>').join('')+(url?link(url,'Watch project video'):'')+'</article>'
+ }
+ return group(a[0],'<div class="feature">'+visual('overview','Research interests in sustainable energy and environmental solutions')+'</div>')+
+ group(a[1],pair(block(a[2],'<p>I study how confinement in metal–organic frameworks affects the local environment and transport of ions.</p>'),block(lines(a[3]).join(' '),'<p>I track gas consumption and evolution under controlled humidity to study lithium hydroxide formation and oxidation on carbon and manganese dioxide cathodes.</p>'))+'<div class="feature">'+visual('battery','Solid-state metal–oxygen battery research')+'</div>')+
+ group('Agency for Defense Development',pair(project(5,'materials'),project(7,'flow'))+'<div class="feature">'+project(8,'ar')+'</div>')+
+ group(a[9],pair(project(10,'janggi','https://youtu.be/u_xDlR5_NGM'),project(11,'piano','https://www.youtube.com/watch?v=v7P4J5dMQQM'))+'<div class="feature">'+project(12,'seebeck')+'</div>')
+}
+function teachingPage(a){
+ const [,battery,transport]=lines(a[0]),[school,role,...courses]=lines(a[3])
+ return group('UC Berkeley','<p class="tag">Graduate Student Instructor</p>'+pair(block(battery.split(' (')[0],'<p>Summer 2026</p>','CHMENG 189/289'),block(transport.split(' (')[0],list(transport.split('150A, ')[1].slice(0,-1).split(', ')),'CHMENG 150A')))+group('Student feedback','<div class="feedback">'+visual('teaching','Eight student comments about teaching at UC Berkeley. Open the image to enlarge.')+'</div>')+
+ group('Recognition & training',pair(...a.slice(1,3).map(s=>block(lines(s)[0],list(lines(s).slice(1))))))+
+ group('Earlier teaching',pair(block(school,list(courses),role),block('Hansung Science High School',list(lines(a[4]).slice(1)),lines(a[4])[0])))
+}
+
 function render(){
 let k=location.hash.slice(1)||document.body.dataset.page||'home'
 nav.className='';menu.setAttribute('aria-expanded','false')
@@ -60,10 +102,11 @@ document.title=(pages[k]?pages[k]+' | ':'')+'Jaeheon Lee'
 main.innerHTML=pages[k]?'<div class="page"><small>Jaeheon Lee</small><h1>'+pages[k]+'</h1></div>':home()
 let a=data[k]
 if(k==='accomplishment')publications()
-if(k==='career')main.innerHTML+=section('Experience',a.slice(1,3).map(entry).join(''))+section('Education',[4,8,12].map(i=>entry(a[i+1]+'\n'+(i===4?'Expected ':'')+a[i]+'\n'+a[i+2])).join(''))+section('Honors & awards',[7,11].map(i=>entry(a[i].replace('Scholarship & Award',i===7?'UC Berkeley':'POSTECH'))).join(''))
-if(k==='research')main.innerHTML+=section(a[1],entry('Humidity and lithium–oxygen cathodes\nI monitor gas evolution and consumption under controlled humidity to study lithium hydroxide formation and oxidation on carbon and manganese dioxide cathodes.')+entry('Ion transport under nanoconfinement\nI study how metal–organic frameworks change the local environment of ions in confined electrolytes.')+fig('battery','Overview of battery electrochemistry research'))+section('Agency for Defense Development',[5,7,8].map(i=>entry(i===8?a[i]:a[i].replaceAll('\n',' '))).join('')+fig('adsorption','Adsorption materials and gas transport research'))+section('POSTECH',a.slice(10).map(entry).join(''))
-if(k==='teaching')main.innerHTML+=section('UC Berkeley',a.slice(0,3).map(entry).join(''))+section('Earlier teaching',a.slice(3).map(entry).join(''))
-if(k==='skills'||k==='otheractivities')for(let i=0;i<a.length-1;i+=2)main.innerHTML+=section(a[i],entry(a[i+1])+(i===6?link('https://ceramics.jaeheon-lee.com','Ceramics portfolio'):''))
+if(k==='career')main.innerHTML+=careerPage(a)
+if(k==='research')main.innerHTML+=researchPage(a)
+if(k==='teaching')main.innerHTML+=teachingPage(a)
+if(k==='skills')for(let i=0;i<a.length;i+=2)main.innerHTML+=section(a[i],list(lines(a[i+1]),'skillset'))
+if(k==='otheractivities')for(let i=0;i<a.length-1;i+=2)main.innerHTML+=section(a[i],entry(a[i+1])+(i===6?link('https://ceramics.jaeheon-lee.com','Ceramics portfolio'):''))
 window.scrollTo(0,0)
 }
 window.onhashchange=render;render()
