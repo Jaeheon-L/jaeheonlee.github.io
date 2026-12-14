@@ -32,7 +32,7 @@ const data = {
     "Seebeck Coefficient Rapid Screening Device\n[Research Intern Project - Thermal & Energy Lab]\nSeebeck Coefficient Rapid Screening Device can measure the Seebeck coefficient of materials at room temperature.\n(LabView with Keithley instruments)"
   ],
   "teaching": [
-    "University of California - Berkeley Graduate Student Instructor\nBattery Science and Engineering (CHMENG 189/289, Summer 2026)\nTransport Processes ‑ Fluid Mechanics and Heat Transfer (CHMENG 150A, Spring 2025 [Overall rate: 6.28/7.00], Spring 2024 [Overall rate: 6.22/7.00])",
+    "University of California - Berkeley Graduate Student Instructor\nBattery Science and Engineering (CHMENG 189/289, Summer 2026 [Overall rate: 7.00/7.00])\nTransport Processes ‑ Fluid Mechanics and Heat Transfer (CHMENG 150A, Spring 2025 [Overall rate: 6.28/7.00], Spring 2024 [Overall rate: 6.22/7.00])",
     "Award\nOutstanding Graduate Student Instructor (08/2024)",
     "Certificates\nCertificate in Teaching and Learning in Higher Education (05/2026)\nCertificate in BURET (Bring Out the Best in Your Undergraduate Researchers Teaching & Mentoring in Scientific Research Groups) (07/2024)",
     "Pohang University of Science and Technology\nUndergraduate Tutor\nProgramming & Problem Solving ‑ C Programming (CSED 101, Fall 2018)\nCalculus (MATH 110, Spring 2018)",
@@ -215,11 +215,11 @@ const data = {
         "url": ""
       },
       {
-        "text": "Manganese Dioxide Cathodes in Lithium-ion and Solid-State Lithium-oxygen Batteries. 2026 Gordon Research Conference - Batteries, Ventura, CA, USA.",
+        "text": "Manganese Dioxide Cathodes in Lithium-ion and Solid-State Lithium-oxygen Batteries [Poster]. 2026 Gordon Research Conference - Batteries, Ventura, CA, USA.",
         "url": ""
       },
       {
-        "text": "A Physical Organic Approach to Understanding and Designing Li-O2 Battery Redox Mediator. 2026 Gordon Research Conference - Electrochemistry, Ventura, CA, USA.",
+        "text": "A Physical Organic Approach to Understanding and Designing Li-O2 Battery Redox Mediator [Poster]. 2026 Gordon Research Conference - Electrochemistry, Ventura, CA, USA.",
         "url": ""
       },
       {
