@@ -127,7 +127,7 @@ const data = {
     ],
     "Patents": [
       {
-        "text": "S. J. Yu, H. Jung, H. Jung, G. Kim, J. Lee (2023). Device and method for evaluation protection performance using dynamic swatch testing cell. US Patent Application 18/231,555. Granted.",
+        "text": "S. J. Yu, H. Jung, H. Jung, G. Kim, J. Lee (2023). Device and method for evaluation protection performance using dynamic swatch testing cell. US Patent 12723966.",
         "url": "https://patents.google.com/patent/US20240053247A1/en"
       },
       {
