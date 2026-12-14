@@ -127,56 +127,56 @@ const data = {
     ],
     "Patents": [
       {
-        "text": "S. J. Yu, H. Jung, H. Jung, G. Kim, J. Lee (2023). Device and method for evaluation protection performance using dynamic swatch testing cell. US Patent 12723966.",
-        "url": "https://patents.google.com/patent/US20240053247A1/en"
+        "text": "S. J. Yu, H. Jung, H. Jung, G. Kim, J. Lee (2026). Device and method for evaluation protection performance using dynamic swatch testing cell. U.S. Patent No. 12,723,966 B2.",
+        "url": "https://patents.google.com/patent/US12723966B2/en"
       },
       {
-        "text": "H. Jung, M.-K. Kim, J. Lee (2026). Adsorption filter structure or purification module and helmet comprising the same. US Patent 12589267.",
-        "url": "https://patents.google.com/patent/US20220193467A1/en"
+        "text": "H. Jung, M.-K. Kim, J. Lee (2026). Adsorption filter structure or purification module and helmet comprising the same. U.S. Patent No. 12,589,267 B2.",
+        "url": "https://patents.google.com/patent/US12589267B2/en"
       },
       {
-        "text": "S. Lee, J. Bae, M.-K. Kim, H. Jung, J. Lee, K. Kim, J. Seo (2025). Adsorbent for removing toxic chemical agents and method for manufacturing the same. KR Patent 10-2812490",
-        "url": "https://doi.org/10.8080/1020240126514"
+        "text": "S. Lee, J. Bae, M.-K. Kim, H. Jung, J. Lee, K. Kim, J. Seo (2025). Adsorbent for removing toxic chemical agents and method for manufacturing the same. KR Patent 10-2812490.",
+        "url": "https://patents.google.com/patent/KR102812490B1/en"
       },
       {
         "text": "M.-K. Kim, H. Jung, J. Lee, J.-I. Choi, Y. Hyun, G. Oh (2023). Apparatus and method for analyzing adsorption performance of fixed bed adsorbent. KR Patent 10-2577490.",
-        "url": "https://doi.org/10.8080/1020230055840"
+        "url": "https://patents.google.com/patent/KR102577490B1/en"
       },
       {
-        "text": "J. Lee, M.-K. Kim, H. Jung, S. Lee, J. Bae (2023). Canister with flow path. KR Patent 10-2529422",
-        "url": "https://doi.org/10.8080/1020220122649"
+        "text": "J. Lee, M.-K. Kim, H. Jung, S. Lee, J. Bae (2023). Canister with flow path. KR Patent 10-2529422.",
+        "url": "https://patents.google.com/patent/KR102529422B1/en"
       },
       {
         "text": "H. Jung, M.-K. Kim, J. Lee, J.-I. Choi, G. Oh, Y. Hyun (2023). Purifying canister with an internal structure inducing uniform air flow distribution. KR Patent 10-2510691.",
-        "url": "https://doi.org/10.8080/1020220104106"
+        "url": "https://patents.google.com/patent/KR102510691B1/en"
       },
       {
-        "text": "S. J. Yu, H. Jung, H. Jung, G. Kim, J. Lee (2022). Device and method for evaluation protection performance using specimen dynamic. KR Patent 10-2486655.",
-        "url": "https://doi.org/10.8080/1020220099115"
+        "text": "S. J. Yu, H. Jung, H. Jung, G. Kim, J. Lee (2023). Device and method for evaluation protection performance using specimen dynamic. KR Patent 10-2486655.",
+        "url": "https://patents.google.com/patent/KR102486655B1/en"
+      },
+      {
+        "text": "H. Jung, M.-K. Kim, J. Lee, D. Ka, H. Jung (2022). Adsorption filter structure or helmet with adsorption filter structure. KR Patent 10-2449970.",
+        "url": "https://patents.google.com/patent/KR102449970B1/en"
       },
       {
         "text": "M.-K. Kim, J. Lee, H. Jung, S. Lee, U. Oh (2022). Canister. KR Patent 10-2443661.",
-        "url": "https://doi.org/10.8080/1020220019066"
+        "url": "https://patents.google.com/patent/KR102443661B1/en"
       },
       {
         "text": "J. Lee, M.-K. Kim, H. Jung (2021). Purification module and helmet comprising the same. KR Patent 10-2319167.",
-        "url": "https://doi.org/10.8080/1020210039814"
+        "url": "https://patents.google.com/patent/KR102319167B1/en"
       },
       {
         "text": "J. Lee, H. Jung, H. Jung, Y. Jin, M.-K. Kim, S. Lee (2021). Functional fiber for removing harmful substances and personal protective clothing including the same. KR Patent 10-2293323.",
-        "url": "https://doi.org/10.8080/1020210039096"
-      },
-      {
-        "text": "H. Jung, M.-K. Kim, J. Lee, D. Ka, H. Jung (2020). Adsorption filter structure or helmet with adsorption filter structure. KR Patent 10-2449970.",
-        "url": "https://doi.org/10.8080/1020200177483"
+        "url": "https://patents.google.com/patent/KR102293323B1/en"
       },
       {
         "text": "M.-K. Kim, H. Jung, H. Jung, H. Lee, Y. Jin, D. Ka, J. Lee (2020). Canister having planar absorption layer and military mask comprising thereof. KR Patent 10-2185627.",
-        "url": "https://doi.org/10.8080/1020200060692"
+        "url": "https://patents.google.com/patent/KR102185627B1/en"
       },
       {
         "text": "I. Kim and J. Lee (2015). Method and apparatus for key input. KR Patent 10-1509353.",
-        "url": "https://doi.org/10.8080/1020130151249"
+        "url": "https://patents.google.com/patent/KR101509353B1/en"
       }
     ],
     "Software": [
@@ -199,6 +199,22 @@ const data = {
     ],
     "Conferences": [
       {
+        "text": "Nano-Confinement of Salts within Metal-Organic Frameworks: Towards Single-Ion Conductors [Presentation]. 2026 AIChE Annual Meeting · 280e · November 10, Minneapolis, MN, USA.",
+        "url": "https://studio.m-anage.com/aiche/2026/meetingapp.cgi/Paper/730218"
+      },
+      {
+        "text": "Humidity-Driven Cathode Electrochemistry in Solid-State Lithium-Oxygen Batteries [Presentation]. 2026 AIChE Annual Meeting · 176g · November 9, Minneapolis, MN, USA.",
+        "url": "https://studio.m-anage.com/aiche/2026/meetingapp.cgi/Paper/728683"
+      },
+      {
+        "text": "Electrochemical Interfaces, Functional Materials, and Transport Engineering for Energy and Environmental Systems [Poster]. 2026 AIChE Annual Meeting · 3kj · November 8, Minneapolis, MN, USA.",
+        "url": "https://studio.m-anage.com/aiche/2026/meetingapp.cgi/Paper/728674"
+      },
+      {
+        "text": "Zn-ion Transport in Nanoconfined Zr-Based Metal-Organic Frameworks [Poster]. 2026 Energy Storage Research Alliance (ESRA) Science and Management Review, Virtual.",
+        "url": ""
+      },
+      {
         "text": "Manganese Dioxide Cathodes in Lithium-ion and Solid-State Lithium-oxygen Batteries. 2026 Gordon Research Conference - Batteries, Ventura, CA, USA.",
         "url": ""
       },
@@ -212,11 +228,11 @@ const data = {
       },
       {
         "text": "Understanding the Electrochemistry of Solid-State Lithium-Oxygen Batteries Under Humid Environments [Presentation]. ECS PRiME 2024 - The Electrochemical Society, Honolulu, HI, USA.",
-        "url": ""
+        "url": "https://doi.org/10.1149/MA2024-022330mtgabs"
       },
       {
-        "text": "Development of a Controlled Humidity Differential Electrochemical Gas Monitoring System [Poster]. 245th ECS Meeting ‑ The Electrochemical Society, San Francisco, CA, USA.",
-        "url": ""
+        "text": "Development of a Controlled Humidity Differential Electrochemical Gas Monitoring System [Poster]. 245th ECS Meeting (2024) ‑ The Electrochemical Society, San Francisco, CA, USA.",
+        "url": "https://doi.org/10.1149/MA2024-01532820mtgabs"
       },
       {
         "text": "Breakthrough Analysis of Planar‑shaped Air‑purifying Respirator Canister with Adsorption Modeling Based on Computational Fluid Dynamics [Presentation]. Korean Society of Mechanical Engineers Fluid Engineering Division 2023 Spring Conference, Seoul, South Korea.",

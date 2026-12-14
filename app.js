@@ -30,14 +30,13 @@ const topics=[
 function cards(){return '<div class="grid">'+topics.map(([title,desc,icon])=>'<a class="topic" href="#research"><svg aria-hidden="true" viewBox="0 0 85 56" fill="none" stroke="#126580" stroke-width="2.2">'+icon+'</svg><h3>'+title+'</h3><p>'+desc+'</p></a>').join('')+'</div>'}
 const section=(title,body)=>'<section class="detail"><h2>'+title+'</h2><div>'+body+'</div></section>'
 function entry(s){let [t,...r]=esc(s).split('\n');return '<article><strong>'+t+'</strong>'+r.join('\n')+'</article>'}
+function conference({text,url}){
+ const [title,...meeting]=text.split('. ')
+ return '<article><strong>'+esc(title)+'</strong>'+esc(meeting.join('. '))+(url?' &nbsp; '+link(url,'View abstract'):'')+'</article>'
+}
 function paper({text,url}){
- if(/US20220193467A1|US12589267B2/.test(url)){
-  url='https://patents.google.com/patent/US12589267B2/en'
-  text=text.replace('US Patent 12589267','U.S. Patent No. 12,589,267 B2')
- }
-
  let parts=esc(text).match(/^(.+?\(\d{4}\)\.)\s*(.+?)\. (.+)$/s)
- return '<article>'+(parts?'<strong>'+parts[2]+'</strong>'+parts[1].replace(/\bJ\. Lee\b/g,'<b>J. Lee</b>')+'<br><i>'+parts[3]+'</i>':esc(text))+(url?' &nbsp; '+link(url,(url.includes('US12589267B2')||data.publications.Patents.some(p=>p.url===url))?'View patent':'View publication'):'')+'</article>'
+ return '<article>'+(parts?'<strong>'+parts[2]+'</strong>'+parts[1].replace(/\bJ\. Lee\b/g,'<b>J. Lee</b>')+'<br><i>'+parts[3]+'</i>':esc(text))+(url?' &nbsp; '+link(url,data.publications.Patents.some(p=>p.url===url)?'View patent':'View publication'):'')+'</article>'
 }
 function home(){
 let [scholar,linkedin]=data.links
@@ -99,8 +98,8 @@ function publications(){
  let input=main.querySelector('input'),tabs=main.querySelector('.tabs')
  function show(){
  for(let b of tabs.children){b.classList.toggle('active',b.value===group);b.setAttribute('aria-pressed',b.value===group)}
- let norm=s=>s.toLowerCase().replace(/[‑–−]/g,'-')
- document.querySelector('#list').innerHTML=pub[group].filter(x=>norm(x.text+' '+x.url).includes(norm(input.value.trim()))).map(paper).join('')||'<p>No matches in this category.</p>'
+ let norm=s=>s.toLowerCase().replace(/(\d)[,-](?=\d)/g,'$1').replace(/[‑–−]/g,'-')
+ document.querySelector('#list').innerHTML=pub[group].filter(x=>norm(x.text+' '+x.url).includes(norm(input.value.trim()))).map(group==='Conferences'?conference:paper).join('')||'<p>No matches in this category.</p>'
  }
  for(let k in pub){let b=document.createElement('button');b.value=k;b.textContent=k+' · '+pub[k].length;b.onclick=()=>{group=k;show()};tabs.append(b)}
  input.oninput=show;show()
