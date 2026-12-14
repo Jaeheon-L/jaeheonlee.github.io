@@ -80,7 +80,7 @@ function citationPanel(){
   .impact .bars div{flex:1;display:grid;justify-items:center;gap:4px}.impact .bars span{width:62%;max-width:44px;background:#216582;border-radius:3px 3px 0 0}.impact .bars div:last-child span{background:#d99d23}.impact .bars div:hover span{background:#103654}
   .impact footer{grid-column:1/-1;background:transparent;padding-top:14px;font-size:13px;font-weight:450;color:#465e72}.impact footer a{font-weight:600}
   @media(max-width:740px){.impact{grid-template-columns:1fr;padding:18px 12px;gap:18px}.impact .bars{font-size:clamp(9px,2.6vw,12px);gap:1px}}
-  </style><div class="numbers"><h2>Citation overview</h2>${metric('Citations',counts.reduce((a,b)=>a+b,0))}${metric('h-index',counts.filter((n,i)=>n>=i+1).length)}${metric('i10-index',counts.filter(n=>n>=10).length)}</div><div><h2>Citations by year</h2><div class="bars">${bars}</div></div><footer><span>OpenAlex · ${rows.length} of ${data.publications.Journals.length} listed journal articles · ${date}</span>${link(data.links[0],'Google Scholar ↗')}</footer>`
+  </style><div class="numbers"><h2>Citation overview</h2>${metric('Citations',counts.reduce((a,b)=>a+b,0))}${metric('h-index',counts.filter((n,i)=>n>=i+1).length)}${metric('i10-index',counts.filter(n=>n>=10).length)}</div><div><h2>Citations by year</h2><div class="bars">${bars}</div></div><footer><span>Last update: ${date}</span>${link(data.links[0],'Google Scholar ↗')}</footer>`
  }
  draw(savedCitations,'2026-12-13')
  if(location.protocol==='file:')return
