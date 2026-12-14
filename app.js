@@ -139,41 +139,41 @@ function researchPage(a){
  const row=(img,title,body)=>'<article class="research-row">'+visual(img,title)+'<div>'+heading(title)+body+'</div></article>'
  const video=url=>link(url,'Watch project video')
  return group(a[0],row('overview','Gas transport and interfacial reactions',
- text('When a battery charges, how much of the current reverses the discharge reaction, and how much goes into side reactions? I build instruments to measure gases during electrochemical cycling and use transport models to understand how molecules move and react in porous materials.')))+
- group(a[1],row('battery','What happens when a solid-state lithium–oxygen battery recharges?',
- text('We developed HiDEMS to control humidity and measure gas uptake and release during cycling. In cells with a solid electrolyte and a porous carbon cathode, the main discharge product shifted from Li₂O₂ to LiOH over successive cycles. Charging LiOH produced little O₂ and more CO₂ from carbon corrosion.')+
+ text('How much of the current during charging reverses the discharge reaction, and how much drives side reactions? Tracking gas uptake and release during cycling helps distinguish these pathways. A related question in gas filtration is how molecular transport and adsorption determine when a gas passes through a porous filter.')))+
+ group(a[1],row('battery','Oxygen recovery in solid-state lithium–oxygen batteries',
+ text('Does charging return the oxygen consumed during discharge? HiDEMS tracks gas uptake and release under controlled humidity. In cells with porous carbon cathodes, the main discharge product shifted from Li₂O₂ to LiOH over successive cycles. Charging cells containing LiOH released little O₂ and produced more CO₂ through carbon corrosion.')+
  source(cite('10.1002/aenm.202504050','J. Lee et al., 2026, Advanced Energy Materials, 16(1), e04050'))+
  heading('Carbon-free MnO₂ cathodes for solid-state lithium–oxygen batteries')+
- text('To avoid carbon corrosion, I study how the crystal structure of MnO₂ affects oxygen evolution during LiOH oxidation in humidified solid-state lithium–oxygen batteries.')+
+ text('Carbon corrosion complicates measurements of oxygen evolution during charging. Comparing carbon-free MnO₂ cathodes with different crystal structures helps isolate how each structure influences oxygen release during LiOH oxidation under humid conditions.')+
  source('<b>Ongoing research</b> · GRC 2026 · AIChE 2026')+
  source('J. Lee et al., 2026, in preparation')+
  heading('Zinc-ion transport in nanoconfined electrolytes')+
- text('I study how confining zinc salts inside zirconium-based metal–organic frameworks changes ion transport. A central question is whether the pores can restrict anion motion while allowing zinc ions to move through the electrolyte.')+
+ text('Can nanoscale pores restrict anion motion while still allowing zinc ions to move? This project examines how confining zinc salts within zirconium-based metal–organic frameworks affects the mobility of each ion.')+
  source('Ongoing research · ESRA Science and Management Review · AIChE 2026')))+
  group('Agency for Defense Development',
  row('materials','Breathable membranes for gas and aerosol filtration',
- text('A protective membrane must capture particles and gases while allowing air and water vapor to pass. We combined electrospun fibers with adsorbent particles to address both tasks in a single thin membrane. The fiber network filtered aerosols, while the embedded particles provided sites for gas adsorption.')+
+ text('Protective membranes must capture particles and gases while allowing air and water vapor to pass. In a thin electrospun membrane, the fiber network filtered aerosols while embedded adsorbent particles captured gases.')+
  source(cite('10.8080/1020210039096','J. Lee et al., 2021, KR Patent, 10-2293323'))+
  source(cite('10.3390/molecules26133837','J. Lee et al., 2021, Molecules, 26(13), 3837'))+
  source(cite('10.1021/acsami.2c06940','J. Lee et al., 2022, ACS Applied Materials & Interfaces, 14(28), 32522–32532')))+
  row('flow','Gas purification and adsorption modeling',
- text('My work combined filter design with the study of gas adsorption on porous materials. I used a genetic algorithm to fit a transport model to breakthrough curves, which track how much gas passes through an adsorbent over time.')+
+ text('How long can a porous filter capture a gas before it begins to pass through? Breakthrough curves trace the rise in gas concentration at the filter outlet. Fitting a transport model to these curves with a genetic algorithm helped characterize gas adsorption over time.')+
  source(cite('10.8080/1020210039814','J. Lee et al., 2021, KR Patent, 10-2319167'))+
  source(cite('10.8080/1020220122649','J. Lee et al., 2023, KR Patent, 10-2529422'))+
  source(link('https://patents.google.com/patent/US12589267B2/en','H. Jung et al., 2026, U.S. Patent No. 12,589,267 B2'))+
  source(cite('10.1016/j.cej.2023.145301','J. Lee et al., 2023, Chemical Engineering Journal, 473, 145301')))+
  row('ar','Mobile augmented reality for image classification',
- text('This project explored how a portable camera system could display classification results alongside the live image. We brought image capture, a Python classification model and the display together on a Raspberry Pi 3 Model B+.')+
+ text('How can a portable device display image classifications alongside a live camera feed? A Raspberry Pi 3 Model B+ integrated the camera, a Python classification model and the display in a single system.')+
  source('Poster · Korea Institute of Military Science and Technology Conference (2020)'))) +
  group(a[9],
  row('janggi','Smart Janggi',
- text('Our capstone team built a robot that plays Janggi, a Korean strategy board game, on a physical board. The robot reads the positions of the pieces, selects a move and carries it out with a 3D-printed mechanism. The project connected Python software with a Raspberry Pi and an Arduino.')+
+ text('Playing Janggi on a physical board requires a robot to recognize the position of each piece and translate a chosen move into motion. The capstone prototype combined Python software, a Raspberry Pi and an Arduino to read the board, select a move and reposition the piece with a 3D-printed mechanism.')+
  source('Mechanical engineering capstone · '+video('https://youtu.be/u_xDlR5_NGM')))+
  row('piano','CocktailPiano',
- text('Could a piano performance inspire a drink? Our team built an instrument that interprets the mood of a performance and automatically mixes a matching cocktail. The system combined a Python model with a LattePanda Alpha and an Arduino Mega.')+
+ text('Could the mood of a piano performance guide the choice of a cocktail? A Python model interpreted the music, and an automated dispenser mixed a matching drink. The prototype combined a LattePanda Alpha with an Arduino Mega.')+
  source('POSTECH UGRP Grand Prize (2019) · '+video('https://www.youtube.com/watch?v=v7P4J5dMQQM')))+
  row('seebeck','Rapid screening of thermoelectric materials',
- text('The Seebeck coefficient describes how much voltage a material generates for a given temperature difference. During my research internship, I developed a room-temperature screening setup that used LabVIEW to control Keithley instruments and measure the Seebeck coefficient of different materials.')+
+ text('Screening thermoelectric materials requires a quick way to compare the voltage each sample generates for a given temperature difference. A LabVIEW interface controlled Keithley instruments to measure the Seebeck coefficient of different materials at room temperature.')+
  source('Research internship · Thermal & Energy Lab')))
 }
 function teachingPage(a){
