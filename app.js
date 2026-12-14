@@ -1,3 +1,23 @@
+// Shared settings for every page. To update the CV, replace CV.pdf in the repository root.
+const siteSettings = {
+  cv: 'CV.pdf',
+  footer: 'Jaeheon Lee | University of California, Berkeley & Berkeley Lab',
+  copyright: 'Copyright © ' + new Date().getFullYear() + ' All rights reserved'
+}
+
+function renderFooter() {
+  const footer = document.querySelector('footer')
+  const block = document.createElement('div')
+  block.className = 'wrap'
+  block.style.cssText = 'padding:24px 0;text-align:center;line-height:1.7;overflow-wrap:anywhere'
+  const copyright = document.createElement('div')
+  copyright.style.cssText = 'font-weight:400;color:#435565;font-size:13px'
+  copyright.textContent = siteSettings.copyright
+  block.append(siteSettings.footer, copyright)
+  footer.replaceChildren(block)
+}
+renderFooter()
+
 const pages={career:'Career & Education',research:'Research',teaching:'Teaching',accomplishment:'Publications',skills:'Skills',otheractivities:'Other Activities'}
 const main=document.querySelector('main'),nav=document.querySelector('nav'),menu=document.querySelector('#menu')
 menu.onclick=()=>menu.setAttribute('aria-expanded',nav.classList.toggle('open'))
@@ -15,8 +35,9 @@ function paper({text,url}){
  return '<article>'+(parts?'<strong>'+parts[2]+'</strong>'+parts[1].replace(/\bJ\. Lee\b/g,'<b>J. Lee</b>')+'<br><i>'+parts[3]+'</i>':esc(text))+(url?' &nbsp; '+link(url,'View record'):'')+'</article>'
 }
 function home(){
-let [scholar,linkedin,cv]=data.links
-return '<div class="hero"><div><small>Chemical Engineering</small><h1>Jaeheon Lee</h1><div class="role">Ph.D. Candidate at UC Berkeley<br>Graduate Student Researcher at Berkeley Lab</div><p>I study how oxygen, water and ions interact in solid-state batteries. I build instruments that track gases during cycling to understand which reactions store energy and which degrade the cell.</p><div class="links"><a class="primary" href="'+cv+'">View CV</a>'+link(scholar,'Google Scholar')+link(linkedin,'LinkedIn')+'</div></div><div class="photo"><img src="portrait.jpg" alt="Jaeheon Lee"></div></div><section><div class="row"><h2>Research interests</h2><a href="#research">Explore research</a></div>'+cards()+'</section><section><div class="row"><h2>Selected publications</h2><a href="#accomplishment">All publications</a></div>'+data.publications.Journals.filter(x=>/202504050|5c12089|145301/.test(x.url)).map(paper).join('')+'</section>'
+let [scholar,linkedin]=data.links
+const cv=siteSettings.cv
+return '<div class="hero"><div><small>Chemical Engineering</small><h1>Jaeheon Lee</h1><div class="role">Ph.D. Candidate at UC Berkeley<br>Graduate Student Researcher at Berkeley Lab</div><p>I study how oxygen, water and ions interact in solid-state batteries. I build instruments that track gases during cycling to understand which reactions store energy and which degrade the cell.</p><div class="links"><a class="primary" target="_blank" rel="noopener" href="'+cv+'">View CV</a>'+link(scholar,'Google Scholar')+link(linkedin,'LinkedIn')+'</div></div><div class="photo"><img src="portrait.jpg" alt="Jaeheon Lee"></div></div><section><div class="row"><h2>Research interests</h2><a href="#research">Explore research</a></div>'+cards()+'</section><section><div class="row"><h2>Selected publications</h2><a href="#accomplishment">All publications</a></div>'+data.publications.Journals.filter(x=>/202504050|5c12089|145301/.test(x.url)).map(paper).join('')+'</section>'
 }
 function publications(){
  let group='Journals',pub=data.publications
