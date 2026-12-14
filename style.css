@@ -170,3 +170,49 @@ article strong{font-weight:620;line-height:1.45;letter-spacing:-.018em}
  .folio .research-row{grid-template-columns:1fr;gap:18px}
  .folio .research-row h3{font-size:19px}
 }
+
+
+/* Soft blue and teal */
+:root{--ink:#202931;--body:#4a5863;--accent:#176e79;--border:#dce6e9;--card:white;--wash:linear-gradient(105deg,#f7fbfc,#e7f3f6)}
+body{color:var(--ink);overflow-x:clip}
+header{border-color:var(--border)}
+header .bar{min-height:74px}
+.logo{font-size:25px}
+nav{font-size:14px}
+.logo span,.label,.intro .links a,.row a,.external,nav a.active,nav a:hover,a:hover{color:var(--accent);text-decoration-color:var(--accent)}
+.intro{position:relative;isolation:isolate;min-height:390px;display:grid;grid-template-columns:1fr min(30%,300px);align-items:center;gap:40px;padding:36px 0}
+.intro:before{content:"";position:absolute;inset:0 calc(50% - 50vw);background:var(--wash);z-index:-1}
+.intro h1{font-size:clamp(48px,6.1vw,78px);letter-spacing:-.055em;font-weight:670;margin:8px 0 12px}
+.intro .role{color:var(--body);font-size:21px}
+.intro .links .primary{background:var(--accent);color:white;padding:12px 23px;border:0;border-radius:7px}
+.intro .links .primary:hover{background:#105660}
+.intro .photo{margin-right:14px}
+.intro .photo:before{display:none}
+.intro .photo img{border-radius:50%;box-shadow:0 0 0 6px white,0 10px 28px #19262515}
+.label{font-weight:650;letter-spacing:.16em;font-size:12px;text-transform:uppercase}
+.intro~section{padding:32px 0}
+.intro+section{border:none;padding-top:38px}
+.intro~section h2{font-size:30px}
+.intro~section .grid{margin-top:22px;gap:17px}
+.topic{background:white;border:1px solid var(--border);border-radius:13px;padding:22px 24px}
+.topic:hover{background:#f3fafb}
+.topic svg{stroke:var(--accent);width:59px;height:39px}
+.topic h3{font-size:20px}
+.topic p{font-size:15px}
+.topic p,.about p{color:var(--body)}
+.intro~section.about{padding-top:27px}
+.about p:last-child{margin-bottom:0}
+button.active{background:var(--accent);border-color:var(--accent)}
+.folio .pair .stack h3:before,.folio>.stack{border-color:var(--accent)}
+.folio .pair .stack h3:before{background:var(--accent)}
+@media(max-width:760px){
+ .intro{display:flex;flex-direction:column-reverse;gap:24px;text-align:center;padding:32px 0}
+ .intro .photo{width:148px;margin:0}
+ .intro .role{font-size:17px;text-wrap:balance}
+ .intro .links{justify-content:center;gap:14px;font-size:13px}
+ .intro .links .primary{padding:11px 15px}
+ .intro h1{font-size:43px}
+ .label{font-size:10px}
+ .intro~section h2{font-size:26px}
+ .topic{padding:20px}
+}
