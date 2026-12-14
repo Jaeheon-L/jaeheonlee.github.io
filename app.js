@@ -31,8 +31,11 @@ function cards(){return '<div class="grid">'+topics.map(([title,desc,icon])=>'<a
 const section=(title,body)=>'<section class="detail"><h2>'+title+'</h2><div>'+body+'</div></section>'
 function entry(s){let [t,...r]=esc(s).split('\n');return '<article><strong>'+t+'</strong>'+r.join('\n')+'</article>'}
 function conference({text,url}){
- const [title,...meeting]=text.split('. ')
- return '<article><strong>'+esc(title)+'</strong>'+esc(meeting.join('. '))+(url?' &nbsp; '+link(url,'View abstract'):'')+'</article>'
+ const [title,meeting]=text.split(/\s*\[(?:Presentation|Poster)\]\.\s+/)
+ const type=text.includes('[Poster]')?'Poster Presentation':text.includes('[Presentation]')?'Oral Presentation':''
+ const year=meeting?.match(/\b(?:19|20)\d{2}\b/)?.[0]
+ const meta=(type?'<span>'+type+'</span>':'')+(url?link(url,'View Abstract'):'')
+ return '<article'+(year?' data-year="'+year+'"':'')+'><strong>'+esc(title)+'</strong> '+esc(meeting||'')+(meta?'<div class="conference-meta">'+meta+'</div>':'')+'</article>'
 }
 function paper({text,url}){
  let parts=esc(text).match(/^(.+?\(\d{4}\)\.)\s*(.+?)\. (.+)$/s)
@@ -102,7 +105,7 @@ function publications(){
  document.querySelector('#list').innerHTML=pub[group].filter(x=>norm(x.text+' '+x.url).includes(norm(input.value.trim()))).map(group==='Conferences'?conference:paper).join('')||'<p>No matches in this category.</p>'
  for(const item of main.querySelectorAll('#list article')){
  const year=item.textContent.match(/\b(?:19|20)\d{2}\b/)
- if(year)item.dataset.year=year[0]
+ if(year&&!item.dataset.year)item.dataset.year=year[0]
  }
  }
  for(let k in pub){let b=document.createElement('button');b.value=k;b.textContent=k+' · '+pub[k].length;b.onclick=()=>{group=k;show()};tabs.append(b)}
@@ -209,9 +212,12 @@ function organizeResearch(){
 }
 function teachingPage(a){
  const [,battery,transport]=lines(a[0]),[school,role,...courses]=lines(a[3])
- const ratings=[...transport.matchAll(/(Spring \d+) \[Overall rate: ([\d.]+)\/7.00\]/g)]
- return '<div class="highlights"><div class="wash"><small>CHMENG 150A · Student ratings</small><div class="scores">'+ratings.map(([,term,n])=>'<div><b>'+n+'</b>out of 7 · '+term+'</div>').join('')+'</div></div><div><small>UC Berkeley · August 2024</small><h2>Outstanding Graduate Student Instructor</h2><button class="read" onclick="document.querySelector(\'.feedback\').scrollIntoView()">Read student feedback ↓</button></div></div>'+
- group('Courses','<p class="tag">Graduate Student Instructor · UC Berkeley</p>'+cvRow('Summer 2026',battery.split(' (')[0],'CHMENG 189/289')+ratings.map(([_,term])=>cvRow(term,transport.split(' (')[0],'CHMENG 150A')).join(''))+
+ const scores=[battery,transport].flatMap(course=>{
+  const code=course.split('(')[1].split(',')[0]
+  return [...course.matchAll(/(Summer|Spring|Fall|Winter) (\d+) \[Overall rate: ([\d.]+)\/7\.00\]/g)].map(([,term,year,n])=>({code,term:term+' '+year,n,title:course.split(' (')[0]}))
+ })
+ return '<div class="highlights"><div class="wash"><small>Student ratings</small><div class="scores">'+scores.map(({code,term,n})=>'<div><b>'+n+'</b><span>out of 7</span><span>'+code+'</span><span>'+term+'</span></div>').join('')+'</div></div><div><small>UC Berkeley · August 2024</small><h2>Outstanding Graduate Student Instructor</h2><button class="read" onclick="document.querySelector(\'.feedback\').scrollIntoView()">Read student feedback ↓</button></div></div>'+
+ group('Courses','<p class="tag">Graduate Student Instructor · UC Berkeley</p>'+scores.map(({term,title,code})=>cvRow(term,title,code)).join(''))+
  group('Student feedback','<div class="feedback">'+visual('teaching','Eight UC Berkeley student comments. Open to enlarge.')+'</div>')+
  group('Certificates',list(lines(a[2]).slice(1)))+
  group('Earlier teaching',pair(block(school,list(courses),role),block('Hansung Science High School',list(lines(a[4]).slice(1)),lines(a[4])[0])))
