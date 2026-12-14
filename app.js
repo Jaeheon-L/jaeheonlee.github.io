@@ -100,9 +100,14 @@ function publications(){
  for(let b of tabs.children){b.classList.toggle('active',b.value===group);b.setAttribute('aria-pressed',b.value===group)}
  let norm=s=>s.toLowerCase().replace(/(\d)[,-](?=\d)/g,'$1').replace(/[‑–−]/g,'-')
  document.querySelector('#list').innerHTML=pub[group].filter(x=>norm(x.text+' '+x.url).includes(norm(input.value.trim()))).map(group==='Conferences'?conference:paper).join('')||'<p>No matches in this category.</p>'
+ for(const item of main.querySelectorAll('#list article')){
+ const year=item.textContent.match(/\b(?:19|20)\d{2}\b/)
+ if(year)item.dataset.year=year[0]
+ }
  }
  for(let k in pub){let b=document.createElement('button');b.value=k;b.textContent=k+' · '+pub[k].length;b.onclick=()=>{group=k;show()};tabs.append(b)}
  input.oninput=show;show()
+ main.querySelector('.page').append(input)
 }
 const fig=(src,alt)=>'<img class="figure" src="'+src+'.webp" alt="'+alt+'">'
 // Shared layouts for the four portfolio pages
@@ -122,9 +127,11 @@ function careerPage(a){
  const roles=lines(a[1]), add=lines(a[2])
  const links=['https://kgsa.net/','https://electrochemistry.berkeley.edu/ecs-student-chapter','https://www.cbe-gsac.com/home']
  const service=list(lines(activities)).replace(/Korean Graduate Students Association|University of California-Berkeley ECS Student Chapter|CBE Graduate Student Advisory Committee/g,t=>link(links.shift(),t))
- return group('','<div class="split"><div>'+block('Chemical engineering at UC Berkeley','<p>My work combines electrochemistry, transport and instrument design. Before Berkeley, I studied mechanical and chemical engineering at POSTECH and spent three years at the Agency for Defense Development.</p>'+link(siteSettings.cv,'View CV'),'Ph.D. candidate')+'</div>'+visual('career','Education and appointments at POSTECH, ADD, UC Berkeley and Berkeley Lab')+'</div>')+
- group('Experience',pair(block('UC Berkeley & Berkeley Lab','<h4>'+esc(roles[2])+' · '+lab+'</h4>'+list(roles.slice(4,6))+'<h4>'+esc(roles[6])+'</h4>'+list(roles.slice(7))),block(add[0],list(add.slice(1)))))+
- group('Education',[4,8,12].map(i=>block(a[i+1].replace('\n',' · '),list(lines(a[i+2])).replace('The McCloskey Lab',lab),(i===4?'Expected ':'')+a[i])).join(''))+
+ const job=(name,role,line)=>cvRow(line.split(' (').pop().slice(0,-1),name,role+' · '+esc(line.split(' (')[0]))
+ return jump(['Experience','Education','Awards','Certificates','Leadership'])+
+ group('',job(roles[1],roles[2],roles[5])+job(roles[0],roles[2]+' · '+lab,roles[4])+job(add[0],add[1],add[2])+cvRow('Spring 2024 & 2025 · Summer 2026',roles[0],roles[6]+' · '+roles[7].split(' (')[0])+
+ expand('Career overview','<p>My work combines electrochemistry, transport and instrument design. Before Berkeley, I studied mechanical and chemical engineering at POSTECH and spent three years at the Agency for Defense Development.</p>'+visual('career','Education and appointments')))+
+ group('Education',[4,8,12].map(i=>cvRow((i===4?'Expected ':'')+a[i],a[i+1].replace('\n',' · '),lines(a[i+2]).map(esc).join('<br>').replace('The McCloskey Lab',lab))).join(''))+
  group('Scholarships & awards',pair(block('UC Berkeley',list(lines(awards).slice(1))),block('POSTECH',list(lines(undergrad).slice(1)))))+
  group('Certificates',list(lines(certificates)))+
  group('Leadership & activities',pair(block('UC Berkeley',service),block('POSTECH',list(lines(clubs).filter(x=>!x.includes('| Summer'))))))+
@@ -175,26 +182,83 @@ function researchPage(a){
  text('Screening thermoelectric materials requires a quick way to compare the voltage each sample generates for a given temperature difference. A LabVIEW interface controlled Keithley instruments to measure the Seebeck coefficient of different materials at room temperature.')+
  source('Research internship · Thermal & Energy Lab')))
 }
+const cvRow=(date,title,info)=>'<div class="cvrow"><small>'+esc(date)+'</small><div><h3>'+esc(title)+'</h3>'+info+'</div></div>'
+const expand=(title,body)=>'<details><summary>'+title+'</summary>'+body+'</details>'
+const jump=labels=>'<div class="jump">'+labels.map((x,i)=>'<button class="'+(i?'':'chosen')+'">'+x+'</button>').join('')+'</div>'
+function organizeResearch(){
+ const [overview,...groups]=main.querySelectorAll('.folio')
+ overview.remove()
+ main.querySelector('.page').insertAdjacentHTML('afterend',jump(['All projects','UC Berkeley & Berkeley Lab','ADD','POSTECH']))
+ main.append(overview)
+ for(const g of groups){
+  const label=g.querySelector('h2')
+  label.hidden=true
+  for(const box of g.querySelectorAll('.research-row > div')){
+   const extra=[...box.children].slice(2)
+   box.insertAdjacentHTML('afterbegin','<small>'+label.textContent+'</small>')
+   box.insertAdjacentHTML('beforeend',expand(extra.some(el=>el.tagName==='H3')?'Explore project · Carbon-free cathodes · Zinc-ion transport':'Explore project',''))
+   box.querySelector('details').append(...extra)
+  }
+ }
+ const buttons=main.querySelectorAll('.jump button')
+ buttons.forEach((b,i)=>b.onclick=()=>{
+  buttons.forEach(x=>x.classList.toggle('chosen',x===b))
+  groups.forEach((g,j)=>g.hidden=i!==0&&j!==i-1)
+  overview.hidden=i!==0
+ })
+}
 function teachingPage(a){
  const [,battery,transport]=lines(a[0]),[school,role,...courses]=lines(a[3])
- return group('UC Berkeley','<p class="tag">Graduate Student Instructor</p>'+pair(block(battery.split(' (')[0],'<p>Summer 2026</p>','CHMENG 189/289'),block(transport.split(' (')[0],list(transport.split('150A, ')[1].slice(0,-1).split(', ')),'CHMENG 150A')))+group('Student feedback','<div class="feedback">'+visual('teaching','Eight student comments about teaching at UC Berkeley. Open the image to enlarge.')+'</div>')+
- group('Recognition & training',pair(...a.slice(1,3).map(s=>block(lines(s)[0],list(lines(s).slice(1))))))+
+ const ratings=[...transport.matchAll(/(Spring \d+) \[Overall rate: ([\d.]+)\/7.00\]/g)]
+ return '<div class="highlights"><div class="wash"><small>CHMENG 150A · Student ratings</small><div class="scores">'+ratings.map(([,term,n])=>'<div><b>'+n+'</b>out of 7 · '+term+'</div>').join('')+'</div></div><div><small>UC Berkeley · August 2024</small><h2>Outstanding Graduate Student Instructor</h2><button class="read" onclick="document.querySelector(\'.feedback\').scrollIntoView()">Read student feedback ↓</button></div></div>'+
+ group('Courses','<p class="tag">Graduate Student Instructor · UC Berkeley</p>'+cvRow('Summer 2026',battery.split(' (')[0],'CHMENG 189/289')+ratings.map(([_,term])=>cvRow(term,transport.split(' (')[0],'CHMENG 150A')).join(''))+
+ group('Student feedback','<div class="feedback">'+visual('teaching','Eight UC Berkeley student comments. Open to enlarge.')+'</div>')+
+ group('Certificates',list(lines(a[2]).slice(1)))+
  group('Earlier teaching',pair(block(school,list(courses),role),block('Hansung Science High School',list(lines(a[4]).slice(1)),lines(a[4])[0])))
 }
-
+const iconPaths=["M4 13h32v23H4z M13 13V7h14v6M4 20l16 5 16-5M20 21v7", "M3 17 20 8l17 9-17 9zM10 22v9q10 6 20 0v-9M36 18v12", "M14 4h12M17 4v13L6 34q-1 2 3 2h22q4 0 3-2L23 17V4M12 25h16", "M3 22h7l4-12 6 23 6-27 5 16h6", "M13 10 3 20l10 10M27 10l10 10-10 10M23 6l-6 28", "M16 29V10l18-4v20M16 29a6 4 0 1 1-12 0 6 4 0 1 1 12 0M34 26a6 4 0 1 1-12 0 6 4 0 1 1 12 0M16 15l18-4", "M12 6h16M15 6q1 6-5 12Q4 27 14 35h12Q36 27 30 18q-6-6-5-12M9 21h22M10 28h20", "M5 8h30v20H5zM14 35h12M20 28v7M10 21l6-6 6 5 7-7", "M20 5l14 7v16l-14 7-14-7V12zM6 12l14 8 14-8M20 20v15"]
+const symbolFor=i=>'<svg aria-hidden="true" width="36" height="36" viewBox="0 0 40 40"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="'+iconPaths[i]+'"/></svg>'
+function skillCards(a){
+ const fields=[
+ [3,'Electrochemistry','DEMS|Gas analysis|Cell testing'],
+ [2,'Characterization','Physisorption|SEM–EDS|FTIR|TGA|DVS'],
+ [8,'Mechanical design','SolidWorks|CATIA|3D design'],
+ [4,'Programming','Python|MATLAB|C|C++'],
+ [7,'Instrumentation','Arduino|LabVIEW|Chromatography'],
+ [0,'Modeling','COMSOL|CFD|Deep learning']]
+ return '<div class="tiles">'+fields.map(([i,t,tags])=>'<div class="tile">'+symbolFor(i)+'<h3>'+t+'</h3>'+list(tags.split('|'),'pills')+'</div>').join('')+'</div><div class="wash lang"><h3>Languages</h3>'+lines(a[1]).reverse().map(x=>'<span>'+esc(x)+'</span>').join('')+'</div>'+expand('Skills by proficiency',pair(...[2,4].map(i=>block(a[i],list(lines(a[i+1]))))))
+}
+function activitiesPage(a){
+ const cards=[
+ [4,'Engineering & art','ARSIO','Chief Engineer for installations and performances that combine art and technology.',3],
+ [1,'Community','Mentoring & outreach','Research mentoring at Berkeley and career conversations with students in Korea.',5],
+ [5,'Music','Violin','POSTECH Orchestra · Concertmaster and violinist.',7],
+ [6,'Studio practice','Ceramics','A personal collection of ceramic work.',0]]
+ return '<div class="tiles">'+cards.map(([i,label,title,desc,j])=>'<div class="tile">'+symbolFor(i)+'<div><small>'+label+'</small><h3>'+title+'</h3><p>'+desc+'</p>'+(j?expand('View details',list(lines(a[j].replace('Outreach03','Outreach\n03')))):link('https://ceramics.jaeheon-lee.com',a[8]+' · Portfolio ↗'))+'</div></div>').join('')+'</div>'+expand('Military service · Republic of Korea Army · First Lieutenant · 2019–2022',list(lines(a[1])).replace('Research Officers for National Defense',link('https://www.rond.or.kr/','Research Officers for National Defense')))
+}
 function render(){
 let k=location.hash.slice(1)||document.body.dataset.page||'home'
 nav.className='';menu.setAttribute('aria-expanded','false')
 nav.innerHTML=Object.entries(pages).map(([id,label])=>'<a href="#'+id+'" class="'+(id===k?'active':'')+'">'+label+'</a>').join('')
 document.title=(pages[k]?pages[k]+' | ':'')+'Jaeheon Lee'
 main.innerHTML=pages[k]?'<div class="page"><h1>'+pages[k]+'</h1></div>':home()
+if(pages[k]){
+ main.dataset.view=k
+ const action={career:link(siteSettings.cv,'View CV ↗'),research:'<a href="#accomplishment">View publications →</a>',otheractivities:link('https://ceramics.jaeheon-lee.com','Ceramics portfolio ↗')}
+ main.querySelector('.page').insertAdjacentHTML('beforeend',action[k]||'')
+}else delete main.dataset.view
 let a=data[k]
 if(k==='accomplishment')publications()
 if(k==='career')main.innerHTML+=careerPage(a)
 if(k==='research')main.innerHTML+=researchPage(a)
 if(k==='teaching')main.innerHTML+=teachingPage(a)
-if(k==='skills')for(let i=0;i<a.length;i+=2)main.innerHTML+=section(a[i],list(lines(a[i+1]),'skillset'))
-if(k==='otheractivities')for(let i=0;i<a.length-1;i+=2)main.innerHTML+=section(a[i],entry(a[i+1])+(i===6?link('https://ceramics.jaeheon-lee.com','Ceramics portfolio'):''))
+if(k==='skills')main.innerHTML+=skillCards(a)
+if(k==='otheractivities')main.innerHTML+=activitiesPage(a)
+if(k==='research')organizeResearch()
+if(k==='career')main.querySelectorAll('.jump button').forEach((b,i)=>b.onclick=()=>{
+ main.querySelectorAll('.folio')[i].scrollIntoView()
+ main.querySelectorAll('.jump button').forEach(x=>x.classList.toggle('chosen',x===b))
+})
 window.scrollTo(0,0)
 }
 window.onhashchange=render;render()
