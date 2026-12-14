@@ -157,27 +157,16 @@ article strong{font-weight:620;line-height:1.45;letter-spacing:-.018em}
 @media(max-width:1080px){#menu{display:block}nav{display:none}nav.open{display:grid;width:100%;gap:12px;padding-bottom:18px}header .bar{flex-wrap:wrap}}
 @media(max-width:760px){.folio .pair{gap:32px}.folio h3{font-size:19px}.folio li,.skillset li{font-size:15px}.folio .pair .stack h3{margin-bottom:4px}.grid{display:block}.topic{margin:12px 0}}
 
-/* Research galleries: flatten the original pair and featured item. */
-.folio:has(> .feature > article > .visual){
- display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 24px;align-items:start;
- h2{grid-column:1/-1;margin:0}
- > .pair, > .feature{display:contents}
- article{margin:0;border:0;padding:0;font-size:15px}
- .visual{background:#f6f8fa;margin:0 0 18px}
- .visual img{width:100%;aspect-ratio:1.7;object-fit:contain}
- h3{font-size:19px;line-height:1.4;text-wrap:balance}
- @media(max-width:1099px){
-  grid-template-columns:repeat(4,minmax(0,1fr));
-  article{grid-column:span 2}
-  .feature article{grid-column:2/span 2}
- }
- @media(max-width:719px){
-  grid-template-columns:minmax(0,1fr);
-  article,.feature article{grid-column:1}
- }
-}
-@media(min-width:720px){
- .folio:has(> .feature > article > .visual) article{display:flex;flex-direction:column;align-self:stretch}
- .folio:has(> .feature > article > .visual) article .external{margin-top:auto}
- .folio:has(> .feature > article > .visual) article h3{min-height:2.8em}
+/* Research figures and accompanying text */
+.folio .research-row{display:grid;grid-template-columns:40% minmax(0,1fr);align-items:center;gap:clamp(24px,4vw,56px)}
+.folio .research-row+.research-row{margin-top:30px;padding-top:30px;border-top:1px solid var(--rule)}
+.folio .research-row .visual{margin:0;background:#f7f9fa}
+.research-row .visual img{aspect-ratio:1.7;object-fit:contain}
+.folio .research-row h3{margin:0 0 10px;text-wrap:balance}
+.folio .research-row p+h3{margin-top:22px}
+.folio .research-row p:last-child{margin-bottom:0}
+.research-row p{font-size:15.5px}
+@media(max-width:719px){
+ .folio .research-row{grid-template-columns:1fr;gap:18px}
+ .folio .research-row h3{font-size:19px}
 }

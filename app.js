@@ -78,14 +78,19 @@ function careerPage(a){
  group('Summer study',list(lines(clubs).filter(x=>x.includes('| Summer'))))
 }
 function researchPage(a){
+ function row(img,title,body){
+  return '<article class="research-row">'+visual(img,title)+'<div><h3>'+esc(title)+'</h3>'+body+'</div></article>'
+ }
  function project(i,img,url){
   const parts=lines(a[i]),title=i===8?parts.splice(0,2).join(' '):i<8?parts.splice(0).join(' '):parts.shift()
-  return '<article>'+visual(img,title)+'<h3>'+esc(title)+'</h3>'+parts.map(t=>'<p>'+esc(t)+'</p>').join('')+(url?link(url,'Watch project video'):'')+'</article>'
+  const info={5:'I studied porous adsorbents and membranes for removing hazardous gases from air.',7:'I used computational fluid dynamics to study how the internal geometry of a purifier affects airflow and breathing resistance.'}
+  if(info[i])parts.push(info[i])
+  return row(img,title,parts.map(t=>'<p>'+esc(t)+'</p>').join('')+(url?link(url,'Watch project video'):''))
  }
- return group(a[0],'<div class="feature">'+visual('overview','Research interests in sustainable energy and environmental solutions')+'</div>')+
- group(a[1],pair(block(a[2],'<p>I study how confinement in metal–organic frameworks affects the local environment and transport of ions.</p>'),block(lines(a[3]).join(' '),'<p>I track gas consumption and evolution under controlled humidity to study lithium hydroxide formation and oxidation on carbon and manganese dioxide cathodes.</p>'))+'<div class="feature">'+visual('battery','Solid-state metal–oxygen battery research')+'</div>')+
- group('Agency for Defense Development',pair(project(5,'materials'),project(7,'flow'))+'<div class="feature">'+project(8,'ar')+'</div>')+
- group(a[9],pair(project(10,'janggi','https://youtu.be/u_xDlR5_NGM'),project(11,'piano','https://www.youtube.com/watch?v=v7P4J5dMQQM'))+'<div class="feature">'+project(12,'seebeck')+'</div>')
+ return group(a[0],row('overview','Sustainable energy and environmental solutions','<p>I combine electrochemical measurements, materials characterization and numerical modeling to study how gases and ions move and react in batteries and porous materials.</p>'))+
+ group(a[1],row('battery',lines(a[3]).join(' '),'<p>I track gas consumption and evolution under controlled humidity to study lithium hydroxide formation and oxidation on carbon and manganese dioxide cathodes.</p><h3>'+esc(a[2])+'</h3><p>I study how confinement in metal–organic frameworks affects the local environment and transport of ions.</p>'))+
+ group('Agency for Defense Development',project(5,'materials')+project(7,'flow')+project(8,'ar'))+
+ group(a[9],project(10,'janggi','https://youtu.be/u_xDlR5_NGM')+project(11,'piano','https://www.youtube.com/watch?v=v7P4J5dMQQM')+project(12,'seebeck'))
 }
 function teachingPage(a){
  const [,battery,transport]=lines(a[0]),[school,role,...courses]=lines(a[3])
