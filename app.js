@@ -78,19 +78,41 @@ function careerPage(a){
  group('Summer study',list(lines(clubs).filter(x=>x.includes('| Summer'))))
 }
 function researchPage(a){
- function row(img,title,body){
-  return '<article class="research-row">'+visual(img,title)+'<div><h3>'+esc(title)+'</h3>'+body+'</div></article>'
- }
- function project(i,img,url){
-  const parts=lines(a[i]),title=i===8?parts.splice(0,2).join(' '):i<8?parts.splice(0).join(' '):parts.shift()
-  const info={5:'I studied porous adsorbents and membranes for removing hazardous gases from air.',7:'I used computational fluid dynamics to study how the internal geometry of a purifier affects airflow and breathing resistance.'}
-  if(info[i])parts.push(info[i])
-  return row(img,title,parts.map(t=>'<p>'+esc(t)+'</p>').join('')+(url?link(url,'Watch project video'):''))
- }
- return group(a[0],row('overview','Sustainable energy and environmental solutions','<p>I combine electrochemical measurements, materials characterization and numerical modeling to study how gases and ions move and react in batteries and porous materials.</p>'))+
- group(a[1],row('battery',lines(a[3]).join(' '),'<p>I track gas consumption and evolution under controlled humidity to study lithium hydroxide formation and oxidation on carbon and manganese dioxide cathodes.</p><h3>'+esc(a[2])+'</h3><p>I study how confinement in metal–organic frameworks affects the local environment and transport of ions.</p>'))+
- group('Agency for Defense Development',project(5,'materials')+project(7,'flow')+project(8,'ar'))+
- group(a[9],project(10,'janggi','https://youtu.be/u_xDlR5_NGM')+project(11,'piano','https://www.youtube.com/watch?v=v7P4J5dMQQM')+project(12,'seebeck'))
+ const cite=(doi,label)=>link('https://doi.org/'+doi,label)
+ const heading=t=>'<h3>'+esc(t)+'</h3>'
+ const text=t=>'<p>'+esc(t)+'</p>'
+ const source=s=>'<p style="font-size:14px;margin:10px 0 0">'+s+'</p>'
+ const row=(img,title,body)=>'<article class="research-row">'+visual(img,title)+'<div>'+heading(title)+body+'</div></article>'
+ const video=url=>link(url,'Watch project video')
+ return group(a[0],row('overview','Gas transport and interfacial reactions',
+ text('When a battery charges, how much of the current reverses the discharge reaction, and how much goes into side reactions? I build instruments to measure gases during electrochemical cycling and use transport models to understand how molecules move and react in porous materials.')))+
+ group(a[1],row('battery','What happens when a solid-state lithium–oxygen battery recharges?',
+ text('We developed HiDEMS to control humidity and measure gas uptake and release during cycling. In cells with a solid electrolyte and a porous carbon cathode, the main discharge product shifted from Li₂O₂ to LiOH over successive cycles. Charging LiOH produced little O₂ and more CO₂ from carbon corrosion. This finding motivates my work on carbon-free cathodes.')+
+ source(cite('10.1002/aenm.202504050','Advanced Energy Materials (2026)'))+
+ heading('Zinc-ion transport in nanoconfined electrolytes')+
+ text('I study how confining zinc salts inside zirconium-based metal–organic frameworks changes ion transport. A central question is whether the pores can restrict anion motion while allowing zinc ions to move through the electrolyte.')+
+ source('Ongoing research · ESRA Science and Management Review · AIChE 2026')))+
+ group('Agency for Defense Development',
+ row('materials','Breathable membranes for gas and aerosol filtration',
+ text('A protective membrane must capture particles and gases while allowing air and water vapor to pass. We combined electrospun fibers with adsorbent particles to address both tasks in a single thin membrane. The fiber network filtered aerosols, while the embedded particles provided sites for gas adsorption.')+
+ source(cite('10.1021/acsami.2c06940','ACS Applied Materials & Interfaces (2022)')))+
+ row('flow','How airflow shapes filter performance',
+ text('I used a genetic algorithm to fit a transport model to breakthrough curves, which track how much gas passes through an adsorbent over time. In a related study, we modeled airflow inside flat filters. Peak flow speed correlated more closely with breakthrough time than the local mean age of the air.')+
+ source(cite('10.1016/j.cej.2023.145301','Chemical Engineering Journal (2023)'))+
+ source(cite('10.1016/j.cherd.2023.06.020','Chemical Engineering Research and Design (2023)')))+
+ row('ar','Mobile augmented reality for image classification',
+ text('This project explored how a portable camera system could display classification results alongside the live image. We brought image capture, a Python classification model and the display together on a Raspberry Pi 3 Model B+.')+
+ source('Poster · Korea Institute of Military Science and Technology Conference (2020)'))) +
+ group(a[9],
+ row('janggi','Smart Janggi',
+ text('Our capstone team built a robot that plays Janggi, a Korean strategy board game, on a physical board. The robot reads the positions of the pieces, selects a move and carries it out with a 3D-printed mechanism. The project connected Python software with a Raspberry Pi and an Arduino.')+
+ source('Mechanical engineering capstone · '+video('https://youtu.be/u_xDlR5_NGM')))+
+ row('piano','CocktailPiano',
+ text('Could a piano performance inspire a drink? Our team built an instrument that interprets the mood of a performance and automatically mixes a matching cocktail. The system combined a Python model with a LattePanda Alpha and an Arduino Mega.')+
+ source('POSTECH UGRP Grand Prize (2019) · '+video('https://www.youtube.com/watch?v=v7P4J5dMQQM')))+
+ row('seebeck','Rapid screening of thermoelectric materials',
+ text('The Seebeck coefficient describes how much voltage a material generates for a given temperature difference. During my research internship, I developed a room-temperature screening setup that used LabVIEW to control Keithley instruments and measure the Seebeck coefficient of different materials.')+
+ source('Research internship · Thermal & Energy Lab')))
 }
 function teachingPage(a){
  const [,battery,transport]=lines(a[0]),[school,role,...courses]=lines(a[3])
