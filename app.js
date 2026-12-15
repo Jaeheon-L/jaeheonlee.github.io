@@ -27,12 +27,14 @@ function renderFooter() {
   document.addEventListener('visibilitychange', () => {
     if (!document.hidden) syncYear()
   })
-  block.append(siteSettings.footer, copyright)
+  const contact=document.createElement('div')
+  contact.textContent=['jaeheon_lee','berkeley.edu'].join('[at]')
+  block.append(siteSettings.footer,contact,copyright)
   footer.replaceChildren(block)
 }
 renderFooter()
 
-const pages={career:'Career & Education',research:'Research',teaching:'Teaching',accomplishment:'Publications',skills:'Skills',otheractivities:'Other Activities'}
+const pages={career:'Career & Education',research:'Research',teaching:'Teaching',accomplishment:'Publications',skills:'Skills',otheractivities:'Beyond Research'}
 const main=document.querySelector('main'),nav=document.querySelector('nav'),menu=document.querySelector('#menu')
 menu.onclick=()=>menu.setAttribute('aria-expanded',nav.classList.toggle('open'))
 const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
@@ -41,7 +43,7 @@ const topics=[
 ['Metal–oxygen batteries','How does humidity change the reactions at a solid-state lithium–oxygen cathode?','<rect x="7" y="14" width="64" height="34" rx="4"/><path d="M71 25h5v12h-5M18 31h10m-5-5v10m25-5h10M37 15v32"/>'],
 ['Confined electrolytes','How do nanoscale pores influence ion transport in solid electrolytes?','<path d="M5 28 18 6h25l13 22-13 22H18ZM43 6h25l13 22-13 22H43"/><circle cx="30" cy="28" r="6"/><circle cx="67" cy="28" r="4"/>'],
 ['Operando diagnostics','What can gases released during cycling tell us about competing battery reactions?','<path d="M2 44h15l6-16 6 16h9L47 6l7 38h8l6-22 5 22h10"/>']]
-function cards(){return '<div class="grid">'+topics.map(([title,desc,icon])=>'<a class="topic" href="/research/"><svg aria-hidden="true" viewBox="0 0 85 56" fill="none" stroke="#126580" stroke-width="2.2">'+icon+'</svg><h3>'+title+'</h3><p>'+desc+'</p></a>').join('')+'</div>'}
+function cards(){return '<div class="grid">'+topics.map(([title,desc,icon],i)=>'<a class="topic" href="/research/#'+['metal-oxygen-batteries','confined-electrolytes','operando-diagnostics'][i]+'"><svg aria-hidden="true" viewBox="0 0 85 56" fill="none" stroke="#126580" stroke-width="2.2">'+icon+'</svg><h3>'+title+'</h3><p>'+desc+'</p></a>').join('')+'</div>'}
 const section=(title,body)=>'<section class="detail"><h2>'+title+'</h2><div>'+body+'</div></section>'
 function entry(s){let [t,...r]=esc(s).split('\n');return '<article><strong>'+t+'</strong>'+r.join('\n')+'</article>'}
 function conference({text,url}){
@@ -75,13 +77,101 @@ function journalLine(reference,year,url){
  const [jif,rank,size,field]=metric
  const pct=((size-rank+0.5)*100/size).toFixed(1)
  const id='metric-'+encodeURIComponent(doi(url))
- return '<i>'+name+'</i> <button class="jcr-info" popovertarget="'+id+'" title="Show '+year+' category and rank">(IF '+jif+' · JCR '+pct+'%)</button><i>'+rest+'</i>'+
+ return '<i>'+name+'</i> <button class="jcr-info" popovertarget="'+id+'" title="Show '+year+' category and rank">(IF '+jif+' · Top '+(100-Number(pct)).toFixed(1)+'%)</button><i>'+rest+'</i>'+
  '<div class="jcr-detail" id="'+id+'" popover><button popovertarget="'+id+'" popovertargetaction="hide" aria-label="Close">×</button>'+
  '<strong>'+name+'</strong>'+year+' Journal Impact Factor · '+jif+'<br>'+field+' · Rank '+rank+' of '+size+
  '<br>JIF percentile · '+pct+'%<p>Based on the journal’s rank in this category for the publication year. A higher percentile indicates a higher rank.</p></div>'
 }
+function highlights(){
+ const items=[
+ ['Nov 2026','Presented two talks and a poster at the AIChE Annual Meeting in Minneapolis, covering nanoconfined electrolytes and solid-state lithium–oxygen batteries.','/publications/#conferences','Presentations'],
+ ['Oct 2026','Selected to represent a science thrust with a poster on zinc-ion transport in metal–organic frameworks at the ESRA Science and Management Review.','/research/#confined-electrolytes','Project'],
+ ['Oct 2026','Co-authored a paper in <i>Energy &amp; Environmental Science</i> on how pH and ion insertion affect oxygen electrocatalysis on MnO₂.','https://doi.org/10.1039/d6ee04309g','Paper'],
+ ['Sep 2026','Granted U.S. Patent No. 12,723,966 as a co-inventor of a dynamic swatch testing device and method.','https://patents.google.com/patent/US12723966B2/en','Patent'],
+ ['Summer 2026','Received a student rating of 7.00 out of 7 as a graduate student instructor for Battery Science and Engineering at UC Berkeley.','/teaching/#courses','Course']]
+ return '<section class="news"><h2>News &amp; Highlights</h2>'+items.map(([date,copy,url,label])=>'<div class="event"><span>'+date+'</span><div>'+copy+' '+(url.startsWith('/')?'<a href="'+url+'">'+label+' →</a>':link(url,label+' ↗'))+'</div></div>').join('')+'</section>'
+}
+function professionalService(){
+ const journals=['Nature Communications','Advanced Functional Materials','Chemistry of Materials','ACS Sustainable Chemistry & Engineering','Microporous and Mesoporous Materials','Journal of Hazardous Materials','Journal of Hazardous Materials Advances','Journal of Energy Storage']
+ return group('Professional service',pair(
+ block('Journal peer review',list(journals)),
+ block('Judging & professional memberships',list(['2026 · AIChE Annual Student Conference, Undergraduate Student Poster Competition','2026 · Contra Costa County Regional Science Fair','2025 & 2026 · West Contra Costa Unified School District Science & Engineering Fair'])+
+ '<h4>Memberships</h4>'+list(['AIChE','The Electrochemical Society (ECS)','American Chemical Society (ACS)','KSEA'],'pills')+'<p>ACS Reviewer Lab · September 2025</p>')))
+}
+function mentoring(){
+ return group('Research mentoring','<p class="tag">Undergraduate researchers · UC Berkeley</p>'+
+ cvRow('Sep 2026 – present','May Oo','Redox mediators in metal–oxygen batteries')+
+ cvRow('Jan 2026 – present','Carolina Davalos','Nanoconfinement in metal–organic frameworks for single-ion conduction')+
+ cvRow('Aug 2023 – May 2026','Jiyun Kang','Effects of manganese dioxide polymorphs on lithium-ion battery stability<br>Third place · 2025 AIChE Undergraduate Poster Competition'))
+}
+function feedback(){
+ const quotes=[
+ 'His explanations made everything seem so intuitive and easy.',
+ 'He always cares about the overall understanding of students and goes out of his way to provide help for us.',
+ 'I gained a lot out of his OH, and I think he was the best at explaining the harder math concepts that the class encounters.',
+ 'He always thinks before answering questions, which is always a great sign that he truly cares about the students.',
+ 'The best part about Jaeheon is that he\'s got all these different perspectives on the material.',
+ 'Overall he was an incredible resource and his discussion sections and Friday morning office hours were invaluable for my success in this class.',
+ 'He goes over the concepts on a much more relatable basis and goes above and beyond during office hours.',
+ 'I would not have been able to succeed in this class at all without him.']
+ const grid=arr=>'<div class="quotes">'+arr.map(q=>'<blockquote>“'+esc(q)+'”</blockquote>').join('')+'</div>'
+ return group('Student feedback','<div class="feedback"><p class="tag">UC Berkeley · Excerpts from student evaluations</p>'+grid(quotes.slice(0,4))+expand('Four more comments',grid(quotes.slice(4)))+link('/media/teaching.webp','Read the original evaluations ↗')+'</div>')
+}
+const projectInfo={
+ battery:['metal-oxygen-batteries','Published','Li–O₂|Humidity|HiDEMS'],
+ zinc:['confined-electrolytes','Ongoing','Zn²⁺ transport|MOFs|Nanoconfinement'],
+ overview:['operando-diagnostics','Ongoing','Gas analysis|Instrumentation|Electrochemistry'],
+ materials:['membranes','Published','Materials|Membranes'],
+ flow:['gas-transport','Published','Gas transport|Modeling'],
+ ar:['augmented-reality','Completed','Computer vision|Python'],
+ janggi:['smart-janggi','Completed','Robotics|Mechatronics'],
+ piano:['cocktail-piano','Completed','Machine learning|Music'],
+ seebeck:['thermoelectrics','Completed','LabVIEW|Instrumentation']
+}
+function projectLabels(state,tags){
+ return '<div class="project-tags"><span class="state '+state.toLowerCase()+'">'+state+'</span>'+tags.split('|').map(t=>'<span>'+esc(t)+'</span>').join('')+'</div>'
+}
+function anchors(){
+ const hash=location.hash.slice(1)
+ if(hash==='conferences'&&main.dataset.view==='accomplishment'){
+  main.querySelector('.tabs button[value="Conferences"]')?.click()
+ }
+ const dest=document.getElementById(hash)
+ if(dest&&hash)requestAnimationFrame(()=>dest.scrollIntoView({block:'start'}))
+}
+const paperTopics={
+ 'd6ee04309g':'Electrocatalysis|MnO₂',
+ 's41560-026-01988-w':'Batteries|Cathodes',
+ 'aenm.202504050':'Batteries|Li–O₂|Operando',
+ 'jacs.5c12089':'Electrolytes|Reactive oxygen',
+ 'jacs.5c07551':'MOFs|CO₂ capture',
+ 'j.jhazmat.2024.134311':'Modeling|Gas transport',
+ 's41467-023-43808-9':'Batteries|Operando',
+ 'j.cej.2023.145301':'Modeling|Adsorption',
+ 'j.cherd.2023.06.020':'Modeling|Gas transport',
+ 'acsami.2c06940':'Materials|Membranes',
+ 'kscfe.2022.27.2.046':'Modeling|Fluid dynamics',
+ 'aenm.202201001':'Energy harvesting|Sensors',
+ 'molecules26133837':'MOFs|Adsorption',
+ 'j.matlet.2020.129105':'MOFs|Materials',
+ '00032719.2020.1768399':'MOFs|Spectroscopy'
+}
+const tagsFor=x=>paperTopics[doi(x.url)?.split('/').pop()]||''
+const isFirst=x=>/^J\. Lee(?:[¹*]+)?\s*,/.test(x.text.trim())
+function journalPaper(item,parts){
+ const {text,url}=item
+ const year=parts[1].match(/\((\d{4})\)\.$/)[1]
+ const authors=parts[1].replace(/ \(\d{4}\)\.$/,'').replace(/(^|, )(J\. Lee)(?=,|$)/g,'$1<b>$2</b>')
+ const full=main.dataset.view==='accomplishment'
+ const key=doi(url).replace(/[^a-z0-9]+/g,'-')
+ const tags=tagsFor(item)
+ const downloads=full?['bib','ris'].map(ext=>'<a class="export" download href="/citations/'+key+'.'+ext+'">'+(ext==='bib'?'BibTeX':'RIS')+'</a>').join(''):''
+ return '<article class="journal-entry" data-year="'+year+'"><strong>'+parts[2]+'</strong><div class="byline">'+authors+'</div><div class="source-line">'+journalLine(parts[3],year,url)+(full?'':' · '+year)+'</div>'+
+ '<div class="paper-actions">'+link(url,'View publication ↗')+citationBadge(url)+downloads+(full&&tags?'<span class="keywords">'+tags.split('|').map(t=>'<span>'+esc(t)+'</span>').join('')+'</span>':'')+'</div></article>'
+}
 function paper({text,url}){
  let parts=esc(text).match(/^(.+?\(\d{4}\)\.)\s*(.+?)\. (.+)$/s)
+ if(parts&&journalIds.has(doi(url)))return journalPaper({text,url},parts)
  return '<article>'+(parts?'<strong>'+parts[2]+'</strong>'+parts[1].replace(/\bJ\. Lee\b/g,'<b>J. Lee</b>')+'<br>'+journalLine(parts[3],parts[1].match(/\((\d{4})\)\.$/)[1],url):esc(text))+(url?' &nbsp; '+link(url,data.publications.Patents.some(p=>p.url===url)?'View patent':'View publication')+citationBadge(url):'')+'</article>'
 }
 function selectedJournals(){return data.publications.Journals.filter(({text})=>/^J\. Lee(?:[¹*]+)?\s*,/.test(text.trim())).slice(0,4)}
@@ -89,11 +179,11 @@ function home(){
 let [scholar,linkedin]=data.links
 const cv=siteSettings.cv
 const selected=selectedJournals()
-const intro='<div class="intro"><div><div class="label">Battery electrochemistry</div><h1>Jaeheon Lee</h1><div class="role">Ph.D. Candidate in Chemical Engineering at UC Berkeley</div><div class="links"><a class="primary" target="_blank" rel="noopener" href="'+cv+'">View CV</a>'+link(scholar,'Google Scholar')+link(linkedin,'LinkedIn')+'</div></div><div class="photo"><img src="/media/preview/portrait-480.webp" srcset="/media/preview/portrait-240.webp 240w, /media/preview/portrait-480.webp 480w" sizes="(max-width:760px) 148px, 300px" width="480" height="480" style="height:auto" fetchpriority="high" alt="Jaeheon Lee"></div></div>'
+const intro='<div class="intro"><div><div class="label">Battery electrochemistry</div><h1>Jaeheon Lee</h1><div class="role">Ph.D. Candidate in Chemical Engineering at UC Berkeley</div><p class="mission">Investigating interfacial reactions and ion transport in solid-state electrochemical energy systems through operando diagnostics.</p><div class="links"><a class="primary" target="_blank" rel="noopener" href="'+cv+'">View CV</a>'+link(scholar,'Google Scholar')+link(linkedin,'LinkedIn')+'</div></div><div class="photo"><img src="/media/preview/portrait-480.webp" srcset="/media/preview/portrait-240.webp 240w, /media/preview/portrait-480.webp 480w" sizes="(max-width:760px) 148px, 300px" width="480" height="480" style="height:auto" fetchpriority="high" alt="Jaeheon Lee"></div></div>'
 const research='<section><div class="row"><h2>Research interests</h2><a href="/research/">Explore research</a></div>'+cards()+'</section>'
 const about='<section class="about"><h2>About me</h2><p style="font-size:16px">Jaeheon is a Ph.D. Candidate in Chemical Engineering at <a class="external" target="_blank" rel="noopener" href="https://www.berkeley.edu/">UC Berkeley</a>, and a Graduate Student Research Assistant at <a class="external" target="_blank" rel="noopener" href="https://www.lbl.gov/">Lawrence Berkeley National Laboratory</a>. His research interests span sustainable energy and environmental solutions, bridging fundamental science with practical applications. He is currently focusing on the Fundamental Electrochemistry of Metal-Oxygen Cathodes and Nano-confined Electrolytes in Solid-State Batteries, with specific interests in:</p><ol style="padding-left:1.4em;color:#40546a"><li>Electrochemistry of Solid-state Metal-oxygen Batteries.</li><li>Solid-state Battery Electrochemistry &amp; Nano-confined Ion Transport.</li><li>Operando Battery Diagnostic System Development.</li></ol><p>Jaeheon received his B.S. in Mechanical Engineering and B.S. in Chemical Engineering (Double Major) at <a class="external" target="_blank" rel="noopener" href="https://postech.ac.kr/eng/index.do">POSTECH</a> in 2019. Following graduation, he served as a Research Officers for National Defense (<a class="external" target="_blank" rel="noopener" href="https://www.rond.or.kr/">ROND</a>, Army First Lieutenant) and a researcher in the Chem-Bio technology center at the <a class="external" target="_blank" rel="noopener" href="https://add.re.kr/eps">Agency for Defense Development</a> (ADD) for 3 years. His work at ADD focused on developing porous materials and membranes for the adsorption and decomposition of hazardous substances, and optimizing gas flow structures through numerical modeling &amp; computational analysis.</p></section>'
 const publications='<section><div class="row"><h2>Selected publications</h2><a href="/publications/">All publications</a></div><div class="selected-papers">'+selected.map(paper).join('')+'</div></section>'
-return intro+research+about+publications
+return intro+research+highlights()+about+publications
 }
 // Verified DOI snapshot. Keep a readable graph even when the API is offline.
 const savedCitations={"10.1039/d6ee04309g":[2,{"2026":2}],"10.1038/s41560-026-01988-w":[29,{"2026":29}],"10.1002/aenm.202504050":[5,{"2026":5}],"10.1021/jacs.5c12089":[9,{"2026":9}],"10.1021/jacs.5c07551":[10,{"2025":2,"2026":8}],"10.1016/j.jhazmat.2024.134311":[7,{"2024":2,"2025":1,"2026":4}],"10.1038/s41467-023-43808-9":[26,{"2024":5,"2025":8,"2026":13}],"10.1016/j.cej.2023.145301":[8,{"2024":3,"2025":2,"2026":3}],"10.1016/j.cherd.2023.06.020":[5,{"2023":1,"2026":4}],"10.1021/acsami.2c06940":[14,{"2023":3,"2024":3,"2025":3,"2026":5}],"10.6112/kscfe.2022.27.2.046":[0,{}],"10.1002/aenm.202201001":[33,{"2022":3,"2023":8,"2024":11,"2025":6,"2026":5}],"10.3390/molecules26133837":[20,{"2022":4,"2023":4,"2024":4,"2025":5,"2026":3}],"10.1016/j.matlet.2020.129105":[18,{"2021":2,"2022":5,"2023":3,"2024":2,"2025":1,"2026":5}],"10.1080/00032719.2020.1768399":[8,{"2020":1,"2021":2,"2022":1,"2023":4}]}
@@ -181,15 +271,15 @@ function citationPanel(){
 function publications(){
  const redraw=citationPanel()
  let group='Journals',pub=data.publications
- main.insertAdjacentHTML('beforeend','<input type="search" placeholder="Search by title, author or year" aria-label="Search current category"><div class="pub-controls"><div class="tabs"></div><label class="sort-label">Sort by <select aria-label="Sort journals"><option value="new">Newest first</option><option value="most">Most cited</option><option value="least">Least cited</option><option value="old">Oldest first</option></select></label></div><div id="list" aria-live="polite"></div>')
+ main.insertAdjacentHTML('beforeend','<input type="search" placeholder="Search titles, authors, keywords or years" aria-label="Search current category"><div id="conferences" class="pub-controls"><div class="tabs"></div><label class="first-check"><input type="checkbox">First author only</label><label class="sort-label">Sort by <select aria-label="Sort journals"><option value="new">Newest first</option><option value="most">Most cited</option><option value="least">Least cited</option><option value="old">Oldest first</option></select></label></div><div id="list" aria-live="polite"></div>')
  let input=main.querySelector('input'),tabs=main.querySelector('.tabs')
  const sort=main.querySelector('.sort-label select')
  const yearOf=x=>Number(x.text.match(/\((\d{4})\)/)?.[1]||0)
  function show(){
- sort.parentElement.hidden=group!=='Journals'
+ first.parentElement.hidden=sort.parentElement.hidden=group!=='Journals'
  for(let b of tabs.children){b.classList.toggle('active',b.value===group);b.setAttribute('aria-pressed',b.value===group)}
  let norm=s=>s.toLowerCase().replace(/(\d)[,-](?=\d)/g,'$1').replace(/[‑–−]/g,'-')
- const matches=pub[group].filter(x=>norm(x.text+' '+x.url).includes(norm(input.value.trim())))
+ const matches=pub[group].filter(x=>(group!=='Journals'||!first.checked||isFirst(x))&&norm(x.text+' '+x.url+' '+tagsFor(x)).includes(norm(input.value.trim())))
  if(group==='Journals'){
   matches.sort((a,b)=>{
    const diff=countFor(b)-countFor(a)
@@ -206,6 +296,8 @@ function publications(){
  }
  for(let k in pub){let b=document.createElement('button');b.value=k;b.textContent=k+' · '+pub[k].length;b.onclick=()=>{group=k;show()};tabs.append(b)}
  refreshJournal=()=>{redraw();if(group==='Journals')show()}
+ const first=main.querySelector('.first-check input')
+ first.onchange=show
  sort.onchange=show
  input.oninput=show;show()
  main.querySelector('.page').append(input)
@@ -236,36 +328,36 @@ function careerPage(a){
  const lab=link('https://www.mccloskeylab.com/','The McCloskey Lab')
  const roles=lines(a[1]), add=lines(a[2])
  const links=['https://kgsa.net/','https://electrochemistry.berkeley.edu/ecs-student-chapter','https://www.cbe-gsac.com/home']
- const service=list(lines(activities)).replace(/Korean Graduate Students Association|University of California-Berkeley ECS Student Chapter|CBE Graduate Student Advisory Committee/g,t=>link(links.shift(),t))
+ const service=list(lines(activities)).replace('ECS Student Chapter (2025, 2024: Vice President)','ECS Student Chapter (2024–2026: Vice President)').replace(/Korean Graduate Students Association|University of California-Berkeley ECS Student Chapter|CBE Graduate Student Advisory Committee/g,t=>link(links.shift(),t))
  const job=(name,role,line)=>cvRow(line.split(' (').pop().slice(0,-1),name,role+' · '+esc(line.split(' (')[0]))
- return jump(['Experience','Education','Awards','Certificates','Leadership'])+
+ return jump(['Experience','Education','Awards','Certificates','Leadership','Service','Summer study'])+
  group('',job(roles[1],roles[2],roles[5])+job(roles[0],roles[2]+' · '+lab,roles[4])+job(add[0],add[1],add[2])+cvRow('Spring 2024 & 2025 · Summer 2026',roles[0],roles[6]+' · '+roles[7].split(' (')[0])+
  expand('Career overview','<p>My work combines electrochemistry, transport and instrument design. Before Berkeley, I studied mechanical and chemical engineering at POSTECH and spent three years at the Agency for Defense Development.</p>'+visual('career','Education and appointments')))+
  group('Education',[4,8,12].map(i=>cvRow((i===4?'Expected ':'')+a[i],a[i+1].replace('\n',' · '),lines(a[i+2]).map(esc).join('<br>').replace('The McCloskey Lab',lab))).join(''))+
  group('Scholarships & awards',pair(block('UC Berkeley',list(lines(awards).slice(1))),block('POSTECH',list(lines(undergrad).slice(1)))))+
  group('Certificates',list(lines(certificates)))+
  group('Leadership & activities',pair(block('UC Berkeley',service),block('POSTECH',list(lines(clubs).filter(x=>!x.includes('| Summer'))))))+
- group('Summer study',list(lines(clubs).filter(x=>x.includes('| Summer'))))
+ professionalService()+group('Summer study',list(lines(clubs).filter(x=>x.includes('| Summer'))))
 }
 function researchPage(a){
  const cite=(doi,label)=>link('https://doi.org/'+doi,label)
  const heading=t=>'<h3>'+esc(t)+'</h3>'
  const text=t=>'<p>'+esc(t)+'</p>'
  const source=s=>'<p style="font-size:14px;margin:10px 0 0">'+s+'</p>'
- const row=(img,title,body)=>'<article class="research-row">'+visual(img,title)+'<div>'+heading(title)+body+'</div></article>'
+ const row=(img,title,body)=>'<article class="research-row" id="'+projectInfo[img][0]+'">'+visual(img,title)+'<div>'+heading(title)+projectLabels(...projectInfo[img].slice(1))+body+'</div></article>'
  const video=url=>link(url,'Watch project video')
- return group(a[0],row('overview','Gas transport and interfacial reactions',
- text('How much of the current during charging reverses the discharge reaction, and how much drives side reactions? Tracking gas uptake and release during cycling helps distinguish these pathways. A related question in gas filtration is how molecular transport and adsorption determine when a gas passes through a porous filter.')))+
+ return group(a[0],row('overview','Operando diagnostics and gas transport',
+ text('How much of the current during charging reverses the discharge reaction, and how much drives side reactions? A custom cell tracks gas uptake and release under controlled humidity during cycling. Pairing these measurements with current and voltage helps distinguish competing reaction pathways. A related question in gas filtration is how molecular transport and adsorption determine when a gas passes through a porous filter.')))+
  group(a[1],row('battery','Oxygen recovery in solid-state lithium–oxygen batteries',
  text('Does charging return the oxygen consumed during discharge? HiDEMS tracks gas uptake and release under controlled humidity. In cells with porous carbon cathodes, the main discharge product shifted from Li₂O₂ to LiOH over successive cycles. Charging cells containing LiOH released little O₂ and produced more CO₂ through carbon corrosion.')+
  source(cite('10.1002/aenm.202504050','J. Lee et al., 2026, Advanced Energy Materials, 16(1), e04050'))+
- heading('Carbon-free MnO₂ cathodes for solid-state lithium–oxygen batteries')+
+ heading('Carbon-free MnO₂ cathodes for solid-state lithium–oxygen batteries')+projectLabels('Ongoing','MnO₂|Carbon-free cathodes')+
  text('Carbon corrosion complicates measurements of oxygen evolution during charging. Comparing carbon-free MnO₂ cathodes with different crystal structures helps isolate how each structure influences oxygen release during LiOH oxidation under humid conditions.')+
- source('<b>Ongoing research</b> · GRC 2026 · AIChE 2026')+
+ source('GRC 2026 · AIChE 2026')+
  source('J. Lee et al., 2027, in preparation'))+
  row('zinc','Zinc-ion transport in nanoconfined electrolytes',
  text('Can nanoscale pores restrict anion motion while still allowing zinc ions to move? This project examines how confining zinc salts within zirconium-based metal–organic frameworks affects the mobility of each ion.')+
- source('<b>Ongoing research</b> · ESRA Science and Management Review · AIChE 2026 (280e)')+
+ source('ESRA Science and Management Review · AIChE 2026 (280e)')+
  source('J. Lee et al., 2027, in preparation')))+
  group('Agency for Defense Development',
  row('materials','Breathable membranes for gas and aerosol filtration',
@@ -300,7 +392,7 @@ function organizeResearch(){
  const [overview,...groups]=main.querySelectorAll('.folio')
  overview.remove()
  main.querySelector('.page').insertAdjacentHTML('afterend',jump(['All projects','UC Berkeley & Berkeley Lab','ADD','POSTECH']))
- main.append(overview)
+ groups[0].after(overview)
  for(const g of groups){
   const label=g.querySelector('h2')
   label.hidden=true
@@ -312,7 +404,7 @@ function organizeResearch(){
  buttons.forEach((b,i)=>b.onclick=()=>{
   buttons.forEach(x=>x.classList.toggle('chosen',x===b))
   groups.forEach((g,j)=>g.hidden=i!==0&&j!==i-1)
-  overview.hidden=i!==0
+  overview.hidden=i!==0&&i!==1
  })
 }
 function earlierCourse(course,role,institution){
@@ -327,9 +419,9 @@ function teachingPage(a){
   const code=course.split('(')[1].split(',')[0]
   return [...course.matchAll(/(Summer|Spring|Fall|Winter) (\d+) \[Overall rate: ([\d.]+)\/7\.00\]/g)].map(([,term,year,n])=>({code,term:term+' '+year,n,title:course.split(' (')[0]}))
  })
- return '<div class="highlights"><div class="wash"><small>Student ratings</small><div class="scores">'+scores.map(({code,term,n})=>'<div><b>'+n+'</b><span>out of 7</span><span>'+code+'</span><span>'+term+'</span></div>').join('')+'</div></div><div><small>UC Berkeley · August 2024</small><h2>Outstanding Graduate Student Instructor</h2><button class="read" onclick="document.querySelector(\'.feedback\').scrollIntoView()">Read student feedback ↓</button></div></div>'+
- group('Courses','<p class="tag">Graduate Student Instructor · UC Berkeley</p>'+scores.map(({term,title,code})=>cvRow(term,title,code)).join(''))+
- group('Student feedback','<div class="feedback">'+visual('teaching','Eight UC Berkeley student comments. Open to enlarge.')+'</div>')+
+ return '<div class="award"><small>UC Berkeley · August 2024</small><h2>Outstanding Graduate Student Instructor Award</h2><a href="#feedback">Read student feedback ↓</a></div>'+
+ group('Courses','<p class="tag">Graduate Student Instructor · UC Berkeley</p><table class="ratings"><thead><tr><th>Course</th><th>Term</th><th>Rating</th></tr></thead><tbody>'+scores.map(({term,title,code,n})=>'<tr><th scope="row">'+esc(title)+'<small>'+esc(code)+'</small></th><td>'+term+'</td><td><b>'+n+'</b> / 7.00</td></tr>').join('')+'</tbody></table>').replace('<section','<section id="courses"')+
+ feedback().replace('<section','<section id="feedback"')+mentoring().replace('<section','<section id="mentoring"')+
  group('Certificates',list(lines(a[2]).slice(1)))+
  group('Earlier teaching',courses.map(course=>earlierCourse(course,role,school)).join('')+
  lines(a[4]).slice(1).map(course=>earlierCourse(course,lines(a[4])[0])).join(''))
@@ -338,26 +430,26 @@ const iconPaths=["M4 13h32v23H4z M13 13V7h14v6M4 20l16 5 16-5M20 21v7", "M3 17 2
 const symbolFor=i=>'<svg aria-hidden="true" width="36" height="36" viewBox="0 0 40 40"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="'+iconPaths[i]+'"/></svg>'
 function skillCards(a){
  const fields=[
- [3,'Electrochemistry','DEMS|Gas analysis|Cell testing'],
- [2,'Characterization','Physisorption|SEM–EDS|FTIR|TGA|DVS'],
- [8,'Mechanical design','SolidWorks|CATIA|3D design'],
- [4,'Programming','Python|MATLAB|C|C++'],
- [7,'Instrumentation','Arduino|LabVIEW|Chromatography'],
- [0,'Modeling','COMSOL|CFD|Deep learning']]
- return '<div class="tiles">'+fields.map(([i,t,tags])=>'<div class="tile">'+symbolFor(i)+'<h3>'+t+'</h3>'+list(tags.split('|'),'pills')+'</div>').join('')+'</div><div class="wash lang"><h3>Languages</h3>'+lines(a[1]).reverse().map(x=>'<span>'+esc(x)+'</span>').join('')+'</div>'+expand('Skills by proficiency',pair(...[2,4].map(i=>block(a[i],list(lines(a[i+1]))))))
+ [7,'Custom Instrument Development','Humidity-controlled cells|Gas analysis|LabVIEW|Arduino'],
+ [3,'Electrochemical Characterization','DEMS|Cell cycling|Voltammetry'],
+ [2,'Materials Characterization','Physisorption|SEM–EDS|FTIR|TGA|DVS|Raman|XRD'],
+ [8,'Mechanical Design & Fabrication','SolidWorks|CATIA|3D printing'],
+ [4,'Programming & Automation','Python|MATLAB|C|C++|Device control'],
+ [0,'Numerical Modeling & Simulation','COMSOL|CFD|Deep learning']]
+ return '<div class="award"><small>Instrument development</small><h2>Measuring gases during battery cycling</h2><p>A humidity-controlled electrochemical cell and LabVIEW automation connect gas measurements with battery performance.</p><a href="/research/#operando-diagnostics">See operando diagnostics →</a></div><div class="tiles">'+fields.map(([i,t,tags])=>'<div class="tile">'+symbolFor(i)+'<h3>'+t+'</h3>'+list(tags.split('|'),'pills')+'</div>').join('')+'</div><div class="wash lang"><h3>Languages</h3>'+lines(a[1]).reverse().map(x=>'<span>'+esc(x)+'</span>').join('')+'</div>'+expand('Skills by proficiency',pair(...[2,4].map(i=>block(a[i],list(lines(a[i+1]))))))
 }
 function activitiesPage(a){
  const cards=[
  [4,'Engineering & art','ARSIO','Chief Engineer for installations and performances that combine art and technology.',3],
- [1,'Community','Mentoring & outreach','Research mentoring at Berkeley and career conversations with students in Korea.',5],
- [5,'Music','Violin','POSTECH Orchestra · Concertmaster and violinist.',7],
+ [1,'Community','Mentoring & outreach','Career conversations with students in Korea and at Berkeley, from high school to university.',5],
+ [5,'Music','Violin','POSTECH Orchestra · President, concertmaster and violinist.',7],
  [6,'Studio practice','Ceramics','A personal collection of ceramic work.',0]]
- return '<div class="tiles">'+cards.map(([i,label,title,desc,j])=>'<div class="tile">'+symbolFor(i)+'<div><small>'+label+'</small><h3>'+title+'</h3><p>'+desc+'</p>'+(j?expand('View details',list(lines(a[j].replace('Outreach03','Outreach\n03')))):link('https://ceramics.jaeheon-lee.com',a[8]+' · Portfolio ↗'))+'</div></div>').join('')+'</div>'+expand('Military service · Republic of Korea Army · First Lieutenant · 2019–2022',list(lines(a[1])).replace('Research Officers for National Defense',link('https://www.rond.or.kr/','Research Officers for National Defense')))
+ return '<div class="feature">'+visual('piano','Cocktail Piano project')+'<div><small>Engineering &amp; performance · POSTECH</small><h2>Cocktail Piano</h2><p>A piano performance becomes a recipe. This project brings music, machine learning and mechanical design together.</p>'+link('https://www.youtube.com/watch?v=v7P4J5dMQQM','Watch the performance ↗')+'</div></div><div class="tiles">'+cards.map(([i,label,title,desc,j])=>'<div class="tile">'+symbolFor(i)+'<div><small>'+label+'</small><h3>'+title+'</h3><p>'+desc+'</p>'+(j?expand('View details',list(lines(a[j].replace('Outreach03','Outreach\n03')).slice(j===5?2:0))):link('https://ceramics.jaeheon-lee.com',a[8]+' · Portfolio ↗'))+'</div></div>').join('')+'</div>'+expand('Military service · Republic of Korea Army · First Lieutenant · 2019–2022',list(lines(a[1])).replace('Research Officers for National Defense',link('https://www.rond.or.kr/','Research Officers for National Defense')))
 }
-const pageURL=id=>({home:'/',accomplishment:'/publications/',otheractivities:'/other-activities/'})[id]||'/'+id+'/'
+const pageURL=id=>({home:'/',accomplishment:'/publications/',otheractivities:'/beyond-research/','other-activities':'/beyond-research/'})[id]||'/'+id+'/'
 function legacyLink(){
  const id=location.hash.slice(1)
- if(id==='home'||Object.hasOwn(pages,id)||id==='publications'||id==='other-activities'){
+ if(id==='home'||Object.hasOwn(pages,id)||id==='publications'||id==='other-activities'||id==='beyond-research'){
   location.replace(pageURL(id)+location.search)
   return true
  }
@@ -406,9 +498,10 @@ main[data-view] .pub-controls .tabs{border:0}
 @media(max-width:760px){.pub-controls{gap:4px}.sort-label{width:100%;justify-content:flex-end;padding-bottom:12px}}
 `
 document.head.append(journalStyle)
-window.addEventListener('hashchange',legacyLink)
+window.addEventListener('hashchange',()=>{if(!legacyLink())anchors()})
 if(!legacyLink()){
  render()
+ anchors()
  loadCitations()
 }
 
