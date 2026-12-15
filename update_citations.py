@@ -18,7 +18,7 @@ def journals():
     return ids
 
 def lookup(ids):
-    args = dict(filter="doi:"+"|".join(ids),select="doi,cited_by_count,counts_by_year",per_page=100)
+    args = dict(filter="doi:"+"|".join(ids),select="id,doi,cited_by_count,counts_by_year",per_page=100)
     if os.getenv("OPENALEX_API_KEY"):
         args["api_key"]=os.environ["OPENALEX_API_KEY"]
     url = "https://api.openalex.org/works?" + urllib.parse.urlencode(args)
@@ -38,6 +38,7 @@ def refresh(fetch=lookup):
     ids = journals()
     today = datetime.datetime.now(datetime.timezone.utc).date()
     stats = {}
+    work_ids = {}
     for offset in range(0,len(ids),50):
         batch = ids[offset:offset+50]
         for w in fetch(batch):
@@ -54,10 +55,13 @@ def refresh(fetch=lookup):
             if n and not years or sum(years.values())>n:
                 raise ValueError("Inconsistent citation history")
             stats[doi]=[n,years]
+            work_id = str(w.get("id","")).split("/")[-1]
+            if re.fullmatch(r"W[0-9]+", work_id):
+                work_ids[doi] = work_id
     if set(stats)!=set(ids) or not any(n for n,_ in stats.values()):
         raise ValueError("Incomplete OpenAlex result")
     tmp=OUT.with_suffix(".tmp")
-    tmp.write_text(json.dumps(dict(date=today.isoformat(),stats={i:stats[i] for i in ids}),indent=2)+"\n")
+    tmp.write_text(json.dumps(dict(date=today.isoformat(),workIds=work_ids,stats={i:stats[i] for i in ids}),indent=2)+"\n")
     tmp.replace(OUT)
     print("Updated",len(stats),"journal articles")
 
