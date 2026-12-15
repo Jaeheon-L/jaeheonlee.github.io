@@ -98,12 +98,6 @@ function professionalService(){
  block('Judging & professional memberships',list(['2026 · AIChE Annual Student Conference, Undergraduate Student Poster Competition','2026 · Contra Costa County Regional Science Fair','2025 & 2026 · West Contra Costa Unified School District Science & Engineering Fair'])+
  '<h4>Memberships</h4>'+list(['AIChE','The Electrochemical Society (ECS)','American Chemical Society (ACS)','KSEA'],'pills')+'<p>ACS Reviewer Lab · September 2025</p>')))
 }
-function mentoring(){
- return group('Research mentoring','<p class="tag">Undergraduate researchers · UC Berkeley</p>'+
- cvRow('Sep 2026 – present','May Oo','Redox mediators in metal–oxygen batteries')+
- cvRow('Jan 2026 – present','Carolina Davalos','Nanoconfinement in metal–organic frameworks for single-ion conduction')+
- cvRow('Aug 2023 – May 2026','Jiyun Kang','Effects of manganese dioxide polymorphs on lithium-ion battery stability<br>Third place · 2025 AIChE Undergraduate Poster Competition'))
-}
 function feedback(){
  const quotes=[
  'His explanations made everything seem so intuitive and easy.',
@@ -421,7 +415,7 @@ function teachingPage(a){
  })
  return '<div class="award"><small>UC Berkeley · August 2024</small><h2>Outstanding Graduate Student Instructor Award</h2><a href="#feedback">Read student feedback ↓</a></div>'+
  group('Courses','<p class="tag">Graduate Student Instructor · UC Berkeley</p><table class="ratings"><thead><tr><th>Course</th><th>Term</th><th>Rating</th></tr></thead><tbody>'+scores.map(({term,title,code,n})=>'<tr><th scope="row">'+esc(title)+'<small>'+esc(code)+'</small></th><td>'+term+'</td><td><b>'+n+'</b> / 7.00</td></tr>').join('')+'</tbody></table>').replace('<section','<section id="courses"')+
- feedback().replace('<section','<section id="feedback"')+mentoring().replace('<section','<section id="mentoring"')+
+ feedback().replace('<section','<section id="feedback"')+
  group('Certificates',list(lines(a[2]).slice(1)))+
  group('Earlier teaching',courses.map(course=>earlierCourse(course,role,school)).join('')+
  lines(a[4]).slice(1).map(course=>earlierCourse(course,lines(a[4])[0])).join(''))
@@ -444,7 +438,7 @@ function activitiesPage(a){
  [1,'Community','Mentoring & outreach','Career conversations with students in Korea and at Berkeley, from high school to university.',5],
  [5,'Music','Violin','POSTECH Orchestra · President, concertmaster and violinist.',7],
  [6,'Studio practice','Ceramics','A personal collection of ceramic work.',0]]
- return '<div class="feature">'+visual('piano','Cocktail Piano project')+'<div><small>Engineering &amp; performance · POSTECH</small><h2>Cocktail Piano</h2><p>A piano performance becomes a recipe. This project brings music, machine learning and mechanical design together.</p>'+link('https://www.youtube.com/watch?v=v7P4J5dMQQM','Watch the performance ↗')+'</div></div><div class="tiles">'+cards.map(([i,label,title,desc,j])=>'<div class="tile">'+symbolFor(i)+'<div><small>'+label+'</small><h3>'+title+'</h3><p>'+desc+'</p>'+(j?expand('View details',list(lines(a[j].replace('Outreach03','Outreach\n03')).slice(j===5?2:0))):link('https://ceramics.jaeheon-lee.com',a[8]+' · Portfolio ↗'))+'</div></div>').join('')+'</div>'+expand('Military service · Republic of Korea Army · First Lieutenant · 2019–2022',list(lines(a[1])).replace('Research Officers for National Defense',link('https://www.rond.or.kr/','Research Officers for National Defense')))
+ return '<div class="feature">'+visual('piano','Cocktail Piano project')+'<div><small>Engineering &amp; performance · POSTECH</small><h2>Cocktail Piano</h2><p>A piano performance becomes a recipe. This project brings music, machine learning and mechanical design together.</p>'+link('https://www.youtube.com/watch?v=v7P4J5dMQQM','Watch the performance ↗')+'</div></div><div class="tiles">'+cards.map(([i,label,title,desc,j])=>'<div class="tile">'+symbolFor(i)+'<div><small>'+label+'</small><h3>'+title+'</h3><p>'+desc+'</p>'+(j?expand('View details',list(lines(a[j].replace('Outreach03','Outreach\n03')))):link('https://ceramics.jaeheon-lee.com',a[8]+' · Portfolio ↗'))+'</div></div>').join('')+'</div>'+expand('Military service · Republic of Korea Army · First Lieutenant · 2019–2022',list(lines(a[1])).replace('Research Officers for National Defense',link('https://www.rond.or.kr/','Research Officers for National Defense')))
 }
 const pageURL=id=>({home:'/',accomplishment:'/publications/',otheractivities:'/beyond-research/','other-activities':'/beyond-research/'})[id]||'/'+id+'/'
 function legacyLink(){
