@@ -140,12 +140,29 @@ function careerPage(a){
  group('Leadership & activities',pair(block('UC Berkeley',service),block('POSTECH',list(lines(clubs).filter(x=>!x.includes('| Summer'))))))+
  group('Summer study',list(lines(clubs).filter(x=>x.includes('| Summer'))))
 }
+function zincPoreDiagram(){
+ // Conceptual illustration only. No measured ion positions or transport rates.
+ const hex=(x,y)=>'<path transform="translate('+x+' '+y+')" d="M-48 0 -24 -42H24L48 0 24 42H-24Z"/>'
+ const cells=[-1,0,1,2,3,4,5,6,7,8,9].map(i=>[-1,0,1,2,3,4].map(j=>hex(32+i*72,26+j*84+(i%2)*42)).join('')).join('')
+ return `<svg viewBox="0 0 612 360" role="img" aria-label="Conceptual diagram of zinc ions and counterions inside a metal–organic framework pore, not to scale" style="width:100%;display:block;border-radius:8px" font-family="Inter,Arial,sans-serif">
+ <rect width="612" height="360" fill="#f0f8f9"/>
+ <g stroke="#c8e3e6" stroke-width="3" fill="none">${cells}</g>
+ <path d="M124 158 215 28H397L488 158 397 288H215Z" fill="#fff" stroke="#488d99" stroke-width="10" stroke-linejoin="round"/>
+ <g fill="#165666" stroke="#dbf1f3" stroke-width="4">${[[124,158],[215,28],[397,28],[488,158],[397,288],[215,288]].map(([x,y])=>'<circle cx="'+x+'" cy="'+y+'" r="13"/>').join('')}</g>
+ <g text-anchor="middle" font-weight="600" font-size="22">
+ <text x="306" y="78" fill="#205462" letter-spacing="2" font-size="17">MOF PORE</text>
+ <circle cx="254" cy="144" r="34" fill="#087782"/><circle cx="362" cy="206" r="34" fill="#087782"/>
+ <g fill="white"><text x="254" y="152">Zn²⁺</text><text x="362" y="214">Zn²⁺</text></g>
+ ${[[349,119],[407,146],[209,190],[270,227]].map(([x,y])=>'<g transform="translate('+x+' '+y+')"><circle r="18" fill="#dce6fb"/><text y="7" fill="#425b91">−</text></g>').join('')}
+ <rect x="97" y="309" width="418" height="41" rx="20" fill="#f0f8f9"/>
+ <text x="306" y="336" fill="#305765" font-size="18">Nanoconfined zinc salt · Schematic</text></g></svg>`
+}
 function researchPage(a){
  const cite=(doi,label)=>link('https://doi.org/'+doi,label)
  const heading=t=>'<h3>'+esc(t)+'</h3>'
  const text=t=>'<p>'+esc(t)+'</p>'
  const source=s=>'<p style="font-size:14px;margin:10px 0 0">'+s+'</p>'
- const row=(img,title,body)=>'<article class="research-row">'+visual(img,title)+'<div>'+heading(title)+body+'</div></article>'
+ const row=(img,title,body)=>'<article class="research-row">'+(img==='zinc'?zincPoreDiagram():visual(img,title))+'<div>'+heading(title)+body+'</div></article>'
  const video=url=>link(url,'Watch project video')
  return group(a[0],row('overview','Gas transport and interfacial reactions',
  text('How much of the current during charging reverses the discharge reaction, and how much drives side reactions? Tracking gas uptake and release during cycling helps distinguish these pathways. A related question in gas filtration is how molecular transport and adsorption determine when a gas passes through a porous filter.')))+
@@ -155,10 +172,10 @@ function researchPage(a){
  heading('Carbon-free MnO₂ cathodes for solid-state lithium–oxygen batteries')+
  text('Carbon corrosion complicates measurements of oxygen evolution during charging. Comparing carbon-free MnO₂ cathodes with different crystal structures helps isolate how each structure influences oxygen release during LiOH oxidation under humid conditions.')+
  source('<b>Ongoing research</b> · GRC 2026 · AIChE 2026')+
- source('J. Lee et al., 2026, in preparation')+
- heading('Zinc-ion transport in nanoconfined electrolytes')+
+ source('J. Lee et al., 2026, in preparation'))+
+ row('zinc','Zinc-ion transport in nanoconfined electrolytes',
  text('Can nanoscale pores restrict anion motion while still allowing zinc ions to move? This project examines how confining zinc salts within zirconium-based metal–organic frameworks affects the mobility of each ion.')+
- source('Ongoing research · ESRA Science and Management Review · AIChE 2026')))+
+ source('<b>Ongoing research</b> · ESRA Science and Management Review · AIChE 2026 (280e)')))+
  group('Agency for Defense Development',
  row('materials','Breathable membranes for gas and aerosol filtration',
  text('Protective membranes must capture particles and gases while allowing air and water vapor to pass. In a thin electrospun membrane, the fiber network filtered aerosols while embedded adsorbent particles captured gases.')+
@@ -199,7 +216,7 @@ function organizeResearch(){
   for(const box of g.querySelectorAll('.research-row > div')){
    const extra=[...box.children].slice(2)
    box.insertAdjacentHTML('afterbegin','<small>'+label.textContent+'</small>')
-   box.insertAdjacentHTML('beforeend',expand(extra.some(el=>el.tagName==='H3')?'Explore project · Carbon-free cathodes · Zinc-ion transport':'Explore project',''))
+   box.insertAdjacentHTML('beforeend',expand(extra.some(el=>el.tagName==='H3')?'Explore project · Carbon-free cathodes':'Explore project',''))
    box.querySelector('details').append(...extra)
   }
  }
