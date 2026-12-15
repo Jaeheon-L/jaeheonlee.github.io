@@ -1,5 +1,97 @@
 {
-  "date": "2026-12-15",
+  "unmatched": {
+    "0t2kgUIAAAAJ:e5wmG9Sq2KIC": [
+      "Understanding the Cathode Electrochemistry of Humidified Solid\u2010State Lithium\u2010Oxygen Batteries",
+      "Advanced Energy Materials 16 (1), e04050, 2026",
+      5
+    ],
+    "0t2kgUIAAAAJ:4JMBOYKVnBMC": [
+      "Nano-Confinement of Salts within Metal-Organic Frameworks: Towards Single-Ion Conductors",
+      "2026 AIChE Annual Meeting, 2026",
+      null
+    ],
+    "0t2kgUIAAAAJ:r0BpntZqJG4C": [
+      "Humidity-Driven Cathode Electrochemistry In Solid\u2011State Lithium\u2011Oxygen Batteries",
+      "2026 AIChE Annual Meeting, 2026",
+      null
+    ],
+    "0t2kgUIAAAAJ:j3f4tGmQtD8C": [
+      "Electrochemical Interfaces, Functional Materials, and Transport Engineering for Energy and Environmental Systems",
+      "2026 AIChE Annual Meeting, 2026",
+      null
+    ],
+    "0t2kgUIAAAAJ:TFP_iSt0sucC": [
+      "Device and method for evaluation protection performance using dynamic swatch testing cell",
+      "US Patent 12,723,966, 2026",
+      null
+    ],
+    "0t2kgUIAAAAJ:_Qo2XoVZTnwC": [
+      "Adsorption filter structure or purification module and helmet comprising the same",
+      "US Patent 12,589,267, 2026",
+      null
+    ],
+    "0t2kgUIAAAAJ:RHpTSmoSYBkC": [
+      "Influence of Manganese Dioxide Polymorphs on the Stability of Lithium-Ion Batteries",
+      "2025 AIChE Annual Meeting, 2025",
+      null
+    ],
+    "0t2kgUIAAAAJ:7PzlFSSx8tAC": [
+      "Development of a Controlled Humidity Differential Electrochemical Gas Monitoring System",
+      "Electrochemical Society Meeting Abstracts 245, 2820-2820, 2024",
+      null
+    ],
+    "0t2kgUIAAAAJ:qxL8FJ1GzNcC": [
+      "Apparatus and method for analyzing adsorption performance of fixed bed adsorbent",
+      "KR Patent 10-2,577,490, 2023",
+      null
+    ],
+    "0t2kgUIAAAAJ:YOwf2qJgpHMC": [
+      "Canister with flow path",
+      "KR Patent 10-2,529,422, 2023",
+      null
+    ],
+    "0t2kgUIAAAAJ:ULOm3_A8WrAC": [
+      "Purifying canister with an internal structure inducing uniform air flow distribution",
+      "KR Patent 10-2,510,691, 2023",
+      null
+    ],
+    "0t2kgUIAAAAJ:Zph67rFs4hoC": [
+      "Device and method for evaluation protection performance using specimen dynamic",
+      "KR Patent 10-2,486,655, 2022",
+      null
+    ],
+    "0t2kgUIAAAAJ:MXK_kJrjxJIC": [
+      "Canister",
+      "KR Patent 10-2,443,661, 2022",
+      null
+    ],
+    "0t2kgUIAAAAJ:eQOLeE2rZwMC": [
+      "Adsorption filter structure or helmet with Adsorption filter structure",
+      "KR Patent 10-2,449,970, 2021",
+      null
+    ],
+    "0t2kgUIAAAAJ:ufrVoPGSRksC": [
+      "Purification module and helmet comprising the same",
+      "KR Patent 10-2,319,167, 2021",
+      null
+    ],
+    "0t2kgUIAAAAJ:WF5omc3nYNoC": [
+      "Functional Fiber for Removing Harmful Substances and Personal Protective Clothing Including the Same",
+      "KR Patent 10-2,293,323, 2021",
+      null
+    ],
+    "0t2kgUIAAAAJ:UeHWp8X0CEIC": [
+      "Canister having planar absorption layer and military mask comprising thereof",
+      "KR Patent 10-2,185,627, 2020",
+      null
+    ],
+    "0t2kgUIAAAAJ:qjMakFHDy7sC": [
+      "Method and apparatus for key input",
+      "KR Patent 10-1,509,353, 2015",
+      null
+    ]
+  },
+  "date": "2026-12-14",
   "stats": {
     "10.1039/d6ee04309g": [
       2,
@@ -52,6 +144,10 @@
     "10.1016/j.matlet.2020.129105": [
       17,
       {}
+    ],
+    "10.1080/00032719.2020.1768399": [
+      12,
+      {}
     ]
   },
   "scholar": {
@@ -80,7 +176,8 @@
       "10.1021/acsami.2c06940": "0t2kgUIAAAAJ:0EnyYjriUFMC",
       "10.1002/aenm.202201001": "0t2kgUIAAAAJ:hqOjcs7Dif8C",
       "10.3390/molecules26133837": "0t2kgUIAAAAJ:_FxGoFyzp5QC",
-      "10.1016/j.matlet.2020.129105": "0t2kgUIAAAAJ:LkGwnXOMwfcC"
+      "10.1016/j.matlet.2020.129105": "0t2kgUIAAAAJ:LkGwnXOMwfcC",
+      "10.1080/00032719.2020.1768399": "0t2kgUIAAAAJ:2osOgNQ5qMEC"
     },
     "cites": {
       "10.1039/d6ee04309g": "12383641376141568948,5656257385829316116",
@@ -94,7 +191,8 @@
       "10.1021/acsami.2c06940": "11092948119667122050",
       "10.1002/aenm.202201001": "8997512048944910862",
       "10.3390/molecules26133837": "13150872275220988490",
-      "10.1016/j.matlet.2020.129105": "13042578438585831183"
+      "10.1016/j.matlet.2020.129105": "13042578438585831183",
+      "10.1080/00032719.2020.1768399": "554588377895592191"
     }
   }
 }
