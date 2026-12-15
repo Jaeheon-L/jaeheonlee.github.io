@@ -36,7 +36,30 @@ renderFooter()
 
 const pages={career:'Career & Education',research:'Research',teaching:'Teaching',accomplishment:'Publications',skills:'Skills',otheractivities:'Beyond Research'}
 const main=document.querySelector('main'),nav=document.querySelector('nav'),menu=document.querySelector('#menu')
-menu.onclick=()=>menu.setAttribute('aria-expanded',nav.classList.toggle('open'))
+const header=menu.closest('header')
+function setMenu(open){
+ nav.classList.toggle('open',open)
+ menu.setAttribute('aria-expanded',String(open))
+}
+menu.onclick=()=>setMenu(!nav.classList.contains('open'))
+nav.addEventListener('click',event=>{if(event.target.closest('a'))setMenu(false)})
+document.addEventListener('pointerdown',event=>{
+ if(!header.contains(event.target))setMenu(false)
+})
+header.addEventListener('focusout',event=>{
+ if(event.relatedTarget&&!header.contains(event.relatedTarget))setMenu(false)
+})
+document.addEventListener('keydown',event=>{
+ if(event.key==='Escape'&&nav.classList.contains('open')){
+  setMenu(false)
+  menu.focus()
+ }
+})
+window.addEventListener('pageshow',()=>setMenu(false))
+window.addEventListener('resize',()=>{
+ if(nav.classList.contains('open')&&!menu.offsetWidth)setMenu(false)
+})
+
 const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
 const link=(url,label)=>'<a class="external" target="_blank" rel="noopener" href="'+url+'">'+label+'</a>'
 const topics=[
@@ -496,9 +519,10 @@ function legacyLink(){
 }
 function render(){
 const k=document.body.dataset.page||'home'
-nav.className='';menu.setAttribute('aria-expanded','false')
+setMenu(false)
 nav.innerHTML=Object.entries(pages).map(([id,label])=>'<a href="'+pageURL(id)+'" class="'+(id===k?'active':'')+'">'+label+'</a>').join('')
 
+nav.querySelector('a.active')?.setAttribute('aria-current','page')
 main.innerHTML=pages[k]?'<div class="page"><h1>'+pages[k]+'</h1></div>':home()
 if(pages[k]){
  main.dataset.view=k
