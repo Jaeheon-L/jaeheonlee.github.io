@@ -39,26 +39,73 @@ function conference({text,url}){
 }
 function paper({text,url}){
  let parts=esc(text).match(/^(.+?\(\d{4}\)\.)\s*(.+?)\. (.+)$/s)
- return '<article>'+(parts?'<strong>'+parts[2]+'</strong>'+parts[1].replace(/\bJ\. Lee\b/g,'<b>J. Lee</b>')+'<br><i>'+parts[3]+'</i>':esc(text))+(url?' &nbsp; '+link(url,data.publications.Patents.some(p=>p.url===url)?'View patent':'View publication'):'')+'</article>'
+ return '<article>'+(parts?'<strong>'+parts[2]+'</strong>'+parts[1].replace(/\bJ\. Lee\b/g,'<b>J. Lee</b>')+'<br><i>'+parts[3]+'</i>':esc(text))+(url?' &nbsp; '+link(url,data.publications.Patents.some(p=>p.url===url)?'View patent':'View publication')+citationBadge(url):'')+'</article>'
 }
+function selectedJournals(){return data.publications.Journals.filter(({text})=>/^J\. Lee(?:[¹*]+)?\s*,/.test(text.trim())).slice(0,4)}
 function home(){
 let [scholar,linkedin]=data.links
 const cv=siteSettings.cv
-const selected=data.publications.Journals.filter(({text})=>/^J\. Lee(?:[¹*]+)?\s*,/.test(text.trim())).slice(0,4)
+const selected=selectedJournals()
 const intro='<div class="intro"><div><div class="label">Battery electrochemistry</div><h1>Jaeheon Lee</h1><div class="role">Ph.D. Candidate in Chemical Engineering at UC Berkeley</div><div class="links"><a class="primary" target="_blank" rel="noopener" href="'+cv+'">View CV</a>'+link(scholar,'Google Scholar')+link(linkedin,'LinkedIn')+'</div></div><div class="photo"><img src="portrait.jpg" alt="Jaeheon Lee"></div></div>'
 const research='<section><div class="row"><h2>Research interests</h2><a href="#research">Explore research</a></div>'+cards()+'</section>'
 const about='<section class="about"><h2>About me</h2><p style="font-size:16px">Jaeheon is a Ph.D. Candidate in Chemical Engineering at <a class="external" target="_blank" rel="noopener" href="https://www.berkeley.edu/">UC Berkeley</a>, and a Graduate Student Research Assistant at <a class="external" target="_blank" rel="noopener" href="https://www.lbl.gov/">Lawrence Berkeley National Laboratory</a>. His research interests span sustainable energy and environmental solutions, bridging fundamental science with practical applications. He is currently focusing on the Fundamental Electrochemistry of Metal-Oxygen Cathodes and Nano-confined Electrolytes in Solid-State Batteries, with specific interests in:</p><ol style="padding-left:1.4em;color:#40546a"><li>Electrochemistry of Solid-state Metal-oxygen Batteries.</li><li>Solid-state Battery Electrochemistry &amp; Nano-confined Ion Transport.</li><li>Operando Battery Diagnostic System Development.</li></ol><p>Jaeheon received his B.S. in Mechanical Engineering and B.S. in Chemical Engineering (Double Major) at <a class="external" target="_blank" rel="noopener" href="https://postech.ac.kr/eng/index.do">POSTECH</a> in 2019. Following graduation, he served as a Research Officers for National Defense (<a class="external" target="_blank" rel="noopener" href="https://www.rond.or.kr/">ROND</a>, Army First Lieutenant) and a researcher in the Chem-Bio technology center at the <a class="external" target="_blank" rel="noopener" href="https://add.re.kr/eps">Agency for Defense Development</a> (ADD) for 3 years. His work at ADD focused on developing porous materials and membranes for the adsorption and decomposition of hazardous substances, and optimizing gas flow structures through numerical modeling &amp; computational analysis.</p></section>'
-const publications='<section><div class="row"><h2>Selected publications</h2><a href="#accomplishment">All publications</a></div>'+selected.map(paper).join('')+'</section>'
+const publications='<section><div class="row"><h2>Selected publications</h2><a href="#accomplishment">All publications</a></div><div class="selected-papers">'+selected.map(paper).join('')+'</div></section>'
 return intro+research+about+publications
 }
 // Verified DOI snapshot. Keep a readable graph even when the API is offline.
-const savedCitations = {"10.1039/d6ee04309g": [2, {"2026": 2}], "10.1038/s41560-026-01988-w": [29, {"2026": 29}], "10.1002/aenm.202504050": [5, {"2026": 5}], "10.1021/jacs.5c12089": [9, {"2026": 9}], "10.1021/jacs.5c07551": [10, {"2026": 8, "2025": 2}], "10.1016/j.jhazmat.2024.134311": [7, {"2026": 4, "2025": 1, "2024": 2}], "10.1038/s41467-023-43808-9": [26, {"2026": 13, "2025": 8, "2024": 5}], "10.1016/j.cej.2023.145301": [8, {"2026": 3, "2025": 2, "2024": 3}], "10.1016/j.cherd.2023.06.020": [5, {"2026": 4, "2023": 1}], "10.1021/acsami.2c06940": [14, {"2026": 5, "2025": 3, "2024": 3, "2023": 3}], "10.6112/kscfe.2022.27.2.046": [0, {}], "10.1002/aenm.202201001": [33, {"2026": 5, "2025": 6, "2024": 11, "2023": 8, "2022": 3}], "10.3390/molecules26133837": [20, {"2026": 3, "2025": 5, "2024": 4, "2023": 4, "2022": 4}], "10.1016/j.matlet.2020.129105": [18, {"2026": 5, "2025": 1, "2024": 2, "2023": 3, "2022": 5, "2021": 2}], "10.1080/00032719.2020.1768399": [8, {"2023": 4, "2022": 1, "2021": 2, "2020": 1}]}
+const savedCitations={"10.1039/d6ee04309g":[2,{"2026":2}],"10.1038/s41560-026-01988-w":[29,{"2026":29}],"10.1002/aenm.202504050":[5,{"2026":5}],"10.1021/jacs.5c12089":[9,{"2026":9}],"10.1021/jacs.5c07551":[10,{"2025":2,"2026":8}],"10.1016/j.jhazmat.2024.134311":[7,{"2024":2,"2025":1,"2026":4}],"10.1038/s41467-023-43808-9":[26,{"2024":5,"2025":8,"2026":13}],"10.1016/j.cej.2023.145301":[8,{"2024":3,"2025":2,"2026":3}],"10.1016/j.cherd.2023.06.020":[5,{"2023":1,"2026":4}],"10.1021/acsami.2c06940":[14,{"2023":3,"2024":3,"2025":3,"2026":5}],"10.6112/kscfe.2022.27.2.046":[0,{}],"10.1002/aenm.202201001":[33,{"2022":3,"2023":8,"2024":11,"2025":6,"2026":5}],"10.3390/molecules26133837":[20,{"2022":4,"2023":4,"2024":4,"2025":5,"2026":3}],"10.1016/j.matlet.2020.129105":[18,{"2021":2,"2022":5,"2023":3,"2024":2,"2025":1,"2026":5}],"10.1080/00032719.2020.1768399":[8,{"2020":1,"2021":2,"2022":1,"2023":4}]}
+const doi=url=>String(url).toLowerCase().match(/10\.\d{4,9}\/[^?#\s]+/)?.[0]
+let citationStats=savedCitations, citationDate='2026-12-14', workIds={}, refreshJournal
+const journalIds=new Set(data.publications.Journals.map(x=>doi(x.url)).filter(Boolean))
+const countFor=x=>citationStats[doi(x.url)]?.[0]??0
+const citingUrl=id=>'https://openalex.org/works?filter=cites:'+id
+function citationBadge(url){
+ const key=doi(url), n=citationStats[key]?.[0]
+ if(!journalIds.has(key)||!n)return ''
+ const id=workIds[key]
+ const href=id?citingUrl(id):'https://openalex.org/works?filter=doi:'+encodeURIComponent(key)
+ return '<a class="cite-pill" target="_blank" rel="noopener" title="View citations on OpenAlex" data-doi="'+encodeURIComponent(key)+'" href="'+href+'">Cited by '+n+'</a>'
+}
+async function loadCitations(){
+ if(location.protocol==='file:')return
+ try{
+  const response=await fetch(new URL('citations.json',document.baseURI),{cache:'no-cache'})
+  if(!response.ok)return
+  const {stats,date,workIds:ids={}}=await response.json()
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||date<citationDate)return
+  if(![...journalIds].every(key=>{
+   const [n,years]=stats[key]||[]
+   return Number.isInteger(n)&&n>=0&&years&&Object.values(years).every(x=>Number.isInteger(x)&&x>=0)
+  }))return
+  citationStats=stats
+  citationDate=date
+  for(const key of journalIds)if(/^W\d+$/.test(ids[key]))workIds[key]=ids[key]
+  if(main.dataset.view==='accomplishment')refreshJournal?.()
+  else if(!main.dataset.view){
+   const selected=main.querySelector('.selected-papers')
+   if(selected)selected.innerHTML=selectedJournals().map(paper).join('')
+  }
+  // Older snapshots predate work IDs. Resolve them in one public request.
+  const missing=[...journalIds].filter(key=>!workIds[key]&&stats[key][0])
+  if(!missing.length)return
+  const params=new URLSearchParams({filter:'doi:'+missing.join('|'),select:'id,doi',per_page:100})
+  const lookup=await fetch('https://api.openalex.org/works?'+params)
+  if(!lookup.ok)return
+  for(const w of (await lookup.json()).results){
+   const key=doi(w.doi),id=w.id.split('/').pop()
+   if(journalIds.has(key)&&/^W\d+$/.test(id))workIds[key]=id
+  }
+  main.querySelectorAll('.cite-pill').forEach(a=>{
+   const id=workIds[decodeURIComponent(a.dataset.doi)]
+   if(id)a.href=citingUrl(id)
+  })
+ }catch{ /* Keep the bundled snapshot when offline. */ }
+}
 function citationPanel(){
  const panel=document.createElement('aside')
  panel.className='impact'
  panel.setAttribute('aria-label','Journal citation metrics')
  main.append(panel)
- const doi=url=>String(url).toLowerCase().match(/10\.\d{4,9}\/[^?#\s]+/)?.[0]
  const ids=[...new Set(data.publications.Journals.map(x=>doi(x.url)).filter(Boolean))]
  function draw(stats,date){
   const rows=ids.map(id=>stats[id]).filter(Boolean)
@@ -84,31 +131,39 @@ function citationPanel(){
   @media(max-width:740px){.impact{grid-template-columns:1fr;padding:18px 12px;gap:18px}.impact .bars{font-size:clamp(9px,2.6vw,12px);gap:1px}}
   </style><div class="numbers"><h2>Citation overview</h2>${metric('Citations',counts.reduce((a,b)=>a+b,0))}${metric('h-index',counts.filter((n,i)=>n>=i+1).length)}${metric('i10-index',counts.filter(n=>n>=10).length)}</div><div><h2>Citations by year</h2><div class="bars">${bars}</div></div><footer><span>Last update: ${date}</span>${link(data.links[0],'Google Scholar ↗')}</footer>`
  }
- draw(savedCitations,'2026-12-13')
- if(location.protocol==='file:')return
- fetch(new URL('citations.json',document.baseURI),{cache:'no-cache'})
-  .then(response=>response.ok?response.json():Promise.reject())
-  .then(({stats,date})=>{
-   if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||!stats)return
-   const valid=Object.values(stats).every(([total,years])=>Number.isInteger(total)&&total>=0&&years&&Object.values(years).every(n=>Number.isInteger(n)&&n>=0))
-   if(valid&&ids.some(id=>stats[id]))draw(stats,date)
-  }).catch(()=>{})
+ const redraw=()=>draw(citationStats,citationDate)
+ redraw()
+ return redraw
 }
 function publications(){
- citationPanel()
+ const redraw=citationPanel()
  let group='Journals',pub=data.publications
- main.insertAdjacentHTML('beforeend','<input type="search" placeholder="Search by title, author or year" aria-label="Search current category"><div class="tabs"></div><div id="list" aria-live="polite"></div>')
+ main.insertAdjacentHTML('beforeend','<input type="search" placeholder="Search by title, author or year" aria-label="Search current category"><div class="pub-controls"><div class="tabs"></div><label class="sort-label">Sort by <select aria-label="Sort journals"><option value="new">Newest first</option><option value="most">Most cited</option><option value="least">Least cited</option><option value="old">Oldest first</option></select></label></div><div id="list" aria-live="polite"></div>')
  let input=main.querySelector('input'),tabs=main.querySelector('.tabs')
+ const sort=main.querySelector('.sort-label select')
+ const yearOf=x=>Number(x.text.match(/\((\d{4})\)/)?.[1]||0)
  function show(){
+ sort.parentElement.hidden=group!=='Journals'
  for(let b of tabs.children){b.classList.toggle('active',b.value===group);b.setAttribute('aria-pressed',b.value===group)}
  let norm=s=>s.toLowerCase().replace(/(\d)[,-](?=\d)/g,'$1').replace(/[‑–−]/g,'-')
- document.querySelector('#list').innerHTML=pub[group].filter(x=>norm(x.text+' '+x.url).includes(norm(input.value.trim()))).map(group==='Conferences'?conference:paper).join('')||'<p>No matches in this category.</p>'
+ const matches=pub[group].filter(x=>norm(x.text+' '+x.url).includes(norm(input.value.trim())))
+ if(group==='Journals'){
+  matches.sort((a,b)=>{
+   const diff=countFor(b)-countFor(a)
+   if(diff&&sort.value==='most')return diff
+   if(diff&&sort.value==='least')return -diff
+   return sort.value==='old'?yearOf(a)-yearOf(b):yearOf(b)-yearOf(a)
+  })
+ }
+ main.querySelector('#list').innerHTML=matches.map(group==='Conferences'?conference:paper).join('')||'<p>No matches in this category.</p>'
  for(const item of main.querySelectorAll('#list article')){
  const year=item.textContent.match(/\b(?:19|20)\d{2}\b/)
  if(year&&!item.dataset.year)item.dataset.year=year[0]
  }
  }
  for(let k in pub){let b=document.createElement('button');b.value=k;b.textContent=k+' · '+pub[k].length;b.onclick=()=>{group=k;show()};tabs.append(b)}
+ refreshJournal=()=>{redraw();if(group==='Journals')show()}
+ sort.onchange=show
  input.oninput=show;show()
  main.querySelector('.page').append(input)
 }
@@ -269,5 +324,17 @@ if(k==='career')main.querySelectorAll('.jump button').forEach((b,i)=>b.onclick=(
 })
 window.scrollTo(0,0)
 }
+const journalStyle=document.createElement('style')
+journalStyle.textContent=`
+main article a.cite-pill{display:inline-block;white-space:nowrap;font:600 12px/1.65 Inter,sans-serif;color:#11616a;background:#e5f5f4;border-radius:20px;padding:2px 10px;margin:4px 0 0 10px;text-decoration:none;vertical-align:baseline}
+main article a.cite-pill:hover,main article a.cite-pill:focus-visible{background:#146a73;color:white}
+.pub-controls{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px 20px;border-bottom:var(--line);margin-bottom:4px}
+main[data-view] .pub-controls .tabs{border:0}
+.sort-label{display:flex;align-items:center;gap:9px;font-size:13px;color:var(--body);padding:6px 0}
+.sort-label select{cursor:pointer;border:var(--line);color:var(--accent);font:inherit;font-weight:600;padding:7px 10px;background:white;border-radius:7px}
+@media(max-width:760px){.pub-controls{gap:4px}.sort-label{width:100%;justify-content:flex-end;padding-bottom:12px}}
+`
+document.head.append(journalStyle)
 window.onhashchange=render;render()
+loadCitations()
 
