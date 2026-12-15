@@ -2,7 +2,7 @@
 const siteSettings = {
   cv: 'CV.pdf',
   footer: 'Jaeheon Lee | University of California, Berkeley & Berkeley Lab',
-  copyright: 'Copyright © ' + new Date().getFullYear() + ' All rights reserved'
+  copyright: year => `Copyright © ${year} All rights reserved`
 }
 
 function renderFooter() {
@@ -12,7 +12,21 @@ function renderFooter() {
   block.style.cssText = 'padding:24px 0;text-align:center;line-height:1.7;overflow-wrap:anywhere'
   const copyright = document.createElement('div')
   copyright.style.cssText = 'font-weight:400;color:#435565;font-size:13px'
-  copyright.textContent = siteSettings.copyright
+  let timer
+  function syncYear() {
+    clearTimeout(timer)
+    const now = new Date()
+    const year = now.getFullYear()
+    copyright.textContent = siteSettings.copyright(year)
+    // Browser timers cannot exceed roughly 24.8 days.
+    const nextYear = new Date(year + 1, 0, 1)
+    timer = setTimeout(syncYear, Math.min(nextYear - now, 2147483647))
+  }
+  syncYear()
+  window.addEventListener('pageshow', syncYear)
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) syncYear()
+  })
   block.append(siteSettings.footer, copyright)
   footer.replaceChildren(block)
 }
