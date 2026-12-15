@@ -350,3 +350,32 @@ main .award h2,main .feature h2{margin:8px 0;font-size:clamp(21px,3vw,29px)}
 .first-check{margin:12px 0}
 main .pub-controls .sort-label{width:auto}
 }
+
+/* Journal list */
+#list article.journal-entry[data-year]{padding:24px 26px;margin:20px 0;border:1px solid #dae5e8;border-radius:14px;background:white;white-space:normal}
+#list article.journal-entry[data-year]:before{display:none}
+.paper-top{display:flex;align-items:center;gap:15px;margin-bottom:13px}
+.paper-top time{font-size:17px;font-weight:650;color:var(--accent)}
+.paper-top .keywords{margin:0;padding-left:14px;border-left:1px solid #cadade;width:auto}
+#list .journal-entry>strong{font-size:clamp(18px,2vw,21px);line-height:1.35}
+#list .paper-actions{border-top:1px solid #e1eaec;margin-top:16px;padding-top:15px;gap:10px}
+#list .paper-actions>a.external,#list .cite-menu summary{display:inline-flex;align-items:center;justify-content:center;font:600 14px/1.4 Inter,sans-serif;border-radius:8px;padding:10px 15px;background:#136776;color:white;text-decoration:none;border:1px solid transparent}
+#list .paper-actions>a.external:hover{background:#104f5a}
+#list .cite-menu{margin:0;position:relative}
+#list .cite-menu summary{background:white;color:var(--accent);border-color:#adc8cb;gap:12px;list-style:none}
+#list .cite-menu summary::-webkit-details-marker{display:none}
+.cite-menu summary:after{content:'';width:6px;height:6px;border-right:2px solid;border-bottom:2px solid;transform:translateY(-2px) rotate(45deg)}
+.cite-menu[open] summary:after{transform:translateY(2px) rotate(225deg)}
+.cite-menu>div{position:absolute;z-index:5;bottom:calc(100% + 6px);right:0;width:162px;border:1px solid #dbe6e8;border-radius:10px;background:white;padding:5px;box-shadow:0 6px 24px #19485121}
+#list .cite-menu :is(a,button){display:block;width:100%;text-align:left;border:0;padding:11px 12px;background:white;font:550 14px Inter,sans-serif;color:#135765;cursor:pointer;text-decoration:none;border-radius:6px}
+#list .cite-menu :is(a,button,summary):hover{background:#edf6f7}
+#list .paper-actions a.cite-pill{background:none;color:#11616a;margin:0 0 0 auto;padding:8px 0;font-size:14px}
+#list a.cite-pill:after{content:' ↗'}
+#list a.cite-pill:hover{text-decoration:underline}
+@media(max-width:600px){
+ #list article.journal-entry[data-year]{padding:17px 14px}
+ #list .paper-actions>a.external,#list .cite-menu summary{padding:10px 9px;font-size:13px}
+ #list .paper-actions{gap:5px 8px}
+ #list .paper-actions a.cite-pill{font-size:13px}
+ .paper-top{gap:10px}.paper-top .keywords{padding-left:10px}
+}

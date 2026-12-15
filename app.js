@@ -161,9 +161,34 @@ function journalPaper(item,parts){
  const key=doi(url).replace(/[^a-z0-9]+/g,'-')
  const tags=tagsFor(item)
  const downloads=full?['bib','ris'].map(ext=>'<a class="export" download href="/citations/'+key+'.'+ext+'">'+(ext==='bib'?'BibTeX':'RIS')+'</a>').join(''):''
- return '<article class="journal-entry" data-year="'+year+'"><strong>'+parts[2]+'</strong><div class="byline">'+authors+'</div><div class="source-line">'+journalLine(parts[3],year,url)+(full?'':' · '+year)+'</div>'+
- '<div class="paper-actions">'+link(url,'View publication ↗')+(full?citationBadge(url):'')+downloads+(full&&tags?'<span class="keywords">'+tags.split('|').map(t=>'<span>'+esc(t)+'</span>').join('')+'</span>':'')+'</div></article>'
+ const topics=full?'<div class="paper-top"><time>'+year+'</time><div class="keywords">'+tags.split('|').map(t=>'<span>'+esc(t)+'</span>').join('')+'</div></div>':''
+ const menu=full?'<details class="cite-menu"><summary>Cite</summary><div>'+downloads+'<button type="button" class="copy-ref" aria-live="polite">Copy citation</button></div></details>':''
+ return '<article class="journal-entry" data-year="'+year+'">'+topics+'<strong>'+parts[2]+'</strong><div class="byline">'+authors+'</div><div class="source-line">'+journalLine(parts[3],year,url)+(full?'':' · '+year)+'</div>'+
+ '<div class="paper-actions">'+link(url,'View publication ↗')+menu+(full?citationBadge(url):'')+'</div></article>'
 }
+document.addEventListener('click',async e=>{
+ for(const menu of document.querySelectorAll('.cite-menu[open]')){
+  if(!menu.contains(e.target)||e.target.closest('a.export'))menu.open=false
+ }
+ const button=e.target.closest('.copy-ref')
+ if(!button)return
+ const menu=button.closest('details')
+ const url=menu.parentElement.querySelector('a.external').href
+ const record=data.publications.Journals.find(x=>doi(x.url)===doi(url))
+ const citation=record.text.replace('Nature Communication,','Nature Communications,')+' https://doi.org/'+doi(url)
+ try{
+  await navigator.clipboard.writeText(citation)
+  button.textContent='Copied!'
+  setTimeout(()=>{if(button.textContent==='Copied!'){menu.open=false;button.textContent='Copy citation'}},1400)
+ }catch{
+  window.prompt('Copy this citation',citation)
+ }
+})
+document.addEventListener('keydown',e=>{
+ if(e.key!=='Escape')return
+ const menu=document.querySelector('.cite-menu[open]')
+ if(menu){menu.open=false;menu.querySelector('summary').focus()}
+})
 function paper({text,url}){
  let parts=esc(text).match(/^(.+?\(\d{4}\)\.)\s*(.+?)\. (.+)$/s)
  if(parts&&journalIds.has(doi(url)))return journalPaper({text,url},parts)
