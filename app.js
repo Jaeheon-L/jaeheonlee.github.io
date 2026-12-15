@@ -162,7 +162,7 @@ function journalPaper(item,parts){
  const tags=tagsFor(item)
  const downloads=full?['bib','ris'].map(ext=>'<a class="export" download href="/citations/'+key+'.'+ext+'">'+(ext==='bib'?'BibTeX':'RIS')+'</a>').join(''):''
  return '<article class="journal-entry" data-year="'+year+'"><strong>'+parts[2]+'</strong><div class="byline">'+authors+'</div><div class="source-line">'+journalLine(parts[3],year,url)+(full?'':' · '+year)+'</div>'+
- '<div class="paper-actions">'+link(url,'View publication ↗')+citationBadge(url)+downloads+(full&&tags?'<span class="keywords">'+tags.split('|').map(t=>'<span>'+esc(t)+'</span>').join('')+'</span>':'')+'</div></article>'
+ '<div class="paper-actions">'+link(url,'View publication ↗')+(full?citationBadge(url):'')+downloads+(full&&tags?'<span class="keywords">'+tags.split('|').map(t=>'<span>'+esc(t)+'</span>').join('')+'</span>':'')+'</div></article>'
 }
 function paper({text,url}){
  let parts=esc(text).match(/^(.+?\(\d{4}\)\.)\s*(.+?)\. (.+)$/s)
@@ -208,11 +208,7 @@ async function loadCitations(){
   citationStats=stats
   citationDate=date
   for(const key of journalIds)if(/^W\d+$/.test(ids[key]))workIds[key]=ids[key]
-  if(main.dataset.view==='accomplishment')refreshJournal?.()
-  else if(!main.dataset.view){
-   const selected=main.querySelector('.selected-papers')
-   if(selected)selected.innerHTML=selectedJournals().map(paper).join('')
-  }
+  refreshJournal?.()
   // Older snapshots predate work IDs. Resolve them in one public request.
   const missing=[...journalIds].filter(key=>!workIds[key]&&stats[key][0])
   if(!missing.length)return
@@ -502,6 +498,6 @@ window.addEventListener('hashchange',()=>{if(!legacyLink())anchors()})
 if(!legacyLink()){
  render()
  anchors()
- loadCitations()
+ if(main.dataset.view==='accomplishment')loadCitations()
 }
 
