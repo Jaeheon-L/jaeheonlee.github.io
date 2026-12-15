@@ -156,7 +156,10 @@ const isFirst=x=>/^J\. Lee(?:[¹*]+)?\s*,/.test(x.text.trim())
 function journalPaper(item,parts){
  const {text,url}=item
  const year=parts[1].match(/\((\d{4})\)\.$/)[1]
- const authors=parts[1].replace(/ \(\d{4}\)\.$/,'').replace(/(^|, )(J\. Lee)(?=,|$)/g,'$1<b>$2</b>')
+ const names=parts[1].replace(/ \(\d{4}\)\.$/,'').split(', ')
+ // The third author of this Analytical Letters paper shares the same initials.
+ const authorIndex=doi(url)==='10.1080/00032719.2020.1768399'?names.lastIndexOf('J. Lee'):names.indexOf('J. Lee')
+ const authors=names.map((name,i)=>i===authorIndex?'<b>'+name+'</b>':name).join(', ')
  const full=main.dataset.view==='accomplishment'
  const key=doi(url).replace(/[^a-z0-9]+/g,'-')
  const tags=tagsFor(item)
