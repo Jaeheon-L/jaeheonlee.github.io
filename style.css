@@ -298,3 +298,12 @@ main[data-view] small:before{content:none}
  
 }
 .highlights .scores span{display:block}
+
+/* Keep navigation accessible while reading long project and publication lists. */
+body > header{position:sticky;top:0;z-index:100;background:#fff}
+@media(max-width:1080px){
+ header nav.open{max-height:calc(100dvh - 78px);overflow-y:auto;overscroll-behavior:contain}
+}
+main[data-view=research] .research-row{align-items:start}
+main[data-view=research] .research-row p+h3{margin-top:22px;padding-top:20px;border-top:var(--line)}
+main[data-view=research] .research-row .visual{margin:0}
