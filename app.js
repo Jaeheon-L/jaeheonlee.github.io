@@ -254,10 +254,7 @@ function organizeResearch(){
   const label=g.querySelector('h2')
   label.hidden=true
   for(const box of g.querySelectorAll('.research-row > div')){
-   const extra=[...box.children].slice(2)
    box.insertAdjacentHTML('afterbegin','<small>'+label.textContent+'</small>')
-   box.insertAdjacentHTML('beforeend',expand(extra.some(el=>el.tagName==='H3')?'Explore project · Carbon-free cathodes':'Explore project',''))
-   box.querySelector('details').append(...extra)
   }
  }
  const buttons=main.querySelectorAll('.jump button')
@@ -266,6 +263,12 @@ function organizeResearch(){
   groups.forEach((g,j)=>g.hidden=i!==0&&j!==i-1)
   overview.hidden=i!==0
  })
+}
+function earlierCourse(course,role,institution){
+ const match=course.match(/^(.+) \((.+), ((?:Spring|Summer|Fall|Winter) \d{4})\)$/)
+ if(!match)return cvRow('',course,esc([role,institution].filter(Boolean).join(' · ')))
+ const [,title,codeOrSchool,term]=match
+ return cvRow(term,title,esc([institution&&codeOrSchool,role,institution||codeOrSchool].filter(Boolean).join(' · ')))
 }
 function teachingPage(a){
  const [,battery,transport]=lines(a[0]),[school,role,...courses]=lines(a[3])
@@ -277,7 +280,8 @@ function teachingPage(a){
  group('Courses','<p class="tag">Graduate Student Instructor · UC Berkeley</p>'+scores.map(({term,title,code})=>cvRow(term,title,code)).join(''))+
  group('Student feedback','<div class="feedback">'+visual('teaching','Eight UC Berkeley student comments. Open to enlarge.')+'</div>')+
  group('Certificates',list(lines(a[2]).slice(1)))+
- group('Earlier teaching',pair(block(school,list(courses),role),block('Hansung Science High School',list(lines(a[4]).slice(1)),lines(a[4])[0])))
+ group('Earlier teaching',courses.map(course=>earlierCourse(course,role,school)).join('')+
+ lines(a[4]).slice(1).map(course=>earlierCourse(course,lines(a[4])[0])).join(''))
 }
 const iconPaths=["M4 13h32v23H4z M13 13V7h14v6M4 20l16 5 16-5M20 21v7", "M3 17 20 8l17 9-17 9zM10 22v9q10 6 20 0v-9M36 18v12", "M14 4h12M17 4v13L6 34q-1 2 3 2h22q4 0 3-2L23 17V4M12 25h16", "M3 22h7l4-12 6 23 6-27 5 16h6", "M13 10 3 20l10 10M27 10l10 10-10 10M23 6l-6 28", "M16 29V10l18-4v20M16 29a6 4 0 1 1-12 0 6 4 0 1 1 12 0M34 26a6 4 0 1 1-12 0 6 4 0 1 1 12 0M16 15l18-4", "M12 6h16M15 6q1 6-5 12Q4 27 14 35h12Q36 27 30 18q-6-6-5-12M9 21h22M10 28h20", "M5 8h30v20H5zM14 35h12M20 28v7M10 21l6-6 6 5 7-7", "M20 5l14 7v16l-14 7-14-7V12zM6 12l14 8 14-8M20 20v15"]
 const symbolFor=i=>'<svg aria-hidden="true" width="36" height="36" viewBox="0 0 40 40"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="'+iconPaths[i]+'"/></svg>'
