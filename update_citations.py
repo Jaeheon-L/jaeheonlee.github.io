@@ -2,7 +2,7 @@
 import datetime, json, os, re, sys, time, urllib.request, urllib.parse, urllib.error
 from pathlib import Path
 
-OUT = Path("citations.json")
+OUT = Path("openalex.json")
 
 def journals():
     src = Path("content.js").read_text(encoding="utf8").strip().rstrip(";")

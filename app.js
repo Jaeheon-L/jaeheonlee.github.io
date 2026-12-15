@@ -211,13 +211,18 @@ return intro+research+highlights()+about+publications
 // Verified DOI snapshot. Keep a readable graph even when the API is offline.
 const savedCitations={"10.1039/d6ee04309g":[2,{"2026":2}],"10.1038/s41560-026-01988-w":[29,{"2026":29}],"10.1002/aenm.202504050":[5,{"2026":5}],"10.1021/jacs.5c12089":[9,{"2026":9}],"10.1021/jacs.5c07551":[10,{"2025":2,"2026":8}],"10.1016/j.jhazmat.2024.134311":[7,{"2024":2,"2025":1,"2026":4}],"10.1038/s41467-023-43808-9":[26,{"2024":5,"2025":8,"2026":13}],"10.1016/j.cej.2023.145301":[8,{"2024":3,"2025":2,"2026":3}],"10.1016/j.cherd.2023.06.020":[5,{"2023":1,"2026":4}],"10.1021/acsami.2c06940":[14,{"2023":3,"2024":3,"2025":3,"2026":5}],"10.6112/kscfe.2022.27.2.046":[0,{}],"10.1002/aenm.202201001":[33,{"2022":3,"2023":8,"2024":11,"2025":6,"2026":5}],"10.3390/molecules26133837":[20,{"2022":4,"2023":4,"2024":4,"2025":5,"2026":3}],"10.1016/j.matlet.2020.129105":[18,{"2021":2,"2022":5,"2023":3,"2024":2,"2025":1,"2026":5}],"10.1080/00032719.2020.1768399":[8,{"2020":1,"2021":2,"2022":1,"2023":4}]}
 const doi=url=>String(url).toLowerCase().match(/10\.\d{4,9}\/[^?#\s]+/)?.[0]
-let citationStats=savedCitations, citationDate='2026-12-14', workIds={}, refreshJournal
+let scholar=null, citationStats=savedCitations, citationDate='2026-12-14', workIds={}, refreshJournal
 const journalIds=new Set(data.publications.Journals.map(x=>doi(x.url)).filter(Boolean))
 const countFor=x=>citationStats[doi(x.url)]?.[0]??0
 const citingUrl=id=>'https://openalex.org/works?filter=cites:'+id
 function citationBadge(url){
  const key=doi(url), n=citationStats[key]?.[0]
  if(!journalIds.has(key)||!n)return ''
+ if(scholar){
+  const target=scholar.cites[key]
+  const href=target?'https://scholar.google.com/scholar?hl=en&cites='+encodeURIComponent(target):data.links[0]+'&view_op=view_citation&citation_for_view='+encodeURIComponent(scholar.ids[key])
+  return '<a class="cite-pill" target="_blank" rel="noopener" title="View citations on Google Scholar" href="'+href+'">Cited by '+n+'</a>'
+ }
  const id=workIds[key]
  const href=id?citingUrl(id):'https://openalex.org/works?filter=doi:'+encodeURIComponent(key)
  return '<a class="cite-pill" target="_blank" rel="noopener" title="View citations on OpenAlex" data-doi="'+encodeURIComponent(key)+'" href="'+href+'">Cited by '+n+'</a>'
@@ -227,8 +232,18 @@ async function loadCitations(){
  try{
   const response=await fetch(new URL('/citations.json',document.baseURI),{cache:'no-cache'})
   if(!response.ok)return
-  const {stats,date,workIds:ids={}}=await response.json()
+  const {stats,date,workIds:ids={},scholar:profile}=await response.json()
   if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||date<citationDate)return
+  if(profile){
+   const valid=n=>Number.isInteger(n)&&n>=0
+   if(![profile.citations,profile.h_index,profile.i10_index].every(valid)||!profile.years||!Object.values(profile.years).every(valid)||!profile.ids||!profile.cites)return
+   if(!Object.keys(profile.ids).length||!Object.keys(profile.ids).every(k=>valid(stats[k]?.[0])))return
+   scholar=profile
+   citationStats=stats
+   citationDate=date
+   refreshJournal?.()
+   return
+  }
   if(![...journalIds].every(key=>{
    const [n,years]=stats[key]||[]
    return Number.isInteger(n)&&n>=0&&years&&Object.values(years).every(x=>Number.isInteger(x)&&x>=0)
@@ -262,8 +277,8 @@ function citationPanel(){
  function draw(stats,date){
   const rows=ids.map(id=>stats[id]).filter(Boolean)
   const counts=rows.map(r=>r[0]).sort((a,b)=>b-a)
-  const years={}
-  for(const [,y] of rows)for(const [year,n] of Object.entries(y))years[year]=(years[year]||0)+n
+  const years=scholar?.years||{}
+  if(!scholar)for(const [,y] of rows)for(const [year,n] of Object.entries(y))years[year]=(years[year]||0)+n
   const max=Math.max(1,...Object.values(years))
   const last=Number(date.slice(0,4))
   const start=Math.max(last-9,Math.min(last,...Object.keys(years).map(Number)))
@@ -281,7 +296,7 @@ function citationPanel(){
   .impact .bars div{flex:1;display:grid;justify-items:center;gap:4px}.impact .bars span{width:62%;max-width:44px;background:#216582;border-radius:3px 3px 0 0}.impact .bars div:last-child span{background:#d99d23}.impact .bars div:hover span{background:#103654}
   .impact footer{grid-column:1/-1;background:transparent;padding-top:14px;font-size:13px;font-weight:450;color:#465e72}.impact footer a{font-weight:600}
   @media(max-width:740px){.impact{grid-template-columns:1fr;padding:18px 12px;gap:18px}.impact .bars{font-size:clamp(9px,2.6vw,12px);gap:1px}}
-  </style><div class="numbers"><h2>Citation overview</h2>${metric('Citations',counts.reduce((a,b)=>a+b,0))}${metric('h-index',counts.filter((n,i)=>n>=i+1).length)}${metric('i10-index',counts.filter(n=>n>=10).length)}</div><div><h2>Citations by year</h2><div class="bars">${bars}</div></div><footer><span>Last update: ${date}</span>${link(data.links[0],'Google Scholar ↗')}</footer>`
+  </style><div class="numbers"><h2>Citation overview</h2>${metric('Citations',scholar?.citations??counts.reduce((a,b)=>a+b,0))}${metric('h-index',scholar?.h_index??counts.filter((n,i)=>n>=i+1).length)}${metric('i10-index',scholar?.i10_index??counts.filter(n=>n>=10).length)}</div><div><h2>Citations by year</h2><div class="bars">${bars}</div></div><footer><span>Last update: ${date}</span>${link(data.links[0],'Google Scholar ↗')}</footer>`
  }
  const redraw=()=>draw(citationStats,citationDate)
  redraw()
