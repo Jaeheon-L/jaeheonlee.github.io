@@ -36,6 +36,11 @@ def snapshot(payload, previous):
         doi = re.search(r'10\.\d+/[^?#\s]+',paper['url']).group().lower()
         title = normalize(re.split(r'\(\d{4}\)\. ',paper['text'],1)[1].split('. ',1)[0])
         key = old.get(doi)
+        # The profile has two titles for this paper. Use the record with the published article number.
+        if doi=='10.1002/aenm.202504050':
+            preferred=USER+':e5wmG9Sq2KIC'
+            if preferred in articles and 'e04050' in normalize(articles[preferred].get('publication','')):
+                key=preferred
         if key not in articles:
             def confidence(a):
                 candidate = normalize(a['title'])
@@ -62,8 +67,7 @@ def snapshot(payload, previous):
         print(doi,count)
     if len(ids)<0.8*len(DATA['publications']['Journals']) or not any(x[0] for x in stats.values()):
         raise ValueError('Incomplete list')
-    remaining = {k:[a['title'],a.get('publication'),(a.get('cited_by') or {}).get('value')] for k,a in articles.items() if k not in ids.values()}
-    return dict(unmatched=remaining,date=today.isoformat(),stats=stats,scholar=dict(metrics,years=years,ids=ids,cites=cites))
+    return dict(date=today.isoformat(),stats=stats,scholar=dict(metrics,years=years,ids=ids,cites=cites))
 
 def run():
     token = os.environ.get('SERPAPI_KEY','').strip()
