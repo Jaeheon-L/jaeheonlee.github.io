@@ -41,6 +41,12 @@ jobs:
             git commit -m "Refresh OpenAlex citation counts"
             git push origin HEAD:main
           fi
+      - name: Refresh static pages and search metadata
+        continue-on-error: true
+        run: |
+          python3 -m venv "$RUNNER_TEMP/seo"
+          "$RUNNER_TEMP/seo/bin/python" -m pip install --disable-pip-version-check playwright==1.51.0
+          CHROME_BIN="$(command -v google-chrome)" "$RUNNER_TEMP/seo/bin/python" .github/scripts/build_pages.py
       - name: Stage public website files
         run: |
           mkdir _site

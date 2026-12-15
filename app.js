@@ -1,12 +1,12 @@
 // Shared settings for every page. To update the CV, replace CV.pdf in the repository root.
 const siteSettings = {
-  cv: 'CV.pdf',
+  cv: '/CV.pdf',
   footer: 'Jaeheon Lee | University of California, Berkeley & Berkeley Lab',
   copyright: year => `Copyright © ${year} All rights reserved`
 }
 
 function renderFooter() {
-  const footer = document.querySelector('footer')
+  const footer = document.querySelector('body > footer')
   const block = document.createElement('div')
   block.className = 'wrap'
   block.style.cssText = 'padding:24px 0;text-align:center;line-height:1.7;overflow-wrap:anywhere'
@@ -41,7 +41,7 @@ const topics=[
 ['Metal–oxygen batteries','How does humidity change the reactions at a solid-state lithium–oxygen cathode?','<rect x="7" y="14" width="64" height="34" rx="4"/><path d="M71 25h5v12h-5M18 31h10m-5-5v10m25-5h10M37 15v32"/>'],
 ['Confined electrolytes','How do nanoscale pores influence ion transport in solid electrolytes?','<path d="M5 28 18 6h25l13 22-13 22H18ZM43 6h25l13 22-13 22H43"/><circle cx="30" cy="28" r="6"/><circle cx="67" cy="28" r="4"/>'],
 ['Operando diagnostics','What can gases released during cycling tell us about competing battery reactions?','<path d="M2 44h15l6-16 6 16h9L47 6l7 38h8l6-22 5 22h10"/>']]
-function cards(){return '<div class="grid">'+topics.map(([title,desc,icon])=>'<a class="topic" href="#research"><svg aria-hidden="true" viewBox="0 0 85 56" fill="none" stroke="#126580" stroke-width="2.2">'+icon+'</svg><h3>'+title+'</h3><p>'+desc+'</p></a>').join('')+'</div>'}
+function cards(){return '<div class="grid">'+topics.map(([title,desc,icon])=>'<a class="topic" href="/research/"><svg aria-hidden="true" viewBox="0 0 85 56" fill="none" stroke="#126580" stroke-width="2.2">'+icon+'</svg><h3>'+title+'</h3><p>'+desc+'</p></a>').join('')+'</div>'}
 const section=(title,body)=>'<section class="detail"><h2>'+title+'</h2><div>'+body+'</div></section>'
 function entry(s){let [t,...r]=esc(s).split('\n');return '<article><strong>'+t+'</strong>'+r.join('\n')+'</article>'}
 function conference({text,url}){
@@ -89,10 +89,10 @@ function home(){
 let [scholar,linkedin]=data.links
 const cv=siteSettings.cv
 const selected=selectedJournals()
-const intro='<div class="intro"><div><div class="label">Battery electrochemistry</div><h1>Jaeheon Lee</h1><div class="role">Ph.D. Candidate in Chemical Engineering at UC Berkeley</div><div class="links"><a class="primary" target="_blank" rel="noopener" href="'+cv+'">View CV</a>'+link(scholar,'Google Scholar')+link(linkedin,'LinkedIn')+'</div></div><div class="photo"><img src="portrait.jpg" alt="Jaeheon Lee"></div></div>'
-const research='<section><div class="row"><h2>Research interests</h2><a href="#research">Explore research</a></div>'+cards()+'</section>'
+const intro='<div class="intro"><div><div class="label">Battery electrochemistry</div><h1>Jaeheon Lee</h1><div class="role">Ph.D. Candidate in Chemical Engineering at UC Berkeley</div><div class="links"><a class="primary" target="_blank" rel="noopener" href="'+cv+'">View CV</a>'+link(scholar,'Google Scholar')+link(linkedin,'LinkedIn')+'</div></div><div class="photo"><img src="/media/preview/portrait-480.webp" srcset="/media/preview/portrait-240.webp 240w, /media/preview/portrait-480.webp 480w" sizes="(max-width:760px) 148px, 300px" width="480" height="480" style="height:auto" fetchpriority="high" alt="Jaeheon Lee"></div></div>'
+const research='<section><div class="row"><h2>Research interests</h2><a href="/research/">Explore research</a></div>'+cards()+'</section>'
 const about='<section class="about"><h2>About me</h2><p style="font-size:16px">Jaeheon is a Ph.D. Candidate in Chemical Engineering at <a class="external" target="_blank" rel="noopener" href="https://www.berkeley.edu/">UC Berkeley</a>, and a Graduate Student Research Assistant at <a class="external" target="_blank" rel="noopener" href="https://www.lbl.gov/">Lawrence Berkeley National Laboratory</a>. His research interests span sustainable energy and environmental solutions, bridging fundamental science with practical applications. He is currently focusing on the Fundamental Electrochemistry of Metal-Oxygen Cathodes and Nano-confined Electrolytes in Solid-State Batteries, with specific interests in:</p><ol style="padding-left:1.4em;color:#40546a"><li>Electrochemistry of Solid-state Metal-oxygen Batteries.</li><li>Solid-state Battery Electrochemistry &amp; Nano-confined Ion Transport.</li><li>Operando Battery Diagnostic System Development.</li></ol><p>Jaeheon received his B.S. in Mechanical Engineering and B.S. in Chemical Engineering (Double Major) at <a class="external" target="_blank" rel="noopener" href="https://postech.ac.kr/eng/index.do">POSTECH</a> in 2019. Following graduation, he served as a Research Officers for National Defense (<a class="external" target="_blank" rel="noopener" href="https://www.rond.or.kr/">ROND</a>, Army First Lieutenant) and a researcher in the Chem-Bio technology center at the <a class="external" target="_blank" rel="noopener" href="https://add.re.kr/eps">Agency for Defense Development</a> (ADD) for 3 years. His work at ADD focused on developing porous materials and membranes for the adsorption and decomposition of hazardous substances, and optimizing gas flow structures through numerical modeling &amp; computational analysis.</p></section>'
-const publications='<section><div class="row"><h2>Selected publications</h2><a href="#accomplishment">All publications</a></div><div class="selected-papers">'+selected.map(paper).join('')+'</div></section>'
+const publications='<section><div class="row"><h2>Selected publications</h2><a href="/publications/">All publications</a></div><div class="selected-papers">'+selected.map(paper).join('')+'</div></section>'
 return intro+research+about+publications
 }
 // Verified DOI snapshot. Keep a readable graph even when the API is offline.
@@ -112,7 +112,7 @@ function citationBadge(url){
 async function loadCitations(){
  if(location.protocol==='file:')return
  try{
-  const response=await fetch(new URL('citations.json',document.baseURI),{cache:'no-cache'})
+  const response=await fetch(new URL('/citations.json',document.baseURI),{cache:'no-cache'})
   if(!response.ok)return
   const {stats,date,workIds:ids={}}=await response.json()
   if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||date<citationDate)return
@@ -219,8 +219,16 @@ const pair = (...items) => '<div class="pair">'+items.join('')+'</div>'
 const block = (title,body,tag='') => '<article class="stack">'+(tag?'<p class="tag">'+esc(tag)+'</p>':'')+'<h3>'+esc(title)+'</h3>'+body+'</article>'
 function visual(name,alt){
  const figures={battery:'Picture_1.png',zinc:'Picture_2.png'}
- const path='media/'+(figures[name]||name+'.webp')
- return '<a class="visual" href="'+path+'" target="_blank" rel="noopener" title="Open full image"><img src="'+path+'" alt="'+esc(alt)+'"></a>'
+ const path='/media/'+(figures[name]||name+'.webp')
+ const key=path.split('/').pop().split('.')[0]
+ const wide=name==='teaching'||name==='career'
+ const low=wide?800:520
+ const high=wide?(name==='teaching'?1440:1296):960
+ const height=({teaching:527,career:942,zinc:564,overview:447,janggi:555,piano:521,seebeck:521})[name]||563
+ const sizes=wide?'(max-width:1200px) 92vw, 1120px':'(max-width:850px) 92vw, (max-width:1220px) 39vw, 470px'
+ const base='/media/preview/'+key+'-'
+ const priority=name==='battery'?'fetchpriority="high"':'loading="lazy"'
+ return `<a class="visual" href="${path}" target="_blank" rel="noopener" title="Open full image"><img src="${base}${high}.webp" srcset="${base}${low}.webp ${low}w, ${base}${high}.webp ${high}w" sizes="${sizes}" width="${high}" height="${height}" decoding="async" ${priority} alt="${esc(alt).replaceAll('"','&quot;')}"></a>`
 }
 function careerPage(a){
  const [awards,certificates,activities]=a[7].split(/\n(?:Certificate|Activities)\n/)
@@ -346,15 +354,24 @@ function activitiesPage(a){
  [6,'Studio practice','Ceramics','A personal collection of ceramic work.',0]]
  return '<div class="tiles">'+cards.map(([i,label,title,desc,j])=>'<div class="tile">'+symbolFor(i)+'<div><small>'+label+'</small><h3>'+title+'</h3><p>'+desc+'</p>'+(j?expand('View details',list(lines(a[j].replace('Outreach03','Outreach\n03')))):link('https://ceramics.jaeheon-lee.com',a[8]+' · Portfolio ↗'))+'</div></div>').join('')+'</div>'+expand('Military service · Republic of Korea Army · First Lieutenant · 2019–2022',list(lines(a[1])).replace('Research Officers for National Defense',link('https://www.rond.or.kr/','Research Officers for National Defense')))
 }
+const pageURL=id=>({home:'/',accomplishment:'/publications/',otheractivities:'/other-activities/'})[id]||'/'+id+'/'
+function legacyLink(){
+ const id=location.hash.slice(1)
+ if(id==='home'||Object.hasOwn(pages,id)||id==='publications'||id==='other-activities'){
+  location.replace(pageURL(id)+location.search)
+  return true
+ }
+ return false
+}
 function render(){
-let k=location.hash.slice(1)||document.body.dataset.page||'home'
+const k=document.body.dataset.page||'home'
 nav.className='';menu.setAttribute('aria-expanded','false')
-nav.innerHTML=Object.entries(pages).map(([id,label])=>'<a href="#'+id+'" class="'+(id===k?'active':'')+'">'+label+'</a>').join('')
-document.title=(pages[k]?pages[k]+' | ':'')+'Jaeheon Lee'
+nav.innerHTML=Object.entries(pages).map(([id,label])=>'<a href="'+pageURL(id)+'" class="'+(id===k?'active':'')+'">'+label+'</a>').join('')
+
 main.innerHTML=pages[k]?'<div class="page"><h1>'+pages[k]+'</h1></div>':home()
 if(pages[k]){
  main.dataset.view=k
- const action={career:link(siteSettings.cv,'View CV ↗'),research:'<a href="#accomplishment">View publications →</a>',otheractivities:link('https://ceramics.jaeheon-lee.com','Ceramics portfolio ↗')}
+ const action={career:link(siteSettings.cv,'View CV ↗'),research:'<a href="/publications/">View publications →</a>',otheractivities:link('https://ceramics.jaeheon-lee.com','Ceramics portfolio ↗')}
  main.querySelector('.page').insertAdjacentHTML('beforeend',action[k]||'')
 }else delete main.dataset.view
 let a=data[k]
@@ -369,7 +386,7 @@ if(k==='career')main.querySelectorAll('.jump button').forEach((b,i)=>b.onclick=(
  main.querySelectorAll('.folio')[i].scrollIntoView()
  main.querySelectorAll('.jump button').forEach(x=>x.classList.toggle('chosen',x===b))
 })
-window.scrollTo(0,0)
+if(!location.hash)window.scrollTo(0,0)
 }
 const journalStyle=document.createElement('style')
 journalStyle.textContent=`
@@ -389,6 +406,9 @@ main[data-view] .pub-controls .tabs{border:0}
 @media(max-width:760px){.pub-controls{gap:4px}.sort-label{width:100%;justify-content:flex-end;padding-bottom:12px}}
 `
 document.head.append(journalStyle)
-window.onhashchange=render;render()
-loadCitations()
+window.addEventListener('hashchange',legacyLink)
+if(!legacyLink()){
+ render()
+ loadCitations()
+}
 
