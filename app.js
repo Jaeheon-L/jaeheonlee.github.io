@@ -94,9 +94,8 @@ function highlights(){
 function professionalService(){
  const journals=['Nature Communications','Advanced Functional Materials','Chemistry of Materials','ACS Sustainable Chemistry & Engineering','Microporous and Mesoporous Materials','Journal of Hazardous Materials','Journal of Hazardous Materials Advances','Journal of Energy Storage']
  return group('Professional service',pair(
- block('Journal peer review',list(journals)),
- block('Judging & professional memberships',list(['2026 · AIChE Annual Student Conference, Undergraduate Student Poster Competition','2026 · Contra Costa County Regional Science Fair','2025 & 2026 · West Contra Costa Unified School District Science & Engineering Fair'])+
- '<h4>Memberships</h4>'+list(['AIChE','The Electrochemical Society (ECS)','American Chemical Society (ACS)','KSEA'],'pills')+'<p>ACS Reviewer Lab · September 2025</p>')))
+ block('Journal peer review',list(journals)+'<p>ACS Reviewer Lab · September 2025</p>'),
+ block('Judging',list(['2026 · AIChE Annual Student Conference, Undergraduate Student Poster Competition','2026 · Contra Costa County Regional Science Fair','2025 & 2026 · West Contra Costa Unified School District Science & Engineering Fair']))))
 }
 function feedback(){
  const quotes=[
@@ -325,15 +324,23 @@ function careerPage(a){
  const roles=lines(a[1]), add=lines(a[2])
  const links=['https://kgsa.net/','https://electrochemistry.berkeley.edu/ecs-student-chapter','https://www.cbe-gsac.com/home']
  const service=list(lines(activities)).replace('ECS Student Chapter (2025, 2024: Vice President)','ECS Student Chapter (2024–2026: Vice President)').replace(/Korean Graduate Students Association|University of California-Berkeley ECS Student Chapter|CBE Graduate Student Advisory Committee/g,t=>link(links.shift(),t))
+ const thesis='Understanding the Electrochemistry of Metal-Oxygen Cathodes and Nanoconfined Electrolytes in Solid-State Batteries'
+ const summer=lines(clubs).filter(x=>x.includes('| Summer')).map(x=>x.split(' | ').reverse().join(' · '))
+ const educationDetail=i=>{
+  const info=lines(a[i+2]).map(esc).join('<br>').replace('The McCloskey Lab',lab)
+  if(i===4)return info+'<div style="margin-top:10px"><b>Ph.D. thesis</b><br><i>'+esc(thesis)+'</i></div>'
+  if(i===8)return info+'<div style="margin-top:10px"><b>Summer study</b><br>'+summer.map(esc).join('<br>')+'</div>'
+  return info
+ }
  const job=(name,role,line)=>cvRow(line.split(' (').pop().slice(0,-1),name,role+' · '+esc(line.split(' (')[0]))
- return jump(['Experience','Education','Awards','Certificates','Leadership','Service','Summer study'])+
- group('',job(roles[1],roles[2],roles[5])+job(roles[0],roles[2]+' · '+lab,roles[4])+job(add[0],add[1],add[2])+cvRow('Spring 2024 & 2025 · Summer 2026',roles[0],roles[6]+' · '+roles[7].split(' (')[0])+
- expand('Career overview','<p>My work combines electrochemistry, transport and instrument design. Before Berkeley, I studied mechanical and chemical engineering at POSTECH and spent three years at the Agency for Defense Development.</p>'+visual('career','Education and appointments')))+
- group('Education',[4,8,12].map(i=>cvRow((i===4?'Expected ':'')+a[i],a[i+1].replace('\n',' · '),lines(a[i+2]).map(esc).join('<br>').replace('The McCloskey Lab',lab))).join(''))+
+ return jump(['Experience','Education','Awards','Certificates','Leadership','Service'])+
+ group('',job(roles[1],roles[2],roles[5])+job(roles[0],roles[2]+' · '+lab,roles[4])+cvRow('Summer 2026 · Spring 2025 · Spring 2024',roles[0],roles[6]+' · '+roles[7].split(' (')[0])+
+ job(add[0],add[1],add[2])+expand('Career overview','<p>My work combines electrochemistry, transport and instrument design. Before Berkeley, I studied mechanical and chemical engineering at POSTECH and spent three years at the Agency for Defense Development.</p>'+visual('career','Education and appointments')))+
+ group('Education',[4,8,12].map(i=>cvRow((i===4?'Expected ':'')+a[i],a[i+1].replace('\n',' · '),educationDetail(i))).join(''))+
  group('Scholarships & awards',pair(block('UC Berkeley',list(lines(awards).slice(1))),block('POSTECH',list(lines(undergrad).slice(1)))))+
  group('Certificates',list(lines(certificates)))+
  group('Leadership & activities',pair(block('UC Berkeley',service),block('POSTECH',list(lines(clubs).filter(x=>!x.includes('| Summer'))))))+
- professionalService()+group('Summer study',list(lines(clubs).filter(x=>x.includes('| Summer'))))
+ professionalService()
 }
 function researchPage(a){
  const cite=(doi,label)=>link('https://doi.org/'+doi,label)
