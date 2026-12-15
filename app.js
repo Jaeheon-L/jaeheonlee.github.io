@@ -167,7 +167,7 @@ function journalPaper(item,parts){
  const topics=full?'<div class="paper-top"><time>'+year+'</time><div class="keywords">'+tags.split('|').map(t=>'<span>'+esc(t)+'</span>').join('')+'</div></div>':''
  const menu=full?'<details class="cite-menu"><summary>Cite</summary><div>'+downloads+'<button type="button" class="copy-ref" aria-live="polite">Copy citation</button></div></details>':''
  return '<article class="journal-entry" data-year="'+year+'">'+topics+'<strong>'+parts[2]+'</strong><div class="byline">'+authors+'</div><div class="source-line">'+journalLine(parts[3],year,url)+(full?'':' · '+year)+'</div>'+
- '<div class="paper-actions">'+link(url,'View publication ↗')+menu+(full?citationBadge(url):'')+'</div></article>'
+ '<div class="paper-actions">'+link(url,full?'View<span class="action-name"> publication</span> ↗':'View publication ↗')+menu+(full?citationBadge(url):'')+'</div></article>'
 }
 document.addEventListener('click',async e=>{
  for(const menu of document.querySelectorAll('.cite-menu[open]')){

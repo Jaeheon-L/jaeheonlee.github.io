@@ -263,7 +263,7 @@ main[data-view] .impact{background:var(--mist);grid-template-columns:1fr 1fr;gap
 main[data-view] .impact h2{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}
 main[data-view] .numbers{display:flex;justify-content:space-between;gap:10px}
 main[data-view] .impact .numbers>div{flex-direction:column-reverse;border:0;gap:0;font-size:14px}
-main[data-view] .numbers b{font-size:clamp(30px,3vw,42px);color:var(--accent)}
+main[data-view] .numbers b{font-size:clamp(22px,2vw,26px);color:var(--accent)}
 main[data-view] .impact .bars span{background:#77b3bd}
 main[data-view] .impact .bars div:last-child span{background:var(--accent)}
 main[data-view] .impact footer{margin:0;padding:10px 0 0;border-top:var(--line)}
@@ -378,4 +378,21 @@ main .pub-controls .sort-label{width:auto}
  #list .paper-actions{gap:5px 8px}
  #list .paper-actions a.cite-pill{font-size:13px}
  .paper-top{gap:10px}.paper-top .keywords{padding-left:10px}
+}
+
+/* Keep journal actions together on small screens. */
+#list .journal-entry{container-type:inline-size}
+#list .paper-actions{flex-wrap:nowrap;white-space:nowrap}
+#list .paper-actions a.cite-pill{flex:none;font-variant-numeric:tabular-nums}
+main[data-view] .impact .numbers>div{flex-wrap:nowrap;line-height:1.4;gap:4px}
+#list .paper-actions>a.external{display:inline-block}
+@container (max-width: 345px){
+ #list .paper-actions{gap:6px}
+ #list .paper-actions>a.external,#list .cite-menu summary{font-size:12px;padding:11px 7px;gap:7px}
+ #list .paper-actions a.cite-pill{font-size:12px}
+ #list a.cite-pill:after{content:none}
+}
+@container (max-width: 298px){
+ #list .action-name{display:none}
+ #list .cite-menu>div{left:-65px;right:auto}
 }
