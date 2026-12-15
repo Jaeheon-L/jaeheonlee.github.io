@@ -51,9 +51,38 @@ function conference({text,url}){
  const meta=(type?'<span>'+type+'</span>':'')+(url?link(url,'View Abstract'):'')
  return '<article'+(year?' data-year="'+year+'"':'')+'><strong>'+esc(title)+'</strong> '+esc(meeting||'')+(meta?'<div class="conference-meta">'+meta+'</div>':'')+'</article>'
 }
+// Publication year, journal impact factor, selected JCR category rank and size.
+// Only historical JIF values are shown. No substitution from another year.
+const journalMetrics={
+ '2025 Journal of the American Chemical Society':[16.6,19,250,'Chemistry, Multidisciplinary'],
+ '2024 Journal of Hazardous Materials':[11.3,19,376,'Environmental Sciences'],
+ '2023 Nature Communications':[14.7,8,134,'Multidisciplinary Sciences'],
+ '2023 Chemical Engineering Journal':[13.4,3,81,'Engineering, Environmental'],
+ '2023 Chemical Engineering Research and Design':[3.7,58,170,'Engineering, Chemical'],
+ '2022 ACS Applied Materials & Interfaces':[9.5,55,344,'Materials Science, Multidisciplinary'],
+ '2022 Advanced Energy Materials':[27.8,9,344,'Materials Science, Multidisciplinary'],
+ '2021 Molecules':[4.927,65,179,'Chemistry, Multidisciplinary'],
+ '2021 Materials Letters':[3.574,57,161,'Physics, Applied'],
+ '2021 Analytical Letters':[2.267,62,87,'Chemistry, Analytical']
+}
+function journalLine(reference,year,url){
+ if(!url||!journalIds.has(doi(url)))return '<i>'+reference+'</i>'
+ const comma=reference.indexOf(',')
+ const name=reference.slice(0,comma).replace(/^Nature Communication$/,'Nature Communications')
+ const rest=reference.slice(comma)
+ const metric=journalMetrics[year+' '+name.replaceAll('&amp;','&')]
+ if(!metric||main.dataset.view!=='accomplishment')return '<i>'+name+rest+'</i>'
+ const [jif,rank,size,field]=metric
+ const pct=((size-rank+0.5)*100/size).toFixed(1)
+ const id='metric-'+encodeURIComponent(doi(url))
+ return '<i>'+name+'</i> <button class="jcr-info" popovertarget="'+id+'" title="Show '+year+' category and rank">(IF '+jif+' · JCR '+pct+'%)</button><i>'+rest+'</i>'+
+ '<div class="jcr-detail" id="'+id+'" popover><button popovertarget="'+id+'" popovertargetaction="hide" aria-label="Close">×</button>'+
+ '<strong>'+name+'</strong>'+year+' Journal Impact Factor · '+jif+'<br>'+field+' · Rank '+rank+' of '+size+
+ '<br>JIF percentile · '+pct+'%<p>Based on the journal’s rank in this category for the publication year. A higher percentile indicates a higher rank.</p></div>'
+}
 function paper({text,url}){
  let parts=esc(text).match(/^(.+?\(\d{4}\)\.)\s*(.+?)\. (.+)$/s)
- return '<article>'+(parts?'<strong>'+parts[2]+'</strong>'+parts[1].replace(/\bJ\. Lee\b/g,'<b>J. Lee</b>')+'<br><i>'+parts[3]+'</i>':esc(text))+(url?' &nbsp; '+link(url,data.publications.Patents.some(p=>p.url===url)?'View patent':'View publication')+citationBadge(url):'')+'</article>'
+ return '<article>'+(parts?'<strong>'+parts[2]+'</strong>'+parts[1].replace(/\bJ\. Lee\b/g,'<b>J. Lee</b>')+'<br>'+journalLine(parts[3],parts[1].match(/\((\d{4})\)\.$/)[1],url):esc(text))+(url?' &nbsp; '+link(url,data.publications.Patents.some(p=>p.url===url)?'View patent':'View publication')+citationBadge(url):'')+'</article>'
 }
 function selectedJournals(){return data.publications.Journals.filter(({text})=>/^J\. Lee(?:[¹*]+)?\s*,/.test(text.trim())).slice(0,4)}
 function home(){
@@ -344,6 +373,13 @@ window.scrollTo(0,0)
 }
 const journalStyle=document.createElement('style')
 journalStyle.textContent=`
+#list button.jcr-info{padding:0;background:transparent;border:0;border-radius:0;color:var(--accent);font:inherit;font-weight:550;font-size:.9em;white-space:nowrap;cursor:pointer}
+#list button.jcr-info:is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:3px}
+#list .jcr-detail{margin:auto;box-sizing:border-box;width:min(420px,90vw);padding:24px;background:white;color:var(--body);border:1px solid var(--border);border-radius:14px;font-size:15px;line-height:1.7;box-shadow:0 12px 48px #12364520}
+#list .jcr-detail::backdrop{background:#12364533}
+#list .jcr-detail button{float:right;margin:-6px -6px 4px 8px;background:var(--mist);color:var(--accent);font-size:22px;padding:2px 10px;cursor:pointer;border:0}
+#list .jcr-detail p{font-size:13px;margin:14px 0 0}
+
 main article a.cite-pill{display:inline-block;white-space:nowrap;font:600 12px/1.65 Inter,sans-serif;color:#11616a;background:#e5f5f4;border-radius:20px;padding:2px 10px;margin:4px 0 0 10px;text-decoration:none;vertical-align:baseline}
 main article a.cite-pill:hover,main article a.cite-pill:focus-visible{background:#146a73;color:white}
 .pub-controls{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px 20px;border-bottom:var(--line);margin-bottom:4px}
