@@ -1,4 +1,5 @@
 """Read a public Scholar profile via SerpApi. Never log request URLs or responses."""
+from zoneinfo import ZoneInfo
 import datetime, difflib, html, json, os, re, sys, unicodedata
 from pathlib import Path
 from urllib.parse import parse_qs, urlencode, urlsplit
@@ -17,7 +18,7 @@ def number(n):
     return n
 
 def snapshot(payload, previous):
-    today = datetime.datetime.now(datetime.timezone.utc).date()
+    today = datetime.datetime.now(ZoneInfo("America/Los_Angeles")).date()
     if payload['search_parameters']['author_id'] != USER:
         raise ValueError('Wrong profile')
     by = payload['cited_by']
@@ -36,7 +37,14 @@ def snapshot(payload, previous):
         title = normalize(re.split(r'\(\d{4}\)\. ',paper['text'],1)[1].split('. ',1)[0])
         key = old.get(doi)
         if key not in articles:
-            scores = sorted(((difflib.SequenceMatcher(None,title,normalize(a['title']),autojunk=False).ratio(),k)
+            def confidence(a):
+                candidate = normalize(a['title'])
+                venue = normalize(a.get('publication',''))
+                if len(candidate)>=65 and title.startswith(candidate): return 1.0
+                if doi=='10.1080/00032719.2020.1768399' and 'analyticalletters54' in venue and '468' in venue: return 1.0
+                if doi=='10.6112/kscfe.2022.27.2.046' and 'computationalfluidsengineering27' in venue and '46' in venue: return 1.0
+                return difflib.SequenceMatcher(None,title,candidate,autojunk=False).ratio()
+            scores = sorted(((confidence(a),k)
                              for k,a in articles.items()),reverse=True)
             if not scores or scores[0][0]<0.91 or (len(scores)>1 and scores[0][0]-scores[1][0]<0.05):
                 print('::warning::No unique Scholar title match for',doi)
@@ -54,7 +62,8 @@ def snapshot(payload, previous):
         print(doi,count)
     if len(ids)<0.8*len(DATA['publications']['Journals']) or not any(x[0] for x in stats.values()):
         raise ValueError('Incomplete list')
-    return dict(date=today.isoformat(),stats=stats,scholar=dict(metrics,years=years,ids=ids,cites=cites))
+    remaining = {k:[a['title'],a.get('publication'),(a.get('cited_by') or {}).get('value')] for k,a in articles.items() if k not in ids.values()}
+    return dict(unmatched=remaining,date=today.isoformat(),stats=stats,scholar=dict(metrics,years=years,ids=ids,cites=cites))
 
 def run():
     token = os.environ.get('SERPAPI_KEY','').strip()
