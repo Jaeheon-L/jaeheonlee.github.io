@@ -112,18 +112,20 @@ function feedback(){
  return group('Student feedback','<div class="feedback"><p class="tag">UC Berkeley · Excerpts from student evaluations</p>'+grid(quotes.slice(0,4))+expand('Four more comments',grid(quotes.slice(4)))+link('/media/teaching.webp','Read the original evaluations ↗')+'</div>')
 }
 const projectInfo={
- battery:['metal-oxygen-batteries','Published','Li–O₂|Humidity|HiDEMS'],
+ battery:['metal-oxygen-batteries',null,'Li–O₂|Humidity|HiDEMS'],
  zinc:['confined-electrolytes','Ongoing','Zn²⁺ transport|MOFs|Nanoconfinement'],
- overview:['operando-diagnostics','Ongoing','Gas analysis|Instrumentation|Electrochemistry'],
- materials:['membranes','Published','Materials|Membranes'],
- flow:['gas-transport','Published','Gas transport|Modeling'],
- ar:['augmented-reality','Completed','Computer vision|Python'],
- janggi:['smart-janggi','Completed','Robotics|Mechatronics'],
- piano:['cocktail-piano','Completed','Machine learning|Music'],
- seebeck:['thermoelectrics','Completed','LabVIEW|Instrumentation']
+ overview:['operando-diagnostics'],
+ materials:['membranes',null,'Materials|Membranes'],
+ flow:['gas-transport',null,'Gas transport|Modeling'],
+ ar:['augmented-reality',null,'Computer vision|Python'],
+ janggi:['smart-janggi',null,'Robotics|Mechatronics'],
+ piano:['cocktail-piano',null,'Machine learning|Music'],
+ seebeck:['thermoelectrics',null,'LabVIEW|Instrumentation']
 }
 function projectLabels(state,tags){
- return '<div class="project-tags"><span class="state '+state.toLowerCase()+'">'+state+'</span>'+tags.split('|').map(t=>'<span>'+esc(t)+'</span>').join('')+'</div>'
+ if(!tags)return ''
+ const badge=state==='Ongoing'?'<span class="state ongoing">Ongoing</span>':'' 
+ return '<div class="project-tags">'+badge+tags.split('|').map(t=>'<span>'+esc(t)+'</span>').join('')+'</div>'
 }
 function anchors(){
  const hash=location.hash.slice(1)
@@ -384,9 +386,7 @@ const expand=(title,body)=>'<details><summary>'+title+'</summary>'+body+'</detai
 const jump=labels=>'<div class="jump">'+labels.map((x,i)=>'<button class="'+(i?'':'chosen')+'">'+x+'</button>').join('')+'</div>'
 function organizeResearch(){
  const [overview,...groups]=main.querySelectorAll('.folio')
- overview.remove()
- main.querySelector('.page').insertAdjacentHTML('afterend',jump(['All projects','UC Berkeley & Berkeley Lab','ADD','POSTECH']))
- groups[0].after(overview)
+ overview.insertAdjacentHTML('afterend',jump(['All projects','UC Berkeley & Berkeley Lab','ADD','POSTECH']))
  for(const g of groups){
   const label=g.querySelector('h2')
   label.hidden=true
@@ -398,7 +398,6 @@ function organizeResearch(){
  buttons.forEach((b,i)=>b.onclick=()=>{
   buttons.forEach(x=>x.classList.toggle('chosen',x===b))
   groups.forEach((g,j)=>g.hidden=i!==0&&j!==i-1)
-  overview.hidden=i!==0&&i!==1
  })
 }
 function earlierCourse(course,role,institution){
