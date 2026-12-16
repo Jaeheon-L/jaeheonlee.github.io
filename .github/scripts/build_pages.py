@@ -96,7 +96,7 @@ with sync_playwright() as pw:
 <noscript><style>header .bar,header nav{{display:flex;flex-wrap:wrap}}header #site-nav{{position:static;visibility:visible;opacity:1;transform:none;width:100%;max-height:none;box-shadow:none;pointer-events:auto}}header #menu,.copy-ref,.jump,.pub-controls,.page input,.read{{display:none!important}}body>header{{position:static}}</style></noscript></head>"""
   header=f'<body data-page="{key}"><header><div class="wrap bar"><a href="/" class="logo">Jaeheon Lee<span>.</span></a><button id="menu" aria-expanded="false" aria-controls="site-nav">Menu<span aria-hidden="true"></span></button><nav id="site-nav" aria-label="Main">'
   middle='</nav></div></header>'
-  end=f'<footer><noscript>jaeheon_lee[at]berkeley.edu · © Jaeheon Lee · All rights reserved</noscript></footer><script src="{asset("content.js")}"></script><script src="{asset("app.js")}"></script></body></html>'
+  end=f'<footer><noscript>jaeheon_lee[at]berkeley.edu · © Jaeheon Lee · All rights reserved</noscript></footer><script src="{asset("content.js")}"></script><script src="{asset("app.js")}"></script><script defer src="{asset("tracking.js")}"></script></body></html>'
   url=root+'/'+(slug+'/' if slug else '')
   template=head+header+middle+'<main class="wrap"></main>'+end
   tab.route(url,lambda route:route.fulfill(body=template,content_type='text/html'),times=1)
