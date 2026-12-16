@@ -77,8 +77,11 @@ function conference({text,url}){
  return '<article'+(year?' data-year="'+year+'"':'')+'><strong>'+esc(title)+'</strong> '+esc(meeting||'')+(meta?'<div class="conference-meta">'+meta+'</div>':'')+'</article>'
 }
 // Publication year, journal impact factor, selected JCR category rank and size.
-// Only historical JIF values are shown. No substitution from another year.
+// Prefer the publication year, then the most recent verified year for this journal.
 const journalMetrics={
+ '2025 Nature Energy':[70.1,1,191,'Energy & Fuels'],
+ '2025 Energy & Environmental Science':[30.5,4,191,'Energy & Fuels'],
+ '2025 Advanced Energy Materials':[25.5,5,191,'Energy & Fuels'],
  '2025 Journal of the American Chemical Society':[16.6,19,250,'Chemistry, Multidisciplinary'],
  '2024 Journal of Hazardous Materials':[11.3,19,376,'Environmental Sciences'],
  '2023 Nature Communications':[14.7,8,134,'Multidisciplinary Sciences'],
@@ -95,15 +98,19 @@ function journalLine(reference,year,url){
  const comma=reference.indexOf(',')
  const name=reference.slice(0,comma).replace(/^Nature Communication$/,'Nature Communications')
  const rest=reference.slice(comma)
- const metric=journalMetrics[year+' '+name.replaceAll('&amp;','&')]
+ const journal=name.replaceAll('&amp;','&')
+ const latest=Object.keys(journalMetrics).filter(k=>k.slice(5)===journal).sort().pop()
+ const metricYear=journalMetrics[year+' '+journal]?year:latest?.slice(0,4)
+ const metric=journalMetrics[metricYear+' '+journal]
+ const fallback=metricYear!==year
  if(!metric||main.dataset.view!=='accomplishment')return '<i>'+name+rest+'</i>'
  const [jif,rank,size,field]=metric
  const pct=((size-rank+0.5)*100/size).toFixed(1)
  const id='metric-'+encodeURIComponent(doi(url))
- return '<i>'+name+'</i> <button class="jcr-info" popovertarget="'+id+'" title="Show '+year+' category and rank">(IF '+jif+' · Top '+(100-Number(pct)).toFixed(1)+'%)</button><i>'+rest+'</i>'+
+ return '<i>'+name+'</i> <button class="jcr-info" popovertarget="'+id+'" title="Show '+metricYear+' category and rank">(IF '+jif+' · Top '+(100-Number(pct)).toFixed(1)+'%'+(fallback?' · JCR '+metricYear:'')+')</button><i>'+rest+'</i>'+
  '<div class="jcr-detail" id="'+id+'" popover><button popovertarget="'+id+'" popovertargetaction="hide" aria-label="Close">×</button>'+
- '<strong>'+name+'</strong>'+year+' Journal Impact Factor · '+jif+'<br>'+field+' · Rank '+rank+' of '+size+
- '<br>JIF percentile · '+pct+'%<p>Based on the journal’s rank in this category for the publication year. A higher percentile indicates a higher rank.</p></div>'
+ '<strong>'+name+'</strong>'+metricYear+' Journal Impact Factor · '+jif+'<br>'+field+' · Rank '+rank+' of '+size+
+ '<br>JIF percentile · '+pct+'%<p>'+(fallback?'Latest verified metrics for this journal. Publication year '+year+'. ':'')+'Percentile based on the '+metricYear+' category rank.</p></div>'
 }
 function highlights(){
  const items=[
