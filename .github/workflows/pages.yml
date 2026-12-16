@@ -49,7 +49,7 @@ jobs:
           fi
       - name: Configure optional analytics
         env:
-          TRACKING_ID: ${{ vars.GA4_MEASUREMENT_ID }}
+          TRACKING_ID: ${{ vars.GA4_MEASUREMENT_ID || 'G-38Y4Q42GSM' }}
         run: |
           if [[ "$TRACKING_ID" =~ ^G-[A-Z0-9]{6,20}$ ]]; then
             sed -i "s/GA4_MEASUREMENT_ID/$TRACKING_ID/" tracking.js

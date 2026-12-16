@@ -3,7 +3,7 @@ import {readFileSync} from 'node:fs'
 const origin='https://admin.jaeheon-lee.com'
 const callback=origin+'/api/panel'
 const endpoint='https://analyticsdata.googleapis.com/v1beta/properties/'
-const {GOOGLE_CLIENT_ID:client_id,GOOGLE_CLIENT_SECRET:client_secret,GA4_PROPERTY_ID:property}=process.env
+const {GOOGLE_CLIENT_ID:client_id,GOOGLE_CLIENT_SECRET:client_secret,GA4_PROPERTY_ID:property='355199218'}=process.env
 const isOwner=email=>typeof email==='string' && createHash('sha256').update(email.trim().toLowerCase()).digest('hex')==='970c7266cc934cbaa8061a571f9499f5bda70d2ea62e20b88e63f98b0ed3abc5'
 const key=createHash('sha256').update('dashboard-v1:'+client_secret).digest()
 function seal(value){
