@@ -420,8 +420,3 @@ header .bar{position:relative;white-space:nowrap}
 }
 @media(max-width:520px){header nav{width:100%}}
 @media(prefers-reduced-motion:reduce){header nav,#menu span{transition:none}}
-.analytics-choice{position:fixed;inset:auto 16px 16px auto;z-index:110;margin:0;max-height:85dvh;width:min(410px,calc(100vw - 32px));border:1px solid #cfdfe4;border-radius:14px;padding:20px;color:#193644;box-shadow:0 8px 34px #153b5124;font:14px/1.5 Inter,sans-serif}
-.analytics-choice p{font-size:14px;margin:10px 0 16px}
-.analytics-choice a,footer .analytics-settings{color:var(--accent);text-decoration:underline}
-.analytics-choice button{font:600 13px Inter,sans-serif;padding:12px;color:var(--accent)}
-footer .analytics-settings{border:0;padding:6px;font-size:12px}

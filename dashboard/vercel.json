@@ -1,1 +1,0 @@
-{"outputDirectory":"public","rewrites":[{"source":"/","destination":"/api/panel"}],"functions":{"api/panel.js":{"includeFiles":"lib/**"}}}

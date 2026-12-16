@@ -47,13 +47,6 @@ jobs:
             git commit -m "Refresh verified Scholar statistics and citation backup"
             git push origin HEAD:main
           fi
-      - name: Configure optional analytics
-        env:
-          TRACKING_ID: ${{ vars.GA4_MEASUREMENT_ID || 'G-38Y4Q42GSM' }}
-        run: |
-          if [[ "$TRACKING_ID" =~ ^G-[A-Z0-9]{6,20}$ ]]; then
-            sed -i "s/GA4_MEASUREMENT_ID/$TRACKING_ID/" tracking.js
-          fi
       - name: Refresh static pages and search metadata
         continue-on-error: true
         run: |
@@ -65,7 +58,7 @@ jobs:
           mkdir _site
           git ls-files -z | while IFS= read -r -d '' f; do
             case "$f" in
-              dashboard/*|.github/*|.git*|update_citations.py|README.md) continue ;;
+              .github/*|.git*|update_citations.py|README.md) continue ;;
             esac
             cp --parents -- "$f" _site/
           done
