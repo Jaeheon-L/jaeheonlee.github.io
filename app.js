@@ -524,8 +524,12 @@ function activitiesPage(a){
  const panel=(label,title,description,gallery,details)=>'<section class="activity-panel"><small>'+label+'</small><h2>'+title+'</h2><p>'+description+'</p>'+gallery+details+'</section>'
  return panel('Engineering &amp; art','ARSIO','Chief Engineer for installations and performances that combine art and technology.',art,expand('View projects and exhibitions',link('https://www.youtube.com/watch?v=v7P4J5dMQQM','Watch Cocktail Piano ↗')+list(lines(a[3]))))+
  '<div class="tiles activity-grid">'+cards.map(([i,label,title,desc,j])=>'<div class="tile">'+symbolFor(i)+'<div><small>'+label+'</small><h3>'+title+'</h3>'+(j===5?'<img class="activity-photo" loading="lazy" width="1536" height="1536" src="/images/outreach/mentoring-talk.webp" alt="Jaeheon Lee giving a mentoring talk in a lecture hall">':'<img class="activity-photo" loading="lazy" width="1904" height="989" src="/images/ceramics/collection.webp" alt="Ceramic bowls, flower vases, cups and a white teapot with a curved handle">')+'<p>'+desc+'</p>'+(j?expand('View details',list(lines(a[j].replace('Outreach03','Outreach\n03')))):link('https://ceramics.jaeheon-lee.com',a[8]+' · Portfolio ↗'))+'</div></div>').join('')+'</div>'+
- panel('Music · Violin','POSTECH Orchestra','Concertmaster for all three performances. Also served as president of the POSTECH Orchestra.',poster,expand('View orchestra activities',list(lines(a[7]))))+
- expand('Military service · Republic of Korea Army · First Lieutenant · 2019–2022',list(lines(a[1])).replace('Research Officers for National Defense',link('https://www.rond.or.kr/','Research Officers for National Defense')))
+ '<section class="activity-panel service"><div><small>Republic of Korea Army · Apr 2019 – May 2022</small><h2>Military Service</h2><strong>First Lieutenant</strong><p>'+link('https://www.rond.or.kr/','Research Officers for National Defense (ROND)')+'</p>'+expand('Cohort details','<p>'+esc(lines(a[1])[3])+'</p>')+'</div><dl>'+
+ '<dt>Jun 2019</dt><dd>Commissioned as Second Lieutenant</dd>'+
+ '<dt>Jun 2019 – May 2022</dt><dd>Researcher, Chem-Bio Technology Center<br>Agency for Defense Development</dd>'+
+ '<dt>Jun 2021 – May 2022</dt><dd>ROND representative</dd>'+
+ '<dt>May 2022</dt><dd>Discharged as First Lieutenant</dd></dl></section>'+
+ panel('Music · Violin','POSTECH Orchestra','Concertmaster for all three performances. Also served as president of the POSTECH Orchestra.',poster,expand('View orchestra activities',list(lines(a[7]))))
 }
 const pageURL=id=>({home:'/',accomplishment:'/publications/',otheractivities:'/beyond-research/','other-activities':'/beyond-research/'})[id]||'/'+id+'/'
 function legacyLink(){
@@ -575,6 +579,14 @@ main article a.cite-pill{display:inline-block;white-space:nowrap;font:600 12px/1
 main article a.cite-pill:hover,main article a.cite-pill:focus-visible{background:#146a73;color:white}
 .pub-controls{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px 20px;border-bottom:var(--line);margin-bottom:4px}
 .activity-grid{align-items:stretch}
+.activity-panel.service{display:grid;grid-template-columns:4fr 5fr;gap:30px;align-items:center}
+.service strong{font-size:20px;color:var(--accent)}
+.service p{margin:6px 0 14px}
+.service dl{display:grid;grid-template-columns:max-content 1fr;gap:15px 22px;margin:0;border-left:2px solid #98c6c7;padding-left:26px;font-size:15px;line-height:1.45}
+.service dt{font-weight:600;color:var(--accent);font-size:14px}
+.service dd{margin:0}
+@media(max-width:960px){.activity-panel.service{grid-template-columns:1fr;gap:20px}}
+@media(max-width:600px){.service dl{grid-template-columns:1fr;gap:3px;padding-left:16px}.service dd:not(:last-child){margin-bottom:10px}}
 .activity-grid .tile>div{min-width:0}
 main .activity-panel{background:#f1f7f8;border:1px solid #dce9eb;border-radius:16px;padding:clamp(18px,3vw,34px);margin:0 0 24px}
 main .activity-panel h2{margin:5px 0 8px}
