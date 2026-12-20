@@ -512,13 +512,17 @@ function activitiesPage(a){
  [1,'Community','Mentoring & outreach','Career conversations in Korea and at Berkeley with students from elementary school through university.',5],
  [6,'Studio practice','Ceramics','A personal collection of ceramic work.',0],
  [4,'Engineering & art','ARSIO','Chief Engineer for installations and performances that combine art and technology.',3],
- [5,'Music','Violin','POSTECH Orchestra · President, concertmaster and violinist.',7]]
+ [5,'Music','Violin','Concertmaster for all three performances. Also served as president of the POSTECH Orchestra.',7]]
  const works=[
  ['cocktail-piano','Cocktail Piano','2019','POSTECH, Pohang','An upright piano with a row of illuminated bottles and automated dispensers above the keys',506],
  ['dynamic-consensus','Dynamic Consensus','2022','Asia Culture Center, Gwangju','A circular table of multicolored lights in front of a projection of glowing forms',676],
  ['geomungo','ㄱㅓㅁㅜㄴㄱㅗ','2022','Sejong Center, Seoul','A spotlit geomungo between two transparent panels marked with colorful lines',675]]
  const art='<div class="artworks">'+works.map(([id,title,year,place,alt,width])=>'<a href="/images/arsio/'+id+'.webp" target="_blank" rel="noopener" title="'+title+' · '+place+'"><img width="'+width+'" height="675" src="/images/arsio/'+id+'.webp" alt="'+alt+'"><span>'+title+'<br>'+year+'</span></a>').join('')+'</div>'
- const poster='<a class="concert" href="/images/orchestra/poster2.jpg" target="_blank" rel="noopener"><img width="1280" height="903" loading="lazy" src="/images/orchestra/poster2.jpg" alt="POSTECH Orchestra concert posters"><span>10th and 11th annual concerts · 2017–2018</span></a>'
+ const concerts=[
+ [2,'right','11th Annual Concert','Sep 7, 2018'],
+ [3,'left','University of Stuttgart & POSTECH','Sep 20, 2018'],
+ [3,'right','12th Annual Concert','Feb 22, 2019']]
+ const poster='<div class="concerts">'+concerts.map(([n,side,title,date])=>'<a href="/images/orchestra/poster'+n+'.jpg" target="_blank" rel="noopener" title="Open original poster sheet"><img loading="lazy" class="poster-'+side+'" src="/images/orchestra/poster'+n+'.jpg" alt="'+esc(title)+' poster"><span>'+esc(title)+'</span><time>'+date+'</time></a>').join('')+'</div>'
  return '<div class="tiles activity-grid">'+cards.map(([i,label,title,desc,j])=>'<div class="tile">'+symbolFor(i)+'<div><small>'+label+'</small><h3>'+title+'</h3>'+(j===3?art:j===7?poster:j===5?'<a class="activity-photo" href="/images/outreach/mentoring-talk.webp" target="_blank" rel="noopener" aria-label="Open full mentoring photo in a new tab"><img loading="lazy" width="1536" height="1536" src="/images/outreach/mentoring-talk.webp" alt="Jaeheon Lee giving a mentoring talk in a lecture hall"></a>':j===0?'<a class="activity-photo" href="/images/ceramics/collection.webp" target="_blank" rel="noopener" aria-label="Open full ceramics collection in a new tab"><img loading="lazy" width="1904" height="989" src="/images/ceramics/collection.webp" alt="Ceramic bowls, flower vases, cups and a white teapot with a curved handle"></a>':'')+'<p>'+desc+'</p>'+(j===3?expand('View details',link('https://www.youtube.com/watch?v=v7P4J5dMQQM','Watch Cocktail Piano ↗')+list(lines(a[3]))):j?expand('View details',list(lines(a[j].replace('Outreach03','Outreach\n03')))):link('https://ceramics.jaeheon-lee.com',a[8]+' · Portfolio ↗'))+'</div></div>').join('')+'</div>'+expand('Military service · Republic of Korea Army · First Lieutenant · 2019–2022',list(lines(a[1])).replace('Research Officers for National Defense',link('https://www.rond.or.kr/','Research Officers for National Defense')))
 }
 const pageURL=id=>({home:'/',accomplishment:'/publications/',otheractivities:'/beyond-research/','other-activities':'/beyond-research/'})[id]||'/'+id+'/'
@@ -570,12 +574,14 @@ main article a.cite-pill:hover,main article a.cite-pill:focus-visible{background
 .pub-controls{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px 20px;border-bottom:var(--line);margin-bottom:4px}
 .activity-grid{align-items:stretch}
 .activity-grid .tile>div{min-width:0}
-main[data-view=otheractivities] .tile a.concert{display:block;margin:14px 0 16px}
+.concerts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-bottom:16px}
+.concerts img{display:block;width:100%;height:auto;aspect-ratio:0.705;object-fit:cover;border-radius:5px}
+.poster-left{object-position:left}.poster-right{object-position:right}
+.concerts time{display:block;font-size:12px;font-weight:400;color:var(--body);margin-top:5px}
 .artworks{display:grid;grid-template-columns:506fr 676fr 675fr;gap:6px;margin:14px 0 16px}
 main[data-view=otheractivities] .tile .artworks a{margin:0;min-width:0}
-.artworks img,.concert img{display:block;width:100%;height:auto;border-radius:7px}
-.concert img{aspect-ratio:2.06;object-fit:contain;background:#f5f6f8}
-.artworks span,.concert span{display:block;font-size:13px;line-height:1.35;margin-top:6px;overflow-wrap:anywhere}
+.artworks img{display:block;width:100%;height:auto;border-radius:7px}
+.artworks span,.concerts span{display:block;font-size:13px;line-height:1.35;margin-top:6px;overflow-wrap:anywhere}
 @media(max-width:550px){main[data-view=otheractivities] .activity-grid .tile{grid-template-columns:1fr}.activity-grid .tile>svg{display:none}}
 main[data-view=otheractivities] .tile a.activity-photo{display:block;margin:14px 0 16px}
 .activity-photo img{display:block;width:100%;height:auto;aspect-ratio:1904/989;object-fit:cover;object-position:50% 44%;border-radius:10px}
