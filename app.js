@@ -523,7 +523,7 @@ function activitiesPage(a){
  const poster='<div class="concerts">'+concerts.map(([n,side,title,date])=>'<figure><span class="poster-frame poster-'+side+'"><img loading="lazy" src="/images/orchestra/poster'+n+'.jpg" alt="'+esc(title)+' poster"></span><figcaption>'+esc(title)+'<span>'+date+'</span></figcaption></figure>').join('')+'</div>'
  const panel=(label,title,description,gallery,details)=>'<section class="activity-panel"><small>'+label+'</small><h2>'+title+'</h2><p>'+description+'</p>'+gallery+details+'</section>'
  return panel('Engineering &amp; art','ARSIO','Chief Engineer for installations and performances that combine art and technology.',art,expand('View projects and exhibitions',link('https://www.youtube.com/watch?v=v7P4J5dMQQM','Watch Cocktail Piano ↗')+list(lines(a[3]))))+
- '<div class="tiles activity-grid">'+cards.map(([i,label,title,desc,j])=>'<div class="tile">'+symbolFor(i)+'<div><small>'+label+'</small><h3>'+title+'</h3>'+(j===5?'<img class="activity-photo" loading="lazy" width="1536" height="1536" src="/images/outreach/mentoring-talk.webp" alt="Jaeheon Lee giving a mentoring talk in a lecture hall">':'<img class="activity-photo" loading="lazy" width="1904" height="989" src="/images/ceramics/collection.webp" alt="Ceramic bowls, flower vases, cups and a white teapot with a curved handle">')+'<p>'+desc+'</p>'+(j?expand('View details',list(lines(a[j].replace('Outreach03','Outreach\n03')))):link('https://ceramics.jaeheon-lee.com',a[8]+' · Portfolio ↗'))+'</div></div>').join('')+'</div>'+
+ '<div class="tiles activity-grid">'+cards.map(([,label,title,desc,j])=>'<section class="activity-panel"><small>'+label+'</small><h2>'+title+'</h2>'+(j===5?'<img class="activity-photo" loading="lazy" width="1536" height="1536" src="/images/outreach/mentoring-talk.webp" alt="Jaeheon Lee giving a mentoring talk in a lecture hall">':'<img class="activity-photo" loading="lazy" width="1904" height="989" src="/images/ceramics/collection.webp" alt="Ceramic bowls, flower vases, cups and a white teapot with a curved handle">')+'<p>'+desc+'</p>'+(j?expand('View details',list(lines(a[j].replace('Outreach03','Outreach\n03')))):link('https://ceramics.jaeheon-lee.com',a[8]+' · Portfolio ↗'))+'</section>').join('')+'</div>'+
  '<section class="activity-panel service"><div><small>Republic of Korea Army · Apr 2019 – May 2022</small><h2>Military Service</h2><strong>First Lieutenant</strong><p>'+link('https://www.rond.or.kr/','Research Officers for National Defense (ROND)')+'</p>'+expand('Cohort details','<p>'+esc(lines(a[1])[3])+'</p>')+'</div><dl>'+
  '<dt>Jun 2019</dt><dd>Commissioned as Second Lieutenant</dd>'+
  '<dt>Jun 2019 – May 2022</dt><dd>Researcher, Chem-Bio Technology Center<br>Agency for Defense Development</dd>'+
@@ -578,7 +578,9 @@ journalStyle.textContent=`
 main article a.cite-pill{display:inline-block;white-space:nowrap;font:600 12px/1.65 Inter,sans-serif;color:#11616a;background:#e5f5f4;border-radius:20px;padding:2px 10px;margin:4px 0 0 10px;text-decoration:none;vertical-align:baseline}
 main article a.cite-pill:hover,main article a.cite-pill:focus-visible{background:#146a73;color:white}
 .pub-controls{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px 20px;border-bottom:var(--line);margin-bottom:4px}
-.activity-grid{align-items:stretch}
+.tiles.activity-grid{align-items:stretch;gap:24px;margin:0 0 24px}
+main .activity-grid .activity-panel{margin:0;min-width:0}
+main .activity-grid .activity-photo{aspect-ratio:1904/989;object-fit:cover;object-position:50% 44%;margin:18px 0 16px}
 .activity-panel.service{display:grid;grid-template-columns:4fr 5fr;gap:30px;align-items:center}
 .service strong{font-size:20px;color:var(--accent)}
 .service p{margin:6px 0 14px}
@@ -587,7 +589,7 @@ main article a.cite-pill:hover,main article a.cite-pill:focus-visible{background
 .service dd{margin:0}
 @media(max-width:960px){.activity-panel.service{grid-template-columns:1fr;gap:20px}}
 @media(max-width:600px){.service dl{grid-template-columns:1fr;gap:3px;padding-left:16px}.service dd:not(:last-child){margin-bottom:10px}}
-.activity-grid .tile>div{min-width:0}
+
 main .activity-panel{background:#f1f7f8;border:1px solid #dce9eb;border-radius:16px;padding:clamp(18px,3vw,34px);margin:0 0 24px}
 main .activity-panel h2{margin:5px 0 8px}
 .activity-panel figure{margin:0;min-width:0}
@@ -601,9 +603,9 @@ main .activity-panel h2{margin:5px 0 8px}
 .concerts .poster-frame{display:block;aspect-ratio:640/903;overflow:hidden;border-radius:10px;background:white}
 .concerts .poster-frame img{display:block;width:200%;max-width:none;height:100%;object-fit:contain;border-radius:0}
 .concerts .poster-right img{transform:translateX(-50%)}
-.activity-photo{display:block;margin:14px 0 16px;width:100%;height:auto;aspect-ratio:1904/989;object-fit:cover;object-position:50% 44%;border-radius:10px}
+
 @media(max-width:700px){.concerts,.artworks{grid-template-columns:1fr;gap:24px}.activity-panel figure{width:100%;max-width:410px;margin:auto}}
-@media(max-width:550px){main[data-view=otheractivities] .activity-grid .tile{grid-template-columns:1fr}.activity-grid .tile>svg{display:none}}
+
 main[data-view] .pub-controls .tabs{border:0}
 .sort-label{display:flex;align-items:center;gap:9px;font-size:13px;color:var(--body);padding:6px 0}
 .sort-label select{cursor:pointer;border:var(--line);color:var(--accent);font:inherit;font-weight:600;padding:7px 10px;background:white;border-radius:7px}
