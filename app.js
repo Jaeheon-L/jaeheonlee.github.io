@@ -520,7 +520,7 @@ function activitiesPage(a){
  [2,'right','11th Annual Concert','Sep 7, 2018'],
  [3,'left','University of Stuttgart & POSTECH','Sep 20, 2018'],
  [3,'right','12th Annual Concert','Feb 22, 2019']]
- const poster='<div class="concerts">'+concerts.map(([n,side,title,date])=>'<figure><img loading="lazy" class="poster-'+side+'" src="/images/orchestra/poster'+n+'.jpg" alt="'+esc(title)+' poster"><figcaption>'+esc(title)+'<span>'+date+'</span></figcaption></figure>').join('')+'</div>'
+ const poster='<div class="concerts">'+concerts.map(([n,side,title,date])=>'<figure><span class="poster-frame poster-'+side+'"><img loading="lazy" src="/images/orchestra/poster'+n+'.jpg" alt="'+esc(title)+' poster"></span><figcaption>'+esc(title)+'<span>'+date+'</span></figcaption></figure>').join('')+'</div>'
  const panel=(label,title,description,gallery,details)=>'<section class="activity-panel"><small>'+label+'</small><h2>'+title+'</h2><p>'+description+'</p>'+gallery+details+'</section>'
  return panel('Engineering &amp; art','ARSIO','Chief Engineer for installations and performances that combine art and technology.',art,expand('View projects and exhibitions',link('https://www.youtube.com/watch?v=v7P4J5dMQQM','Watch Cocktail Piano ↗')+list(lines(a[3]))))+
  '<div class="tiles activity-grid">'+cards.map(([i,label,title,desc,j])=>'<div class="tile">'+symbolFor(i)+'<div><small>'+label+'</small><h3>'+title+'</h3>'+(j===5?'<img class="activity-photo" loading="lazy" width="1536" height="1536" src="/images/outreach/mentoring-talk.webp" alt="Jaeheon Lee giving a mentoring talk in a lecture hall">':'<img class="activity-photo" loading="lazy" width="1904" height="989" src="/images/ceramics/collection.webp" alt="Ceramic bowls, flower vases, cups and a white teapot with a curved handle">')+'<p>'+desc+'</p>'+(j?expand('View details',list(lines(a[j].replace('Outreach03','Outreach\n03')))):link('https://ceramics.jaeheon-lee.com',a[8]+' · Portfolio ↗'))+'</div></div>').join('')+'</div>'+
@@ -586,8 +586,9 @@ main .activity-panel h2{margin:5px 0 8px}
 .artworks{grid-template-columns:506fr 676fr 675fr}
 .concerts{grid-template-columns:repeat(3,minmax(0,1fr))}
 .activity-panel img{display:block;width:100%;height:auto;border-radius:10px}
-.concerts img{aspect-ratio:0.705;object-fit:cover}
-.concerts .poster-left{object-position:left;aspect-ratio:640/897}.poster-right{object-position:right}
+.concerts .poster-frame{display:block;aspect-ratio:640/903;overflow:hidden;border-radius:10px;background:white}
+.concerts .poster-frame img{display:block;width:200%;max-width:none;height:100%;object-fit:contain;border-radius:0}
+.concerts .poster-right img{transform:translateX(-50%)}
 .activity-photo{display:block;margin:14px 0 16px;width:100%;height:auto;aspect-ratio:1904/989;object-fit:cover;object-position:50% 44%;border-radius:10px}
 @media(max-width:700px){.concerts,.artworks{grid-template-columns:1fr;gap:24px}.activity-panel figure{width:100%;max-width:410px;margin:auto}}
 @media(max-width:550px){main[data-view=otheractivities] .activity-grid .tile{grid-template-columns:1fr}.activity-grid .tile>svg{display:none}}
