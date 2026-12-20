@@ -509,16 +509,16 @@ function skillCards(a){
 }
 function activitiesPage(a){
  const cards=[
- [4,'Engineering & art','ARSIO','Chief Engineer for installations and performances that combine art and technology.',3],
  [1,'Community','Mentoring & outreach','Career conversations with students in Korea and at Berkeley, from high school to university.',5],
- [5,'Music','Violin','POSTECH Orchestra · President, concertmaster and violinist.',7],
- [6,'Studio practice','Ceramics','A personal collection of ceramic work.',0]]
+ [6,'Studio practice','Ceramics','A personal collection of ceramic work.',0],
+ [4,'Engineering & art','ARSIO','Chief Engineer for installations and performances that combine art and technology.',3],
+ [5,'Music','Violin','POSTECH Orchestra · President, concertmaster and violinist.',7]]
  const works=[
  ['cocktail-piano','Cocktail Piano','2019','POSTECH, Pohang','An upright piano with a row of illuminated bottles and automated dispensers above the keys',506],
  ['dynamic-consensus','Dynamic Consensus','2022','Asia Culture Center, Gwangju','A circular table of multicolored lights in front of a projection of glowing forms',676],
  ['geomungo','ㄱㅓㅁㅜㄴㄱㅗ','2022','Sejong Center, Seoul','A spotlit geomungo between two transparent panels marked with colorful lines',675]]
  return '<section class="arsio"><h2>ARSIO</h2><div class="artworks">'+works.map(([id,title,year,place,alt,width],i)=>
- '<figure><a href="/images/arsio/'+id+'.webp" target="_blank" rel="noopener" aria-label="Open full photo of '+title+' in a new tab"><img width="'+width+'" height="675" src="/images/arsio/'+id+'.webp" alt="'+alt+'"></a><figcaption><h3>'+title+'</h3><small>'+year+' · '+place+'</small>'+(i===0?'<p>A piano performance guides an automated cocktail mixer.</p>'+link('https://www.youtube.com/watch?v=v7P4J5dMQQM','Watch the performance ↗'):'<p>'+(i===1?'2022 Posthuman: Story Telling for Earthly Survival':'Dawool Park')+'</p>')+'</figcaption></figure>').join('')+'</div></section><div class="tiles">'+cards.map(([i,label,title,desc,j])=>'<div class="tile">'+symbolFor(i)+'<div><small>'+label+'</small><h3>'+title+'</h3><p>'+desc+'</p>'+(j?expand('View details',list(lines(a[j].replace('Outreach03','Outreach\n03')))):link('https://ceramics.jaeheon-lee.com',a[8]+' · Portfolio ↗'))+'</div></div>').join('')+'</div>'+expand('Military service · Republic of Korea Army · First Lieutenant · 2019–2022',list(lines(a[1])).replace('Research Officers for National Defense',link('https://www.rond.or.kr/','Research Officers for National Defense')))
+ '<figure><a href="/images/arsio/'+id+'.webp" target="_blank" rel="noopener" aria-label="Open full photo of '+title+' in a new tab"><img width="'+width+'" height="675" src="/images/arsio/'+id+'.webp" alt="'+alt+'"></a><figcaption><h3>'+title+'</h3><small>'+year+' · '+place+'</small>'+(i===0?'<p>A piano performance guides an automated cocktail mixer.</p>'+link('https://www.youtube.com/watch?v=v7P4J5dMQQM','Watch the performance ↗'):'<p>'+(i===1?'2022 Posthuman: Story Telling for Earthly Survival':'Dawool Park')+'</p>')+'</figcaption></figure>').join('')+'</div></section><div class="tiles">'+cards.map(([i,label,title,desc,j])=>'<div class="tile">'+symbolFor(i)+'<div><small>'+label+'</small><h3>'+title+'</h3>'+(j===5?'<a class="activity-photo" href="/images/outreach/mentoring-talk.webp" target="_blank" rel="noopener" aria-label="Open full mentoring photo in a new tab"><img loading="lazy" width="1536" height="1536" src="/images/outreach/mentoring-talk.webp" alt="Jaeheon Lee giving a mentoring talk in a lecture hall"></a>':j===0?'<a class="activity-photo" href="/images/ceramics/collection.webp" target="_blank" rel="noopener" aria-label="Open full ceramics collection in a new tab"><img loading="lazy" width="1904" height="989" src="/images/ceramics/collection.webp" alt="Ceramic bowls, flower vases, cups and a white teapot with a curved handle"></a>':'')+'<p>'+desc+'</p>'+(j?expand('View details',list(lines(a[j].replace('Outreach03','Outreach\n03')))):link('https://ceramics.jaeheon-lee.com',a[8]+' · Portfolio ↗'))+'</div></div>').join('')+'</div>'+expand('Military service · Republic of Korea Army · First Lieutenant · 2019–2022',list(lines(a[1])).replace('Research Officers for National Defense',link('https://www.rond.or.kr/','Research Officers for National Defense')))
 }
 const pageURL=id=>({home:'/',accomplishment:'/publications/',otheractivities:'/beyond-research/','other-activities':'/beyond-research/'})[id]||'/'+id+'/'
 function legacyLink(){
@@ -568,6 +568,8 @@ main article a.cite-pill{display:inline-block;white-space:nowrap;font:600 12px/1
 main article a.cite-pill:hover,main article a.cite-pill:focus-visible{background:#146a73;color:white}
 .pub-controls{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px 20px;border-bottom:var(--line);margin-bottom:4px}
 .arsio{margin-bottom:36px}
+main[data-view=otheractivities] .tile a.activity-photo{display:block;margin:14px 0 16px}
+.activity-photo img{display:block;width:100%;height:auto;aspect-ratio:1904/989;object-fit:cover;object-position:50% 44%;border-radius:10px}
 .artworks{display:grid;grid-template-columns:506fr 676fr 675fr;gap:clamp(14px,2vw,26px)}
 .artworks figure{margin:0;min-width:0}
 .artworks img{display:block;width:100%;height:auto;border-radius:12px}
@@ -588,5 +590,6 @@ if(!legacyLink()){
  anchors()
  if(main.dataset.view==='accomplishment')loadCitations()
 }
+
 
 
