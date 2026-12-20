@@ -509,7 +509,7 @@ function skillCards(a){
 }
 function activitiesPage(a){
  const cards=[
- [1,'Community','Mentoring & outreach','Career conversations with students in Korea and at Berkeley, from high school to university.',5],
+ [1,'Community','Mentoring & outreach','Career conversations in Korea and at Berkeley with students from elementary school through university.',5],
  [6,'Studio practice','Ceramics','A personal collection of ceramic work.',0],
  [4,'Engineering & art','ARSIO','Chief Engineer for installations and performances that combine art and technology.',3],
  [5,'Music','Violin','POSTECH Orchestra · President, concertmaster and violinist.',7]]
