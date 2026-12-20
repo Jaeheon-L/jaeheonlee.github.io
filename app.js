@@ -513,7 +513,12 @@ function activitiesPage(a){
  [1,'Community','Mentoring & outreach','Career conversations with students in Korea and at Berkeley, from high school to university.',5],
  [5,'Music','Violin','POSTECH Orchestra · President, concertmaster and violinist.',7],
  [6,'Studio practice','Ceramics','A personal collection of ceramic work.',0]]
- return '<div class="feature">'+visual('piano','Cocktail Piano project')+'<div><small>Engineering &amp; performance · POSTECH</small><h2>Cocktail Piano</h2><p>A piano performance becomes a recipe. This project brings music, machine learning and mechanical design together.</p>'+link('https://www.youtube.com/watch?v=v7P4J5dMQQM','Watch the performance ↗')+'</div></div><div class="tiles">'+cards.map(([i,label,title,desc,j])=>'<div class="tile">'+symbolFor(i)+'<div><small>'+label+'</small><h3>'+title+'</h3><p>'+desc+'</p>'+(j?expand('View details',list(lines(a[j].replace('Outreach03','Outreach\n03')))):link('https://ceramics.jaeheon-lee.com',a[8]+' · Portfolio ↗'))+'</div></div>').join('')+'</div>'+expand('Military service · Republic of Korea Army · First Lieutenant · 2019–2022',list(lines(a[1])).replace('Research Officers for National Defense',link('https://www.rond.or.kr/','Research Officers for National Defense')))
+ const works=[
+ ['cocktail-piano','Cocktail Piano','2019','POSTECH, Pohang','An upright piano with a row of illuminated bottles and automated dispensers above the keys',506],
+ ['dynamic-consensus','Dynamic Consensus','2022','Asia Culture Center, Gwangju','A circular table of multicolored lights in front of a projection of glowing forms',676],
+ ['geomungo','ㄱㅓㅁㅜㄴㄱㅗ','2022','Sejong Center, Seoul','A spotlit geomungo between two transparent panels marked with colorful lines',675]]
+ return '<section class="arsio"><h2>ARSIO</h2><div class="artworks">'+works.map(([id,title,year,place,alt,width],i)=>
+ '<figure><a href="/images/arsio/'+id+'.webp" target="_blank" rel="noopener" aria-label="Open full photo of '+title+' in a new tab"><img width="'+width+'" height="675" src="/images/arsio/'+id+'.webp" alt="'+alt+'"></a><figcaption><h3>'+title+'</h3><small>'+year+' · '+place+'</small>'+(i===0?'<p>A piano performance guides an automated cocktail mixer.</p>'+link('https://www.youtube.com/watch?v=v7P4J5dMQQM','Watch the performance ↗'):'<p>'+(i===1?'2022 Posthuman: Story Telling for Earthly Survival':'Dawool Park')+'</p>')+'</figcaption></figure>').join('')+'</div></section><div class="tiles">'+cards.map(([i,label,title,desc,j])=>'<div class="tile">'+symbolFor(i)+'<div><small>'+label+'</small><h3>'+title+'</h3><p>'+desc+'</p>'+(j?expand('View details',list(lines(a[j].replace('Outreach03','Outreach\n03')))):link('https://ceramics.jaeheon-lee.com',a[8]+' · Portfolio ↗'))+'</div></div>').join('')+'</div>'+expand('Military service · Republic of Korea Army · First Lieutenant · 2019–2022',list(lines(a[1])).replace('Research Officers for National Defense',link('https://www.rond.or.kr/','Research Officers for National Defense')))
 }
 const pageURL=id=>({home:'/',accomplishment:'/publications/',otheractivities:'/beyond-research/','other-activities':'/beyond-research/'})[id]||'/'+id+'/'
 function legacyLink(){
@@ -562,6 +567,15 @@ journalStyle.textContent=`
 main article a.cite-pill{display:inline-block;white-space:nowrap;font:600 12px/1.65 Inter,sans-serif;color:#11616a;background:#e5f5f4;border-radius:20px;padding:2px 10px;margin:4px 0 0 10px;text-decoration:none;vertical-align:baseline}
 main article a.cite-pill:hover,main article a.cite-pill:focus-visible{background:#146a73;color:white}
 .pub-controls{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px 20px;border-bottom:var(--line);margin-bottom:4px}
+.arsio{margin-bottom:36px}
+.artworks{display:grid;grid-template-columns:506fr 676fr 675fr;gap:clamp(14px,2vw,26px)}
+.artworks figure{margin:0;min-width:0}
+.artworks img{display:block;width:100%;height:auto;border-radius:12px}
+.artworks figure>a{display:block}
+main .artworks h3{font-size:clamp(18px,1.7vw,23px);margin:15px 0 4px}
+main .artworks small{font-size:14px;letter-spacing:0;text-transform:none}
+.artworks figcaption p,.artworks figcaption a{font-size:14px}
+@media(max-width:760px){.artworks{grid-template-columns:1fr;gap:28px}.artworks img{max-height:65vh;object-fit:contain}}
 main[data-view] .pub-controls .tabs{border:0}
 .sort-label{display:flex;align-items:center;gap:9px;font-size:13px;color:var(--body);padding:6px 0}
 .sort-label select{cursor:pointer;border:var(--line);color:var(--accent);font:inherit;font-weight:600;padding:7px 10px;background:white;border-radius:7px}
@@ -574,4 +588,5 @@ if(!legacyLink()){
  anchors()
  if(main.dataset.view==='accomplishment')loadCitations()
 }
+
 
