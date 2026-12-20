@@ -587,7 +587,7 @@ main .activity-panel h2{margin:5px 0 8px}
 .concerts{grid-template-columns:repeat(3,minmax(0,1fr))}
 .activity-panel img{display:block;width:100%;height:auto;border-radius:10px}
 .concerts img{aspect-ratio:0.705;object-fit:cover}
-.poster-left{object-position:left}.poster-right{object-position:right}
+.concerts .poster-left{object-position:left;aspect-ratio:640/897}.poster-right{object-position:right}
 .activity-photo{display:block;margin:14px 0 16px;width:100%;height:auto;aspect-ratio:1904/989;object-fit:cover;object-position:50% 44%;border-radius:10px}
 @media(max-width:700px){.concerts,.artworks{grid-template-columns:1fr;gap:24px}.activity-panel figure{width:100%;max-width:410px;margin:auto}}
 @media(max-width:550px){main[data-view=otheractivities] .activity-grid .tile{grid-template-columns:1fr}.activity-grid .tile>svg{display:none}}
