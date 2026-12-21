@@ -324,9 +324,9 @@ function citationPanel(){
   .impact .numbers>div{padding:5px 0;border-bottom:1px solid #d5e1e9;font-size:15px}.numbers b{font-size:21px;font-weight:620}
   .impact .bars{display:flex;gap:4px;align-items:end;min-height:155px;text-align:center;font-size:12px;font-variant-numeric:tabular-nums}
   .impact .bars div{flex:1;display:grid;justify-items:center;gap:4px}.impact .bars span{width:62%;max-width:44px;background:#216582;border-radius:3px 3px 0 0}.impact .bars div:last-child span{background:#d99d23}.impact .bars div:hover span{background:#103654}
-  .impact footer{grid-column:1/-1;background:transparent;padding-top:14px;font-size:13px;font-weight:450;color:#465e72}.impact footer a{font-weight:600}
+  .impact footer{grid-column:1/-1;justify-content:flex-end;background:transparent;padding-top:14px;font-size:13px;font-weight:450;color:#465e72}.impact footer a{font-weight:600}
   @media(max-width:740px){.impact{grid-template-columns:1fr;padding:18px 12px;gap:18px}.impact .bars{font-size:clamp(9px,2.6vw,12px);gap:1px}}
-  </style><div class="numbers"><h2>Citation overview</h2>${metric('Citations',scholar?.citations??counts.reduce((a,b)=>a+b,0))}${metric('h-index',scholar?.h_index??counts.filter((n,i)=>n>=i+1).length)}${metric('i10-index',scholar?.i10_index??counts.filter(n=>n>=10).length)}</div><div><h2>Citations by year</h2><div class="bars">${bars}</div></div><footer><span>Last update: ${date}</span>${link(data.links[0],'Google Scholar ↗')}</footer>`
+  </style><div class="numbers"><h2>Citation overview</h2>${metric('Citations',scholar?.citations??counts.reduce((a,b)=>a+b,0))}${metric('h-index',scholar?.h_index??counts.filter((n,i)=>n>=i+1).length)}${metric('i10-index',scholar?.i10_index??counts.filter(n=>n>=10).length)}</div><div><h2>Citations by year</h2><div class="bars">${bars}</div></div><footer>${link(data.links[0],'Google Scholar ↗')}</footer>`
  }
  const redraw=()=>draw(citationStats,citationDate)
  redraw()
